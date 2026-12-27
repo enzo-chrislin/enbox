@@ -1774,6 +1774,8 @@ button, input, textarea, select {
 }
 
 [data-theme="standard"] .filter-btn.active {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-color: transparent;
   color: #ffffff;
 }
 
