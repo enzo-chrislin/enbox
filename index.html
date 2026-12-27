@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENBOX | enbox-shop.com 連線測試頁</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.14), transparent 45%),
+        var(--bg);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      padding: 36px 32px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+    }
+
+    h1 {
+      font-size: 32px;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .info {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .label {
+      color: var(--muted);
+    }
+
+    .value {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span>GitHub 與網域串聯測試頁</span>
+    </div>
+    <h1>ENBOX</h1>
+    <p class="lead">
+      歡迎來到 <strong>enbox-shop.com</strong>。如果你看到這個畫面，代表 GitHub 儲存庫已成功部署到你的網站。
+    </p>
+    <section class="info" aria-label="連線資訊">
+      <div class="row">
+        <span class="label">目前網址</span>
+        <span class="value" id="current-url">-</span>
+      </div>
+      <div class="row">
+        <span class="label">協定狀態</span>
+        <span class="value" id="protocol">-</span>
+      </div>
+      <div class="row">
+        <span class="label">GitHub 儲存庫</span>
+        <span class="value">enzo-chrislin/enbox (main)</span>
+      </div>
+      <div class="row">
+        <span class="label">測試版本</span>
+        <span class="value">v1.0.0-test (2026-12-28)</span>
+      </div>
+    </section>
+    <p class="footer">&copy; 2026 ENBOX &middot; enbox-shop.com</p>
+  </main>
+  <script>
+    document.getElementById("current-url").textContent = window.location.href;
+    document.getElementById("protocol").textContent =
+      window.location.protocol === "https:" ? "HTTPS 安全連線正常" : window.location.protocol;
+  </script>
+</body>
+</html>
