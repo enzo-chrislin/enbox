@@ -3,152 +3,734 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ENBOX | enbox-shop.com 連線測試頁</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.14), transparent 45%),
-        var(--bg);
-    }
-
-    .card {
-      width: 100%;
-      max-width: 560px;
-      padding: 36px 32px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 10px var(--ok);
-    }
-
-    h1 {
-      font-size: 32px;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-
-    p.lead {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 24px;
-      font-size: 15px;
-    }
-
-    .info {
-      display: grid;
-      gap: 12px;
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 14px;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .label {
-      color: var(--muted);
-    }
-
-    .value {
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      word-break: break-all;
-    }
-
-    .footer {
-      margin-top: 22px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-  </style>
+  <title>電商ERP｜蝦皮・momo・SHOPLINE 訂單庫存整合｜藍科創新 DATAKING ERP</title>
+  <meta name="description" content="藍科 DATAKING 電商 ERP 整合蝦皮、momo、PChome、SHOPLINE、Cyberbiz、酷澎多平台訂單與庫存，按需選配模組、API 串接與真人顧問支援。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <main class="card">
-    <div class="badge">
-      <span class="dot" aria-hidden="true"></span>
-      <span>GitHub 與網域串聯測試頁</span>
-    </div>
-    <h1>ENBOX</h1>
-    <p class="lead">
-      歡迎來到 <strong>enbox-shop.com</strong>。如果你看到這個畫面，代表 GitHub 儲存庫已成功部署到你的網站。
-    </p>
-    <section class="info" aria-label="連線資訊">
-      <div class="row">
-        <span class="label">目前網址</span>
-        <span class="value" id="current-url">-</span>
-      </div>
-      <div class="row">
-        <span class="label">協定狀態</span>
-        <span class="value" id="protocol">-</span>
-      </div>
-      <div class="row">
-        <span class="label">GitHub 儲存庫</span>
-        <span class="value">enzo-chrislin/enbox (main)</span>
-      </div>
-      <div class="row">
-        <span class="label">測試版本</span>
-        <span class="value">v1.0.0-test (2026-12-28)</span>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <canvas class="hero-canvas" id="hero-particles" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow-pill emerald">
+              <span class="pulse-dot"></span>
+              電商 ERP ｜ 適用小型電商・企業社・商行
+            </span>
+            <h1 class="hero-title">
+              藍科電商 ERP<br>
+              <span class="text-gradient-cyan">整合多平台訂單與庫存</span>
+            </h1>
+            <p class="hero-subtitle">每天少一點重複整理，經營多一分掌握。</p>
+            <div class="hero-copy">
+              <p>訂單分散在不同平台，庫存與出貨還要反覆核對？藍科 DATAKING ERP 結合電商平台串接與進銷存管理，依你的營運需求選配功能，協助整理訂單、商品與日常作業。</p>
+              <p>從熟悉的 Excel 操作邏輯，到平台串接與客製開發，藍科陪你釐清適合的管理方式，讓團隊更容易開始使用。</p>
+            </div>
+            <div class="hero-ctas">
+              <a href="#ec-form" class="btn btn-primary btn-lg">評估需求與取得報價 →</a>
+              <a href="#ec-show" class="btn btn-metallic btn-lg">30 秒看藍科如何操作</a>
+            </div>
+            <div class="hero-trust">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                按需選配模組
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                電商與 API 串接
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                操作教學與真人支援
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Live Command Console -->
+          <div class="erp-console" aria-label="DATAKING ERP 訂單戰情室介面示意">
+            <div class="console-bar">
+              <div class="console-dots"><span></span><span></span><span></span></div>
+              <div class="console-title">DATAKING ERP · 多平台訂單戰情室</div>
+              <div class="console-live"><span class="pulse-dot"></span>API 即時同步</div>
+            </div>
+            <div class="console-tabs" role="tablist">
+              <button class="console-tab active" data-console-tab="orders" type="button">訂單中心</button>
+              <button class="console-tab" data-console-tab="inventory" type="button">即時庫存回寫</button>
+              <button class="console-tab" data-console-tab="shipping" type="button">物流出貨單</button>
+            </div>
+            <div class="console-body" id="console-body">
+              <div class="console-kpis">
+                <div class="kpi-tile">
+                  <div class="kpi-label">今日匯入訂單</div>
+                  <div class="kpi-val cyan">248</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">待揀貨出貨</div>
+                  <div class="kpi-val">36</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-label">庫存同步率</div>
+                  <div class="kpi-val emerald">99.8%</div>
+                </div>
+              </div>
+              <table class="console-table">
+                <thead>
+                  <tr><th>訂單編號</th><th>來源通路</th><th>金額</th><th>作業狀態</th></tr>
+                </thead>
+                <tbody id="console-rows">
+                  <tr><td>WB-26122801</td><td>蝦皮購物</td><td>$2,480</td><td><span class="status-chip ok">已匯入 ERP</span></td></tr>
+                  <tr><td>WB-26122802</td><td>momo 購物網</td><td>$5,190</td><td><span class="status-chip sync">揀貨託運中</span></td></tr>
+                  <tr><td>WB-26122803</td><td>SHOPLINE 官網</td><td>$1,850</td><td><span class="status-chip ok">自動扣庫存</span></td></tr>
+                  <tr><td>WB-26122804</td><td>酷澎 Coupang</td><td>$3,420</td><td><span class="status-chip warn">待確認備註</span></td></tr>
+                </tbody>
+              </table>
+              <div class="console-alerts">
+                <div class="console-alert-card ok">
+                  <strong>✓</strong>
+                  <div><strong>訂單集中處理（示意）</strong><br>蝦皮・momo・SHOPLINE 訂單在同一處查詢</div>
+                </div>
+                <div class="console-alert-card warn">
+                  <strong>!</strong>
+                  <div><strong>庫存提醒（示意）</strong><br>商品 A 可售量低於安全庫存，建議補貨</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <p class="footer">&copy; 2026 ENBOX &middot; enbox-shop.com</p>
+
+    <!-- 2. SUPPORTED PLATFORMS STRIP -->
+    <section class="platform-strip" aria-label="可評估串接的平台">
+      <div class="container platform-strip-inner">
+        <div class="platform-label">可評估串接的電商平台</div>
+        <div class="platform-pills">
+          <span class="platform-pill">蝦皮購物</span>
+          <span class="platform-pill">momo</span>
+          <span class="platform-pill">PChome</span>
+          <span class="platform-pill">SHOPLINE</span>
+          <span class="platform-pill">Cyberbiz</span>
+          <span class="platform-pill">酷澎 Coupang</span>
+          <span class="platform-pill">WooCommerce</span>
+          <span class="platform-pill">OpenCart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PLATFORM INTEGRATION CAPABILITIES -->
+    <section class="section tech-grid-bg">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">API INTEGRATION · 多通路串接</span>
+          <h2 class="section-title">平台各自接單，讓藍科幫您串接後端作業</h2>
+          <p class="section-desc">
+            經營蝦皮、momo、PChome 或是透過 SHOPLINE、Cyberbiz 建立屬於自己的購物網站？藍科從你目前的作業方式出發，串接平台與 ERP，整合訂單與商品資料、減少日常人工的重複作業。
+          </p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">蝦皮 ERP 串接</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">依賣場與管理需求，確認訂單、商品及庫存相關資料的串接範圍，讓前台銷售與後端管理更容易銜接。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box emerald">02</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">momo 系統串接</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">依平台合作模式與出貨流程，釐清資料交換方式，規劃適合的訂單與內部管理流程。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box violet">03</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">SHOPLINE 與購物網站整合</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">評估購物網站與藍科 DATAKING ERP 的資料串接方式，協助整理網站營運與後端作業的分工。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box amber">04</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">酷澎系統串接</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">依平台合作模式，確認串接範圍，協助整理網站營運與後端作業的分工。</p>
+          </article>
+          <article class="card" style="grid-column: span 2;">
+            <div class="icon-box">API</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">WooCommerce、OpenCart 與第三方 API 評估</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">有其他平台、自建網站或既有系統需要整合？由藍科專業團隊協助確認 API 條件、開發範圍與維護需求，確保資料穩定互通。</p>
+          </article>
+        </div>
+
+        <div style="text-align:center; margin-top:34px;" class="reveal">
+          <a href="#ec-form" class="btn btn-primary btn-lg">請藍科評估我的串接需求 →</a>
+          <p style="font-size:12.5px; color:var(--text-dim); margin-top:12px;">※ 實際支援功能依平台 API、帳號權限、選用模組及專案範圍確認。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAIN POINTS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">OPERATIONAL PAIN POINTS · 團隊痛點</span>
+          <h2 class="section-title">團隊人手有限，重複作業可以先整理好</h2>
+          <p class="section-desc">藍科從日常花費最多時間的工作開始，協助您找到合適的 ERP 管理方式。</p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card">
+            <div class="icon-box">⚡</div>
+            <h3 style="font-size:18px; margin-bottom:10px;">多通路商品維護與更新容易錯</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">同時經營多個平台與通路，上架耗時且常更新了這個平台忘了另一個？透過 API 串接藍科 ERP，一鍵從 ERP 更新商品資料，大幅減少維護時間。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box emerald">📑</div>
+            <h3 style="font-size:18px; margin-bottom:10px;">訂單分散，反覆輸入很花時間</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">每天切換平台、下載資料、複製到表單？先評估訂單串接與匯入方式，提升訂單整理的效率，降低人工輸入出錯率。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box amber">📦</div>
+            <h3 style="font-size:18px; margin-bottom:10px;">商品規格多，庫存資料難核對</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">平台商品與內部品號各有一套？透過商品對應與庫存管理規劃，讓查找、盤點與核對有一致的依據，避免超賣。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box violet">🚚</div>
+            <h3 style="font-size:18px; margin-bottom:10px;">出貨忙起來，交接容易混亂</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">哪些訂單待處理、哪些需要確認？依團隊分工規劃操作步驟，透過訂單戰情室讓每一筆作業狀態一目瞭然。</p>
+          </article>
+          <article class="card" style="grid-column: span 2;">
+            <div class="icon-box">⚙️</div>
+            <h3 style="font-size:18px; margin-bottom:10px;">現成流程不完全適合，還需要彈性</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">有特殊報表、既有網站或不同的處理方式？藍科提供客製開發評估，先確認標準功能可處理的範圍，再精準討論需要調整的部分。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 4-STEP END-TO-END WORKFLOW -->
+    <section class="section tech-grid-bg">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill emerald">END-TO-END AUTOMATION · 閉環自動化</span>
+          <h2 class="section-title">從商品上架到出貨對帳，一套系統串起來</h2>
+          <p class="section-desc">商品、訂單、出貨、帳務與庫存都在 DATAKING ERP 裡接續完成，不用在各平台後台之間來回複製貼上。</p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <article class="card top-accent-1">
+            <div class="step-num">STEP 01</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">商品同步</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">在 ERP 維護一次商品資料、價格與庫存，同步更新到各銷售平台。</p>
+            <span class="flow-tag">ERP → 各平台</span>
+          </article>
+          <article class="card top-accent-2">
+            <div class="step-num">STEP 02</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">訂單下傳系統</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">各平台的新訂單自動匯入 ERP，集中在同一個畫面處理，不用逐一下載整理。</p>
+            <span class="flow-tag">各平台 → ERP</span>
+          </article>
+          <article class="card top-accent-3">
+            <div class="step-num">STEP 03</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">包裝出貨作業</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">依訂單揀貨、包裝，串接物流取得託運單號並列印出貨標籤。</p>
+            <span class="flow-tag">ERP ＋ 物流商</span>
+          </article>
+          <article class="card top-accent-4">
+            <div class="step-num">STEP 04</div>
+            <h3 style="font-size:19px; margin-bottom:10px;">出貨管理與帳務</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">出貨後自動扣庫存、產生銷貨與應收帳款，帳務和庫存數字對得上。</p>
+            <span class="flow-tag">ERP 內自動完成</span>
+          </article>
+        </div>
+
+        <div class="loop-banner reveal">
+          ↻ 出貨後庫存自動回寫，下一輪商品同步更準確
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 30-SECOND OPERATION SHOWCASE -->
+    <section class="section section-alt" id="ec-show">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">USER EXPERIENCE · 30 秒直覺體驗</span>
+          <h2 class="section-title">30 秒看藍科 DATAKING，感受日常操作如何銜接</h2>
+          <p class="section-desc">
+            訂單怎麼找、商品怎麼查、下一步怎麼處理，直接看清楚。熟悉 Excel 的使用者也能快速理解表單與查詢邏輯，降低導入阻力。
+          </p>
+        </div>
+
+        <div style="display:grid; gap:48px;">
+          <div class="feature-row reveal">
+            <div>
+              <div class="feature-num">01</div>
+              <h3 style="font-size:24px; margin-bottom:12px;">資料好找：多維度高速檢索</h3>
+              <p style="color:var(--text-secondary); font-size:15.5px;">從實際訂單、品號、客戶或物流單號即時反查，不用翻找數個試算表，需要的數據一秒呈現。</p>
+            </div>
+            <div class="mini-ui-panel">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+                <span>QUERY ENGINE · 人性化條件搜尋</span>
+                <span style="color:var(--cyan);">0.04s 回傳</span>
+              </div>
+              <div style="display:grid; gap:10px;">
+                <div style="padding:10px 14px; border-radius:10px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28); font-size:13.5px;">
+                  🔍 關鍵字：<strong style="color:#fff;">蝦皮 / 待出貨 / 安全庫存預警</strong>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+                  <div style="padding:12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                    <div style="color:var(--text-muted);">關聯單據追蹤</div>
+                    <div style="color:#fff; font-weight:700; margin-top:4px;">訂單 → 銷貨 → 電子發票</div>
+                  </div>
+                  <div style="padding:12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                    <div style="color:var(--text-muted);">快速貼上資料</div>
+                    <div style="color:#6ee7b7; font-weight:700; margin-top:4px;">支援 EXCEL MAGIC PASTE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-row reverse reveal">
+            <div>
+              <div class="feature-num">02</div>
+              <h3 style="font-size:24px; margin-bottom:12px;">操作好理解：貼近 Excel 習慣與 FAST KEY IN</h3>
+              <p style="color:var(--text-secondary); font-size:15.5px;">看清楚每一步如何完成，減少團隊對新系統的陌生感；支援快速打單與常用功能快捷入口，搭配教學影片與線上手冊快速上手。</p>
+            </div>
+            <div class="mini-ui-panel feature-visual">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+                <span>FAST KEY IN · 快速打單與複製貼上</span>
+                <span style="color:#6ee7b7;">學習曲線低</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+                <div style="padding:16px 10px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                  <div style="font-size:22px; font-weight:800; color:var(--cyan-bright);">MAGIC</div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Excel 直接貼上表身</div>
+                </div>
+                <div style="padding:16px 10px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                  <div style="font-size:22px; font-weight:800; color:#6ee7b7;">FAST</div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">單據關聯一鍵拋轉</div>
+                </div>
+                <div style="padding:16px 10px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                  <div style="font-size:22px; font-weight:800; color:#a5b4fc;">GUIDE</div>
+                  <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">手冊影片＋真人輔導</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-row reveal">
+            <div>
+              <div class="feature-num">03</div>
+              <h3 style="font-size:24px; margin-bottom:12px;">流程能銜接：分工明確、帳庫一致</h3>
+              <p style="color:var(--text-secondary); font-size:15.5px;">清楚定義訂單、倉管揀貨、物流託運與財務對帳如何串接，同時保留哪些關鍵節點需要人工審核確認，兼顧自動化效率與內控品質。</p>
+            </div>
+            <div class="mini-ui-panel">
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">WORKFLOW PIPELINE · 跨部門單據連動</div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; font-weight:600;">
+                <span class="platform-pill" style="border-color:var(--cyan); color:#fff;">電商接單</span>
+                <span style="color:var(--cyan);">→</span>
+                <span class="platform-pill">揀貨包裝</span>
+                <span style="color:var(--cyan);">→</span>
+                <span class="platform-pill">託運單＋電子發票</span>
+                <span style="color:var(--cyan);">→</span>
+                <span class="platform-pill" style="border-color:var(--emerald); color:#6ee7b7;">扣庫存＋立應收帳款</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:44px;" class="reveal">
+          <a href="#ec-form" class="btn btn-primary btn-lg">我想了解這套操作流程</a>
+          <a href="erp-system.html" class="btn btn-metallic btn-lg">查看完整八大 ERP 模組 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MODULAR PLANNING TIERS -->
+    <section class="section tech-grid-bg">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">MODULAR ARCHITECTURE · 彈性選配方案</span>
+          <h2 class="section-title">藍科按需求規劃，先把需要的功能選清楚</h2>
+          <p class="section-desc">每個電商團隊的規模、平台與分工不同。藍科 DATAKING ERP 可依需求選配模組，再評估平台串接與客製範圍，讓報價對應實際要處理的工作。</p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:24px;">
+            <div>
+              <span class="step-num">PLAN 01 · STARTER</span>
+              <h3 style="font-size:22px; margin-bottom:12px;">從基礎管理開始</h3>
+              <p style="color:var(--text-secondary); font-size:14.5px;">適合主要使用 Excel 或人工整理資料的您，先確認商品、採購、訂單、庫存與帳款的管理需求，打穩核心營運底座。</p>
+            </div>
+            <a href="#ec-form" class="btn btn-metallic" style="width:100%;">詢問方案報價</a>
+          </article>
+
+          <article class="card card-featured" style="display:flex; flex-direction:column; justify-content:space-between; gap:24px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="step-num" style="margin:0;">PLAN 02 · GROWTH</span>
+                <span class="eyebrow-pill emerald" style="padding:4px 12px; font-size:11.5px;">電商常見選擇</span>
+              </div>
+              <h3 style="font-size:22px; margin-bottom:12px;">整合多平台作業</h3>
+              <p style="color:var(--text-secondary); font-size:14.5px;">適合同時經營蝦皮、momo、SHOPLINE 等多個通路的團隊，依平台與規模需求，評估 API 訂單庫存串接與日常出貨對帳流程。</p>
+            </div>
+            <a href="#ec-form" class="btn btn-primary" style="width:100%;">詢問方案報價 →</a>
+          </article>
+
+          <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:24px;">
+            <div>
+              <span class="step-num">PLAN 03 · ENTERPRISE</span>
+              <h3 style="font-size:22px; margin-bottom:12px;">延伸 API 與客製功能</h3>
+              <p style="color:var(--text-secondary); font-size:14.5px;">適合有自建購物網站、特殊報表、門市 POS 或既有內部工具的企業，由藍科顧問團隊評估開發、測試與長期維護範圍。</p>
+            </div>
+            <a href="#ec-form" class="btn btn-metallic" style="width:100%;">詢問方案報價</a>
+          </article>
+        </div>
+
+        <div class="card reveal" style="margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; padding:24px 30px;">
+          <div>
+            <h3 style="font-size:18px; margin-bottom:6px; color:var(--cyan-bright);">報價包含什麼，服務項目清楚羅列</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">評估時一併確認系統使用授權、導入輔導、舊資料移轉、平台串接、客製開發與後續維護費用，各項服務範圍透明公開。</p>
+          </div>
+          <a href="faq.html" class="btn btn-metallic btn-sm">查看費用常見 Q&A →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FEATURED CASE STUDY -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">CASE SPOTLIGHT · 實戰導入案例</span>
+          <h2 class="section-title">藍科如何協助電商團隊解決他們的痛點</h2>
+          <p class="section-desc">您關心的平台、商品與出貨問題，也可以從實際導入經驗中找到參考。</p>
+        </div>
+
+        <div class="card card-featured reveal" style="padding:36px;">
+          <div class="feature-row">
+            <div>
+              <span class="eyebrow-pill emerald" style="margin-bottom:14px;">電商官網重建 × 多平台 ERP 整合</span>
+              <h3 style="font-size:25px; margin-bottom:22px;">三光米－官方購物網站重建與平台訂單整合案</h3>
+              <div style="display:grid; gap:16px;">
+                <div style="padding:16px; border-radius:14px; background:rgba(5,8,15,0.55); border:1px solid var(--border-subtle);">
+                  <div style="font-size:13px; color:var(--cyan-bright); font-weight:700; margin-bottom:4px;">客戶原本如何作業？</div>
+                  <p style="font-size:14.5px; color:var(--text-secondary);">案例本身有自己建立的官網，也經營蝦皮、momo 等電商通路，原本各通路平台獨立管理，每天仰賴人員整理雪花般的訂單。</p>
+                </div>
+                <div style="padding:16px; border-radius:14px; background:rgba(5,8,15,0.55); border:1px solid var(--border-subtle);">
+                  <div style="font-size:13px; color:var(--cyan-bright); font-weight:700; margin-bottom:4px;">藍科協助規劃了什麼？</div>
+                  <p style="font-size:14.5px; color:var(--text-secondary);">1. 規劃全新的品牌購物官方網站　2. 整合蝦皮等通路平台訂單自動匯入 ERP　3. 完整串接物流與金流作業。</p>
+                </div>
+                <div style="padding:16px; border-radius:14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28);">
+                  <div style="font-size:13px; color:#6ee7b7; font-weight:700; margin-bottom:4px;">正式使用後，有哪些改變？</div>
+                  <p style="font-size:14.5px; color:#e2e8f0;">從各平台接收訂單、庫存核對到物流出貨流程，在單一系統一條龍完成！</p>
+                </div>
+              </div>
+              <div style="margin-top:22px;">
+                <a href="cases.html" class="btn btn-primary">查看更多行業實戰案例 →</a>
+              </div>
+            </div>
+            <div class="mini-ui-panel">
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">SYSTEM ARCHITECTURE · 整合架構成果</div>
+              <div style="display:grid; gap:12px;">
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; font-size:13px; font-weight:600;">
+                  <div style="padding:12px; border-radius:10px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28);">全新品牌官網</div>
+                  <div style="padding:12px; border-radius:10px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28);">蝦皮賣場</div>
+                  <div style="padding:12px; border-radius:10px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28);">momo 通路</div>
+                </div>
+                <div style="text-align:center; color:var(--cyan); font-size:13px; font-weight:700;">▼ 自動匯入整合 ▼</div>
+                <div style="padding:20px; border-radius:14px; background:linear-gradient(135deg, rgba(37,99,235,0.28), rgba(14,165,233,0.14)); border:1px solid rgba(56,189,248,0.45); text-align:center;">
+                  <div style="font-size:17px; font-weight:800; color:#fff;">藍科 DATAKING ERP 核心中樞</div>
+                  <div style="font-size:13px; color:var(--text-secondary); margin-top:6px;">訂單彙整 ・ 庫存即時扣除 ・ 金流對帳 ・ 物流託運單</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px;">
+                  <div style="padding:12px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); text-align:center; color:#a7f3d0;">單一後台一條龍出貨</div>
+                  <div style="padding:12px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); text-align:center; color:#a7f3d0;">帳務與庫存即時一致</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. IMPLEMENTATION & SUPPORT PILLARS -->
+    <section class="section tech-grid-bg">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">LONG-TERM RELIABILITY · 導入與維護保障</span>
+          <h2 class="section-title">選擇藍科，也一起確認導入與後續服務</h2>
+          <p class="section-desc">
+            AI 可以協助開發與導入功能；當 ERP 開始承接每天的訂單與庫存，流程是否合適、資料如何驗證、同事如何操作，以及平台變動後由誰維護，藍科讓你在評估階段就一次討論清楚。
+          </p>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3 style="font-size:19px; margin-bottom:8px;">需求有人一起釐清</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">從目前的作業方式出發，由 20+ 年實務經驗顧問協助確認功能優先順序與適用範圍。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box emerald">02</div>
+            <h3 style="font-size:19px; margin-bottom:8px;">標準功能與客製需求一起評估</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">先了解現有八大模組能做到什麼，再精準討論必要的 API 串接與流程調整，避免多花冤枉錢。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box violet">03</div>
+            <h3 style="font-size:19px; margin-bottom:8px;">操作有教學與真人支援</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">透過線上手冊、教學影片與真人服務窗口，協助既有與新進人員快速上手日常操作。</p>
+          </article>
+          <article class="card">
+            <div class="icon-box amber">04</div>
+            <h3 style="font-size:19px; margin-bottom:8px;">維護責任事先確認</h3>
+            <p style="font-size:14.5px; color:var(--text-secondary);">事先釐清平台變動、系統問題與新增需求的處理範圍及計價方式，長期營運最安心。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 5-STEP ONBOARDING PROCESS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">ONBOARDING SOP · 導入五步驟</span>
+          <h2 class="section-title">藍科如何陪你從需求走到正式使用？</h2>
+          <p class="section-desc">導入時間依資料準備、平台授權及客製內容評估。讓藍科先了解你的狀況，再規劃合適的步驟。</p>
+        </div>
+
+        <div class="grid-5 reveal">
+          <article class="card top-accent-1" style="padding:22px;">
+            <div class="step-num">01</div>
+            <h3 style="font-size:17px; margin-bottom:8px;">了解你的營運</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">說明平台、商品、現有工具與最想改善的問題。</p>
+          </article>
+          <article class="card top-accent-2" style="padding:22px;">
+            <div class="step-num">02</div>
+            <h3 style="font-size:17px; margin-bottom:8px;">確認方案與分工</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">討論模組、串接及客製範圍，確認報價與雙方準備事項。</p>
+          </article>
+          <article class="card top-accent-3" style="padding:22px;">
+            <div class="step-num">03</div>
+            <h3 style="font-size:17px; margin-bottom:8px;">整理資料與條件</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">依需求確認資料格式、商品對應、平台權限與 API 文件。</p>
+          </article>
+          <article class="card top-accent-4" style="padding:22px;">
+            <div class="step-num">04</div>
+            <h3 style="font-size:17px; margin-bottom:8px;">測試與操作教學</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">依約定範圍確認資料及操作，協助團隊熟悉日常使用方式。</p>
+          </article>
+          <article class="card top-accent-5" style="padding:22px;">
+            <div class="step-num">05</div>
+            <h3 style="font-size:17px; margin-bottom:8px;">上線與後續支援</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">確認正式使用安排、服務窗口、維護範圍與需求變更方式。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. HOME FAQ ACCORDION -->
+    <section class="section tech-grid-bg">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow-pill">FAQ · 常見問題</span>
+          <h2 class="section-title">關於藍科電商 ERP，你可能想先了解</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>平常使用 Excel，轉用 DATAKING 會很難嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">DATAKING 的部分表單操作與 Excel 使用習慣相近，支援直接複製貼上表身資料，也提供操作手冊、教學影片與真人支援。實際適應情況依使用功能與原有流程而定，歡迎預約示範操作。</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>小型企業社或商行，也適合導入嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">可以先從實際問題評估。若訂單、庫存或帳款整理已花費不少時間，即使團隊人數不多，也值得了解適合的功能與導入範圍。</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>可以只選目前需要的模組嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">DATAKING ERP 可依需求選配模組。藍科會與你確認功能間的配合方式，以及未來增加平台或功能時需要考量的條件與費用。</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>已有購物網站，可以請藍科串接嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">可以提出需求評估。請提供網站平台、希望交換的資料與 API 文件，協助確認整合可行性、開發範圍及維護需求。</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>用 AI 自建 ERP 和委託藍科，該如何選擇？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">可以比較團隊是否有能力持續處理需求、開發、測試、教學與長期維護。如果希望使用既有穩定 ERP 模組，並取得串接評估與導入支援，歡迎進一步了解藍科的服務範圍。</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>ERP 費用與後續維護怎麼計算？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner">費用依模組、使用需求、平台串接與客製範圍評估。詢價時會清楚確認導入內容，以及維護、功能變更等服務如何計價；實際以方案與合約約定為準。</div></div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:28px;">
+          <a href="faq.html" class="btn btn-metallic">查看更多 ERP 深度 Q&A →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CONSULTATION FORM -->
+    <section class="section section-alt" id="ec-form">
+      <div class="container">
+        <div class="form-shell reveal">
+          <div class="form-grid">
+            <div>
+              <span class="eyebrow-pill emerald" style="margin-bottom:14px;">FREE ASSESSMENT · 免費需求評估</span>
+              <h2 class="section-title" style="font-size:clamp(26px,3vw,36px); margin-top:0;">讓藍科了解您的問題，評估適合的 ERP 方案</h2>
+              <p style="color:var(--text-secondary); font-size:15px; line-height:1.85; margin-bottom:24px;">
+                不用先準備完整規格。告訴我們目前使用的平台，以及最想改善的工作流程，藍科將與您聯繫，進一步確認功能需求、串接與報價範圍。
+              </p>
+              <div class="mini-ui-panel" style="padding:20px;">
+                <div style="font-size:13px; font-weight:700; color:var(--cyan-bright); margin-bottom:10px;">專人服務承諾</div>
+                <ul style="list-style:none; display:grid; gap:10px; font-size:14px; color:var(--text-secondary);">
+                  <li>✓ 25 載累積・超過 5,000 家跨產業企業輔導經驗</li>
+                  <li>✓ 北、中、南及越南據點，在地顧問與真人客服支援</li>
+                  <li>✓ 免費釐清標準模組、API 串接與客製報價範圍</li>
+                  <li>✓ 服務時段：週一至週五 08:30~12:00 / 13:30~18:00</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <form data-consult-form>
+                <div class="field-group">
+                  <label class="field-label" for="f-company">商店／公司／企業社名稱 <span class="req">*</span></label>
+                  <input class="input-ctrl" id="f-company" name="company" type="text" required placeholder="請輸入公司或商店名稱">
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="f-name">聯絡人 <span class="req">*</span></label>
+                    <input class="input-ctrl" id="f-name" name="name" type="text" required placeholder="您的稱呼">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="f-phone">聯絡電話 <span class="req">*</span></label>
+                    <input class="input-ctrl" id="f-phone" name="phone" type="tel" required placeholder="09XX-XXX-XXX 或市話">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="f-email">Email <span class="req">*</span></label>
+                  <input class="input-ctrl" id="f-email" name="email" type="email" required placeholder="name@company.com">
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">目前經營的平台 <span class="req">*</span>｜可複選</span>
+                  <div class="pill-checks">
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="蝦皮"><span>蝦皮</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="momo"><span>momo</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="SHOPLINE"><span>SHOPLINE</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="酷澎"><span>酷澎</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="自建購物網站"><span>自建購物網站</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="其他"><span>其他</span></label>
+                    <label class="pill-check"><input type="checkbox" name="platforms" value="尚在規劃"><span>尚在規劃</span></label>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">最想改善的問題 <span class="req">*</span>｜可複選</span>
+                  <div class="pill-checks">
+                    <label class="pill-check"><input type="checkbox" name="problems" value="訂單整理"><span>訂單整理</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="庫存管理"><span>庫存管理</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="出貨流程"><span>出貨流程</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="帳款核對"><span>帳款核對</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="API 串接"><span>API 串接</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="舊系統更換"><span>舊系統更換</span></label>
+                    <label class="pill-check"><input type="checkbox" name="problems" value="希望先了解操作"><span>希望先了解操作</span></label>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="f-note">其他需求｜選填</label>
+                  <textarea class="textarea-ctrl" id="f-note" name="note" placeholder="歡迎補充團隊人數、預計導入時程或特殊報表需求..."></textarea>
+                </div>
+
+                <p style="font-size:12.5px; color:var(--text-dim); margin-bottom:16px;">
+                  資料將用於本次需求聯繫與服務評估，詳見 <a href="privacy.html" style="color:var(--cyan-bright); text-decoration:underline;">隱私權政策</a>。
+                </p>
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">請藍科評估需求與報價</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FINAL CTA BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2 class="section-title" style="margin-top:0;">讓藍科協助你，把每天忙不完的電商作業整理好</h2>
+          <p class="section-desc" style="max-width:740px; margin:0 auto 28px;">
+            不需要先懂 ERP，也不用準備完整規格。從你最想改善的一件事開始，讓藍科專業團隊陪你確認模組、平台串接與長期維護方案。
+          </p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+            <a href="#ec-form" class="btn btn-primary btn-lg">請藍科評估需求與報價</a>
+            <a href="https://lin.ee/fhuFagn" target="_blank" rel="noopener" class="btn btn-line btn-lg">LINE 聯繫藍科專人</a>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:18px;">
+            適用小型電商、企業社與商行｜依平台、功能及客製需求評估方案
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
   <script>
-    document.getElementById("current-url").textContent = window.location.href;
-    document.getElementById("protocol").textContent =
-      window.location.protocol === "https:" ? "HTTPS 安全連線正常" : window.location.protocol;
+    // Interactive Hero ERP Command Console Tabs
+    (function () {
+      const views = {
+        orders: [
+          ["WB-26122801", "蝦皮購物", "$2,480", '<span class="status-chip ok">已匯入 ERP</span>'],
+          ["WB-26122802", "momo 購物網", "$5,190", '<span class="status-chip sync">揀貨託運中</span>'],
+          ["WB-26122803", "SHOPLINE 官網", "$1,850", '<span class="status-chip ok">自動扣庫存</span>'],
+          ["WB-26122804", "酷澎 Coupang", "$3,420", '<span class="status-chip warn">待確認備註</span>']
+        ],
+        inventory: [
+          ["SKU-A102-BLK", "總倉＋電商倉", "可售 142", '<span class="status-chip ok">全平台同步</span>'],
+          ["SKU-B205-WHT", "總倉", "可售 8", '<span class="status-chip warn">低於安全庫存</span>'],
+          ["SKU-C318-PRO", "北倉＋南倉", "可售 310", '<span class="status-chip ok">全平台同步</span>'],
+          ["SKU-D401-SET", "電商專倉", "可售 64", '<span class="status-chip sync">自動回寫中</span>']
+        ],
+        shipping: [
+          ["SHP-9088412", "黑貓宅急便", "1 件 / 常溫", '<span class="status-chip ok">已列印託運單</span>'],
+          ["SHP-9088413", "7-11 交貨便", "2 件 / 取貨", '<span class="status-chip ok">發票已開立</span>'],
+          ["SHP-9088414", "新竹物流", "3 件 / 批發", '<span class="status-chip sync">揀貨完成</span>'],
+          ["SHP-9088415", "全家店到店", "1 件 / 取貨", '<span class="status-chip ok">庫存已回寫</span>']
+        ]
+      };
+      const tbody = document.getElementById("console-rows");
+      document.querySelectorAll("[data-console-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-console-tab]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const rows = views[btn.dataset.consoleTab] || views.orders;
+          tbody.innerHTML = rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+        });
+      });
+    })();
   </script>
 </body>
 </html>
