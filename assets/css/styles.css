@@ -501,6 +501,8 @@ button, input, textarea, select {
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.3);
   color: var(--cyan-bright);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .eyebrow-pill.emerald {

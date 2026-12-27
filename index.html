@@ -82,7 +82,7 @@
               </div>
               <table class="console-table">
                 <thead>
-                  <tr><th>訂單編號</th><th>來源通路</th><th>金額</th><th>作業狀態</th></tr>
+                  <tr id="console-head"><th>訂單編號</th><th>來源通路</th><th>金額</th><th>作業狀態</th></tr>
                 </thead>
                 <tbody id="console-rows">
                   <tr><td>WB-26122801</td><td>蝦皮購物</td><td>$2,480</td><td><span class="status-chip ok">已匯入 ERP</span></td></tr>
@@ -702,32 +702,43 @@
     // Interactive Hero ERP Command Console Tabs
     (function () {
       const views = {
-        orders: [
-          ["WB-26122801", "蝦皮購物", "$2,480", '<span class="status-chip ok">已匯入 ERP</span>'],
-          ["WB-26122802", "momo 購物網", "$5,190", '<span class="status-chip sync">揀貨託運中</span>'],
-          ["WB-26122803", "SHOPLINE 官網", "$1,850", '<span class="status-chip ok">自動扣庫存</span>'],
-          ["WB-26122804", "酷澎 Coupang", "$3,420", '<span class="status-chip warn">待確認備註</span>']
-        ],
-        inventory: [
-          ["SKU-A102-BLK", "總倉＋電商倉", "可售 142", '<span class="status-chip ok">全平台同步</span>'],
-          ["SKU-B205-WHT", "總倉", "可售 8", '<span class="status-chip warn">低於安全庫存</span>'],
-          ["SKU-C318-PRO", "北倉＋南倉", "可售 310", '<span class="status-chip ok">全平台同步</span>'],
-          ["SKU-D401-SET", "電商專倉", "可售 64", '<span class="status-chip sync">自動回寫中</span>']
-        ],
-        shipping: [
-          ["SHP-9088412", "黑貓宅急便", "1 件 / 常溫", '<span class="status-chip ok">已列印託運單</span>'],
-          ["SHP-9088413", "7-11 交貨便", "2 件 / 取貨", '<span class="status-chip ok">發票已開立</span>'],
-          ["SHP-9088414", "新竹物流", "3 件 / 批發", '<span class="status-chip sync">揀貨完成</span>'],
-          ["SHP-9088415", "全家店到店", "1 件 / 取貨", '<span class="status-chip ok">庫存已回寫</span>']
-        ]
+        orders: {
+          head: ["訂單編號", "來源通路", "金額", "作業狀態"],
+          rows: [
+            ["WB-26122801", "蝦皮購物", "$2,480", '<span class="status-chip ok">已匯入 ERP</span>'],
+            ["WB-26122802", "momo 購物網", "$5,190", '<span class="status-chip sync">揀貨託運中</span>'],
+            ["WB-26122803", "SHOPLINE 官網", "$1,850", '<span class="status-chip ok">自動扣庫存</span>'],
+            ["WB-26122804", "酷澎 Coupang", "$3,420", '<span class="status-chip warn">待確認備註</span>']
+          ]
+        },
+        inventory: {
+          head: ["商品品號", "倉別位置", "可售庫存", "同步狀態"],
+          rows: [
+            ["SKU-A102-BLK", "總倉＋電商倉", "可售 142", '<span class="status-chip ok">全平台同步</span>'],
+            ["SKU-B205-WHT", "總倉", "可售 8", '<span class="status-chip warn">低於安全庫存</span>'],
+            ["SKU-C318-PRO", "北倉＋南倉", "可售 310", '<span class="status-chip ok">全平台同步</span>'],
+            ["SKU-D401-SET", "電商專倉", "可售 64", '<span class="status-chip sync">自動回寫中</span>']
+          ]
+        },
+        shipping: {
+          head: ["託運單號", "物流商", "包裹明細", "出貨狀態"],
+          rows: [
+            ["SHP-9088412", "黑貓宅急便", "1 件 / 常溫", '<span class="status-chip ok">已列印託運單</span>'],
+            ["SHP-9088413", "7-11 交貨便", "2 件 / 取貨", '<span class="status-chip ok">發票已開立</span>'],
+            ["SHP-9088414", "新竹物流", "3 件 / 批發", '<span class="status-chip sync">揀貨完成</span>'],
+            ["SHP-9088415", "全家店到店", "1 件 / 取貨", '<span class="status-chip ok">庫存已回寫</span>']
+          ]
+        }
       };
+      const thead = document.getElementById("console-head");
       const tbody = document.getElementById("console-rows");
       document.querySelectorAll("[data-console-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-console-tab]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          const rows = views[btn.dataset.consoleTab] || views.orders;
-          tbody.innerHTML = rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+          const view = views[btn.dataset.consoleTab] || views.orders;
+          thead.innerHTML = view.head.map((h) => `<th>${h}</th>`).join("");
+          tbody.innerHTML = view.rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
         });
       });
     })();

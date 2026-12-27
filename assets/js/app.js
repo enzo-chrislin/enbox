@@ -19,8 +19,8 @@
   };
 
   function currentPage() {
-    const p = window.location.pathname.split("/").pop() || "index.html";
-    return p === "" ? "index.html" : p;
+    const p = (window.location.pathname.split("/").pop() || "index").replace(/\.html$/i, "");
+    return p === "" ? "index" : p;
   }
 
   /* ------------------------------------------------------------------------
@@ -30,7 +30,7 @@
     const host = document.getElementById("site-header-mount");
     if (!host) return;
     const cur = currentPage();
-    const isActive = (f) => (cur === f ? "active" : "");
+    const isActive = (f) => (cur === f.replace(/\.html$/i, "") ? "active" : "");
 
     host.innerHTML = `
       <div class="top-utility">
