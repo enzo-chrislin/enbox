@@ -104,7 +104,7 @@
           <h3 style="font-size:24px; font-weight:800; margin-bottom:8px;">${item.name}</h3>
           <p style="font-size:15px; color:var(--cyan-bright); font-weight:600; margin-bottom:14px;">${item.headline}</p>
           <p style="font-size:14.5px; color:var(--text-secondary); line-height:1.85; margin-bottom:20px;">${item.summary}</p>
-          <div style="padding:18px; border-radius:14px; background:rgba(5,8,15,0.7); border:1px solid var(--border-subtle); margin-bottom:18px;">
+          <div style="padding:18px; border-radius:14px; background:var(--surface-inset); border:1px solid var(--border-subtle); margin-bottom:18px;">
             <div style="font-size:13px; color:var(--cyan-bright); font-weight:700; margin-bottom:10px;">核心功能與導入亮點</div>
             <ul style="list-style:none; display:grid; gap:8px; font-size:14px; color:var(--text-secondary);">
               ${item.highlights.map((h) => `<li><span style="color:var(--emerald); margin-right:6px;">✓</span>${h}</li>`).join("")}
@@ -147,7 +147,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
                 <span class="eyebrow-pill" style="padding:3px 10px; font-size:11.5px;">${item.group}</span>
-                <span style="font-size:11.5px; color:#6ee7b7; font-weight:600;">${item.badge}</span>
+                <span style="font-size:11.5px; color:var(--text-emerald); font-weight:600;">${item.badge}</span>
               </div>
               <h3 style="font-size:19px; margin-bottom:8px;">${item.name}</h3>
               <p style="font-size:13.5px; color:var(--cyan-bright); font-weight:600; margin-bottom:10px;">${item.headline}</p>

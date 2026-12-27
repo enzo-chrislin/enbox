@@ -18,6 +18,41 @@
     ytUrl: "https://www.youtube.com/channel/UCdXszVzDyiRmec1zOI5wCEg"
   };
 
+  const THEME_KEY = "dataking_theme_mode";
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "standard" || saved === "night") return saved;
+    } catch (_) {}
+    return "night";
+  }
+
+  function applyTheme(mode) {
+    const valid = mode === "standard" ? "standard" : "night";
+    if (valid === "standard") {
+      document.documentElement.setAttribute("data-theme", "standard");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try { localStorage.setItem(THEME_KEY, valid); } catch (_) {}
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      const active = btn.dataset.setTheme === valid;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    const dockToggle = document.getElementById("dock-theme-btn");
+    if (dockToggle) {
+      dockToggle.title = valid === "standard" ? "切換至夜晚護眼模式" : "切換至一般標準模式";
+      dockToggle.innerHTML = valid === "standard"
+        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>'
+        : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    }
+  }
+
+  // Apply saved theme immediately before DOMContentLoaded to avoid flash
+  applyTheme(getSavedTheme());
+
   function currentPage() {
     const p = (window.location.pathname.split("/").pop() || "index").replace(/\.html$/i, "");
     return p === "" ? "index" : p;
@@ -134,6 +169,16 @@
           </nav>
 
           <div class="header-actions">
+            <div class="theme-switch" role="group" aria-label="顯示模式切換">
+              <button type="button" class="theme-opt" data-set-theme="standard" title="切換一般標準模式（明亮日間）">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                <span>標準</span>
+              </button>
+              <button type="button" class="theme-opt" data-set-theme="night" title="切換夜晚護眼模式（深色低眩光）">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                <span>夜晚護眼</span>
+              </button>
+            </div>
             <a href="contact.html#consult-form" class="btn btn-primary btn-sm">免費評估與報價</a>
             <button class="hamburger" id="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -165,6 +210,10 @@
           <a class="mobile-nav-link ${isActive("privacy.html")}" href="privacy.html">隱私權政策</a>
         </nav>
         <div style="margin-top: 22px; display: grid; gap: 10px;">
+          <div class="theme-switch" style="justify-content:center; width:100%;" role="group" aria-label="行動版顯示模式切換">
+            <button type="button" class="theme-opt" style="flex:1; justify-content:center;" data-set-theme="standard">☀️ 一般標準模式</button>
+            <button type="button" class="theme-opt" style="flex:1; justify-content:center;" data-set-theme="night">🌙 夜晚護眼模式</button>
+          </div>
           <a href="contact.html#consult-form" class="btn btn-primary">免費評估需求與報價</a>
           <a href="${BRAND.lineUrl}" target="_blank" rel="noopener" class="btn btn-line">LINE 專人聯繫</a>
         </div>
@@ -208,7 +257,7 @@
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:20px;">
                 <div>
                   <span class="eyebrow-pill" style="margin-bottom:10px;">TAIPEI HQ · 台北總部</span>
-                  <h3 style="font-size:20px; font-weight:700; color:#fff;">藍科創新有限公司</h3>
+                  <h3 style="font-size:20px; font-weight:700; color:var(--text-strong);">藍科創新有限公司</h3>
                   <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">新北市三重區重新路五段 609 巷 12 號 6F-17（湯城園區）</p>
                   <p style="font-size:13.5px; color:var(--text-secondary); margin-top:6px;">
                     TEL <a href="tel:+886-2-2999-6650" style="color:var(--cyan-bright);">+886-2-2999-6650</a> &nbsp;｜&nbsp; FAX +886-2-2999-6099
@@ -241,7 +290,7 @@
             <div class="office-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
               <div>
                 <span class="eyebrow-pill emerald" style="margin-bottom:12px;">DIRECT SUPPORT · 專人支援</span>
-                <h3 style="font-size:20px; font-weight:700; color:#fff; margin-bottom:12px;">與藍科顧問團隊聯繫</h3>
+                <h3 style="font-size:20px; font-weight:700; color:var(--text-strong); margin-bottom:12px;">與藍科顧問團隊聯繫</h3>
                 <p style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">
                   服務時段：${BRAND.hours}<br>
                   官方信箱：<a href="mailto:${BRAND.email}" style="color:var(--cyan-bright);">${BRAND.email}</a>
@@ -280,6 +329,7 @@
       </footer>
 
       <div class="floating-dock" aria-label="快捷功能">
+        <button type="button" class="dock-btn" id="dock-theme-btn" title="切換標準／夜晚護眼模式" aria-label="切換顯示模式"></button>
         <a href="${BRAND.lineUrl}" target="_blank" rel="noopener" class="dock-btn line" title="開啟 LINE 官方帳號對話" aria-label="LINE 官方帳號">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
         </a>
@@ -294,6 +344,16 @@
 
     const topBtn = document.getElementById("scroll-top-btn");
     topBtn && topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
+    const dockThemeBtn = document.getElementById("dock-theme-btn");
+    dockThemeBtn && dockThemeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "standard" ? "night" : "standard";
+      applyTheme(next);
+    });
+    applyTheme(getSavedTheme());
   }
 
   /* ------------------------------------------------------------------------
@@ -319,6 +379,11 @@
     }
 
     function tick() {
+      const isStandard = document.documentElement.getAttribute("data-theme") === "standard";
+      const dotColor = isStandard ? "rgba(2, 132, 199, 0.34)" : "rgba(125, 211, 252, 0.55)";
+      const lineBase = isStandard ? "37, 99, 235" : "56, 189, 248";
+      const lineAlpha = isStandard ? 0.14 : 0.2;
+
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < pts.length; i++) {
         const a = pts[i];
@@ -329,7 +394,7 @@
 
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+        ctx.fillStyle = dotColor;
         ctx.fill();
 
         for (let j = i + 1; j < pts.length; j++) {
@@ -341,7 +406,7 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 135) * 0.2})`;
+            ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 135) * lineAlpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -453,7 +518,7 @@
         <p style="font-size:14.5px; color:var(--text-secondary); margin-bottom:18px;">
           我們已為您彙整評估摘要。請選擇以下任一方式立即傳送給藍科顧問團隊，專人將於服務時段（週一至週五 08:30–18:00）優先回覆：
         </p>
-        <pre style="background:rgba(5,8,15,0.9); border:1px solid var(--border-subtle); border-radius:12px; padding:16px; font-size:13px; color:var(--text-secondary); white-space:pre-wrap; line-height:1.7; margin-bottom:20px;">${summaryText.replace(/</g, "&lt;")}</pre>
+        <pre style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:12px; padding:16px; font-size:13px; color:var(--text-secondary); white-space:pre-wrap; line-height:1.7; margin-bottom:20px;">${summaryText.replace(/</g, "&lt;")}</pre>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" class="btn btn-line" id="copy-and-line">複製摘要並開啟 LINE 傳送</button>
           <a href="${mailto}" class="btn btn-primary">使用 Email 直接寄送</a>
