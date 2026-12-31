@@ -1,0 +1,3 @@
+# Temporary staging/preview domain - block search engine crawling until official domain launch
+User-agent: *
+Disallow: /
