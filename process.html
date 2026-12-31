@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>施工與驗收標準｜機房整線規範與保固維護｜研弘科技有限公司</title>
+  <meta name="description" content="了解研弘科技有限公司從免費場勘、圖面規劃、結構化整線施工、儀器測線認證到完工保固維運的嚴謹工程品質標準。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero blueprint-bg">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首頁</a><span>/</span><span style="color:var(--accent);">施工與驗收標準</span></div>
+        <span class="badge-pill">QUALITY ASSURANCE · 工程標準與驗收規範</span>
+        <h1 class="hero-title" style="max-width:860px;">看得見的俐落整線<br><span class="accent-text">測得出的穩定連線品質</span></h1>
+        <p class="section-desc" style="max-width:760px;">
+          弱電與會議工程不是「有通就好」。研弘科技堅持每一處配管、理線、標籤與聲學調校皆依標準檢核表逐項驗收，讓未來五到十年的維運都省心省力。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6-POINT ACCEPTANCE CHECKLIST -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="badge-pill signal">ACCEPTANCE CHECKLIST · 六大完工驗收檢核</span>
+          <h2 class="section-title">每一次交案，我們都替客戶把關這六件事</h2>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card top-bar-accent">
+            <div class="icon-badge">01</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">全點位儀器測線認證</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">每一條網路資訊插座、機櫃跳線與光纖鏈路皆經儀器逐點驗證通斷與傳輸品質，絕不以肉眼抽查帶過。</p>
+          </article>
+          <article class="card top-bar-signal">
+            <div class="icon-badge signal">02</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">雙端防脫落編號標籤</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">面板端與機櫃 Patch Panel 兩端統一編號貼標，日後 IT 人員換設備或查線一秒定位，告別盲猜拔錯線。</p>
+          </article>
+          <article class="card top-bar-accent">
+            <div class="icon-badge">03</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">機櫃氣流與美學理線</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">依電力線與訊號線分離原則走線，善用水平／垂直理線槽與魔鬼氈束帶（不勒傷線芯），兼顧散熱與美觀。</p>
+          </article>
+          <article class="card top-bar-signal">
+            <div class="icon-badge signal">04</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">會議室實戰收音與視角調校</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">實際與遠端進行 Teams／Zoom 雙向測試，調整麥克風靈敏度、回音消除與攝影機預設角度，確保開會即戰力。</p>
+          </article>
+          <article class="card top-bar-accent">
+            <div class="icon-badge">05</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">施工保護與無塵復原</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">進場做好辦公桌椅與地面防護，每日收工清理粉塵與廢料，尊重您的辦公環境與裝潢質感。</p>
+          </article>
+          <article class="card top-bar-signal">
+            <div class="icon-badge signal">06</div>
+            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:8px;">完整移交清冊與保固維運</h3>
+            <p style="font-size:14px; color:var(--text-secondary);">交付點位編號表、系統帳號權限清冊與操作教學，並提供完整工程保固及長期維護保養支援。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="badge-pill">ENGINEERING FAQ</span>
+          <h2 class="section-title">施工排程、裝潢配合與保固常見問題</h2>
+        </div>
+        <div class="faq-list reveal" id="process-faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const el = document.getElementById("process-faq-list");
+      el.innerHTML = window.YANHONG_DATA.faqs.map((f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button class="faq-q" type="button"><span>${f.q}</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+        </div>
+      `).join("");
+      window.bindFaqAccordions(el);
+    })();
+  </script>
+</body>
+</html>

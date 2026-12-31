@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>場域工程實務｜會議室・機房整線・廠辦監控門禁｜研弘科技有限公司</title>
+  <meta name="description" content="檢視研弘科技有限公司於企業總部會議室、科技廠辦機房整線、商辦裝潢弱電統包、倉儲監控與跨區 IP 電話等多元場域建置實務規劃。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero blueprint-bg">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首頁</a><span>/</span><span style="color:var(--accent);">場域工程實務</span></div>
+        <span class="badge-pill signal">FIELD SCENARIOS · 多元場域建置實務</span>
+        <h1 class="hero-title" style="max-width:860px;">貼近真實空間的工程規劃<br><span class="accent-text">從中小型辦公室到大型廠辦機房</span></h1>
+        <p class="section-desc" style="max-width:760px;">
+          點擊下方各場域分類或任意專案卡片，深入了解我們如何針對現場痛點規劃設備架構、施工步驟與最終交付成果。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs reveal" id="proj-tabs">
+          <button class="filter-btn active" data-group="ALL" type="button">全部場域 (6)</button>
+          <button class="filter-btn" data-group="智慧會議" type="button">智慧會議室</button>
+          <button class="filter-btn" data-group="機房弱電" type="button">機房與弱電工程</button>
+          <button class="filter-btn" data-group="監控門禁" type="button">監控與門禁安防</button>
+          <button class="filter-btn" data-group="企業通信" type="button">企業網路電話</button>
+        </div>
+
+        <div class="grid-2" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>您的空間也有類似的建置或改造需求？</h2>
+          <p>預約研弘科技工程師免費到場勘查，為您規劃最貼合預算與動線的工程方案。</p>
+          <a href="contact.html#survey-form" class="btn btn-primary btn-lg">預約免費現場勘查 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="proj-modal">
+    <div class="modal-box" id="proj-modal-box" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const list = window.YANHONG_DATA.projects;
+      const grid = document.getElementById("projects-grid");
+      const modal = document.getElementById("proj-modal");
+      const modalBox = document.getElementById("proj-modal-box");
+
+      function openProject(p) {
+        modalBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+            <span class="badge-pill signal">${p.group} ・ ${p.scale}</span>
+            <button type="button" class="btn btn-outline btn-sm" id="close-proj-modal">關閉</button>
+          </div>
+          <h3 style="font-size:23px; font-weight:800; color:var(--text-strong); margin-bottom:14px;">${p.title}</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+            ${p.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}
+          </div>
+          <div style="display:grid; gap:14px; margin-bottom:22px;">
+            <div class="inset-panel">
+              <div style="font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">01 現場原始痛點</div>
+              <p style="font-size:14.5px; color:var(--text-secondary);">${p.challenge}</p>
+            </div>
+            <div class="inset-panel">
+              <div style="font-size:12.5px; font-weight:800; color:var(--accent); margin-bottom:4px;">02 研弘建置規劃與工法</div>
+              <p style="font-size:14.5px; color:var(--text-secondary);">${p.work}</p>
+            </div>
+            <div class="inset-panel" style="border-color:rgba(4,120,87,0.35);">
+              <div style="font-size:12.5px; font-weight:800; color:var(--text-signal); margin-bottom:4px;">03 完工驗收效益</div>
+              <p style="font-size:14.5px; color:var(--text-primary);">${p.outcome}</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="contact.html#survey-form" class="btn btn-primary">預約類似場域規劃 →</a>
+            <a href="tel:+886930333089" class="btn btn-signal">致電 0930-333-089</a>
+          </div>
+        `;
+        modal.classList.add("open");
+        document.getElementById("close-proj-modal").addEventListener("click", () => modal.classList.remove("open"));
+      }
+
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+      function render(group) {
+        const filtered = group === "ALL" ? list : list.filter((p) => p.group === group);
+        grid.innerHTML = filtered.map((p) => `
+          <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px; cursor:pointer;" data-proj-id="${p.id}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                <span class="badge-pill">${p.group}</span>
+                <span style="font-size:12.5px; font-weight:700; color:var(--text-signal);">${p.scale}</span>
+              </div>
+              <h3 style="font-size:20px; color:var(--text-strong); margin-bottom:10px;">${p.title}</h3>
+              <p style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">${p.work}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${p.tags.map((t) => `<span class="tag-pill" style="font-size:12px; padding:4px 10px;">${t}</span>`).join("")}
+              </div>
+            </div>
+            <div style="padding-top:12px; border-top:1px solid var(--border-subtle); font-size:13.5px; font-weight:700; color:var(--accent);">
+              檢視完整痛點與驗收成果 →
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-proj-id]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const found = list.find((x) => x.id === el.dataset.projId);
+            if (found) openProject(found);
+          });
+        });
+      }
+
+      document.querySelectorAll("#proj-tabs .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#proj-tabs .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          render(btn.dataset.group);
+        });
+      });
+
+      render("ALL");
+    })();
+  </script>
+</body>
+</html>

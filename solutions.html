@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>核心系統建置｜智慧會議・機房弱電・監控門禁・網路電話｜研弘科技有限公司</title>
+  <meta name="description" content="詳解研弘科技有限公司四大核心工程：智慧視訊會議系統建置、客戶端機房與弱電結構化佈線、4K 智慧監控與門禁安防、企業 IP PBX 網路電話整合。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero blueprint-bg">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首頁</a><span>/</span><span style="color:var(--accent);">核心系統建置</span></div>
+        <span class="badge-pill">SYSTEM ENGINEERING · 四大專業系統建置</span>
+        <h1 class="hero-title" style="max-width:860px;">企業級會議 AV 與弱電機房建置<br><span class="accent-text">每一項系統皆按規範設計與驗證交付</span></h1>
+        <p class="section-desc" style="max-width:780px;">
+          依企業空間規模、人員配置與未來擴充需求量身規劃，涵蓋設備選型、管線配置、安裝調校、儀器測試到教育訓練，確保交付即上線、長期穩定免煩惱。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;">
+          <a href="#sys-conferencing" class="btn btn-outline btn-sm">01 智慧會議系統</a>
+          <a href="#sys-server-elv" class="btn btn-outline btn-sm">02 機房與弱電工程</a>
+          <a href="#sys-surveillance" class="btn btn-outline btn-sm">03 監控與門禁安防</a>
+          <a href="#sys-voip-comm" class="btn btn-outline btn-sm">04 企業網路電話</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid; gap:36px;" id="solutions-list"></div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>需要跨系統整合規劃或專屬設備規格建議？</h2>
+          <p>預約研弘科技工程師免費到場勘查，依照您的現場空間與預算提出最務實的配置與分項報價。</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+            <a href="contact.html#survey-form" class="btn btn-primary btn-lg">預約免費場勘估價 →</a>
+            <a href="projects.html" class="btn btn-outline btn-lg">查看場域工程實務</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const box = document.getElementById("solutions-list");
+      box.innerHTML = window.YANHONG_DATA.solutions.map((s, idx) => `
+        <article class="card card-featured reveal" id="sys-${s.id}" style="padding:36px;">
+          <div class="split-row ${idx % 2 === 1 ? "reverse" : ""}">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+                <span class="badge-pill ${idx % 2 === 1 ? "signal" : ""}">${s.code} · ${s.category}</span>
+              </div>
+              <h2 style="font-size:clamp(24px,3vw,32px); color:var(--text-strong); margin-bottom:10px;">${s.name}</h2>
+              <p style="font-size:15.5px; font-weight:700; color:var(--accent); margin-bottom:14px;">${s.tagline}</p>
+              <p style="font-size:15px; color:var(--text-secondary); line-height:1.85; margin-bottom:22px;">${s.summary}</p>
+              <a href="contact.html#survey-form" class="btn btn-primary btn-sm">預約此系統場勘與報價 →</a>
+            </div>
+            <div class="split-visual" style="display:grid; gap:16px;">
+              <div class="inset-panel">
+                <div style="font-size:13px; font-weight:800; color:var(--accent); margin-bottom:12px;">核心規格與建置項目</div>
+                <ul style="list-style:none; display:grid; gap:10px; font-size:14px; color:var(--text-secondary);">
+                  ${s.specs.map((sp) => `<li><span style="color:var(--text-signal); font-weight:800; margin-right:6px;">✓</span>${sp}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="inset-panel">
+                <div style="font-size:13px; font-weight:800; color:var(--text-signal); margin-bottom:10px;">標準交付文件與服務</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  ${s.deliverables.map((d) => `<span class="tag-pill">${d}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>
