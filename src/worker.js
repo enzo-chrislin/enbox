@@ -141,6 +141,14 @@ async function ensureSchema(db) {
       shipping INTEGER DEFAULT 0,
       total INTEGER DEFAULT 0,
       items_json TEXT DEFAULT '[]',
+      paid_at TEXT DEFAULT '',
+      shipped_at TEXT DEFAULT '',
+      completed_at TEXT DEFAULT '',
+      tracking_no TEXT DEFAULT '',
+      invoice_status TEXT DEFAULT '未開立',
+      invoice_no TEXT DEFAULT '',
+      invoiced_at TEXT DEFAULT '',
+      updated_at TEXT DEFAULT '',
       created_at TEXT NOT NULL
     )`),
     db.prepare(`CREATE TABLE IF NOT EXISTS kv_store (
@@ -149,6 +157,25 @@ async function ensureSchema(db) {
       updated_at TEXT NOT NULL
     )`)
   ]);
+
+  /* Safe live migration for existing D1 orders table */
+  const colsRes = await db.prepare("PRAGMA table_info(orders)").all();
+  const existingCols = new Set((colsRes.results || []).map((c) => c.name));
+  const addCols = [
+    ["paid_at", "TEXT DEFAULT ''"],
+    ["shipped_at", "TEXT DEFAULT ''"],
+    ["completed_at", "TEXT DEFAULT ''"],
+    ["tracking_no", "TEXT DEFAULT ''"],
+    ["invoice_status", "TEXT DEFAULT '未開立'"],
+    ["invoice_no", "TEXT DEFAULT ''"],
+    ["invoiced_at", "TEXT DEFAULT ''"],
+    ["updated_at", "TEXT DEFAULT ''"]
+  ];
+  for (const [colName, colDef] of addCols) {
+    if (!existingCols.has(colName)) {
+      await db.prepare(`ALTER TABLE orders ADD COLUMN ${colName} ${colDef}`).run();
+    }
+  }
 }
 
 function mapMember(row) {
@@ -195,6 +222,14 @@ function mapOrder(row) {
     shipping: Number(row.shipping || 0),
     total: Number(row.total || 0),
     items,
+    paidAt: row.paid_at || "",
+    shippedAt: row.shipped_at || "",
+    completedAt: row.completed_at || "",
+    trackingNo: row.tracking_no || "",
+    invoiceStatus: row.invoice_status || "未開立",
+    invoiceNo: row.invoice_no || "",
+    invoicedAt: row.invoiced_at || "",
+    updatedAt: row.updated_at || "",
     createdAt: row.created_at
   };
 }
@@ -415,8 +450,34 @@ async function handleApi(request, env) {
       const orderNo = decodeURIComponent(path.slice("/api/admin/orders/".length));
       if (method === "PATCH") {
         const b = await readJson(request);
-        await db.prepare("UPDATE orders SET status = ? WHERE order_no = ?").bind(String(b.status || "待確認"), orderNo).run();
-        return json({ ok: true });
+        const cur = await db.prepare("SELECT * FROM orders WHERE order_no = ?").bind(orderNo).first();
+        if (!cur) return json({ ok: false, error: "找不到此訂單" }, 404);
+        const now = new Date().toISOString();
+        const nextStatus = b.status != null ? String(b.status) : (cur.status || "待確認");
+        const nextTracking = b.trackingNo != null ? String(b.trackingNo).trim() : (cur.tracking_no || "");
+        const nextInvoiceStatus = b.invoiceStatus != null ? String(b.invoiceStatus).trim() : (cur.invoice_status || "未開立");
+        const nextInvoiceNo = b.invoiceNo != null ? String(b.invoiceNo).trim().toUpperCase() : (cur.invoice_no || "");
+        let paidAt = b.paidAt != null ? String(b.paidAt).trim() : (cur.paid_at || "");
+        let shippedAt = b.shippedAt != null ? String(b.shippedAt).trim() : (cur.shipped_at || "");
+        let completedAt = b.completedAt != null ? String(b.completedAt).trim() : (cur.completed_at || "");
+        let invoicedAt = b.invoicedAt != null ? String(b.invoicedAt).trim() : (cur.invoiced_at || "");
+
+        if (b.status != null) {
+          if (nextStatus === "已付款" && !paidAt) paidAt = now;
+          if (nextStatus === "已出貨" && !shippedAt) shippedAt = now;
+          if (nextStatus === "已完成") {
+            if (!completedAt) completedAt = now;
+            if (!shippedAt) shippedAt = now;
+          }
+        }
+        if (b.invoiceStatus === "已開立" && !invoicedAt) invoicedAt = now;
+        if (b.invoiceStatus === "未開立" && b.invoicedAt == null) invoicedAt = "";
+
+        await db.prepare(
+          `UPDATE orders SET status = ?, tracking_no = ?, invoice_status = ?, invoice_no = ?, invoiced_at = ?, paid_at = ?, shipped_at = ?, completed_at = ?, updated_at = ? WHERE order_no = ?`
+        ).bind(nextStatus, nextTracking, nextInvoiceStatus, nextInvoiceNo, invoicedAt, paidAt, shippedAt, completedAt, now, orderNo).run();
+        const updated = await db.prepare("SELECT * FROM orders WHERE order_no = ?").bind(orderNo).first();
+        return json({ ok: true, order: mapOrder(updated) });
       }
       if (method === "DELETE") {
         await db.prepare("DELETE FROM orders WHERE order_no = ?").bind(orderNo).run();

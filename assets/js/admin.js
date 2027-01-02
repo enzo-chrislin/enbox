@@ -741,21 +741,72 @@
       return;
     }
 
+    const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString("zh-TW", { hour12: false }) : "—");
+    const toLocalInput = (iso) => {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      const p = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
+    const fromLocalInput = (val) => (val ? new Date(val).toISOString() : "");
     const statuses = ["待確認", "已付款", "已出貨", "已完成", "已取消"];
+    const invStatuses = ["未開立", "已開立", "已作廢", "已折讓"];
+
     root.innerHTML = orders.map((o, idx) => `
       <div class="card" style="padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
           <div>
             <strong style="font-size:16px; color:var(--text-strong);">訂單 ${esc(o.orderNo)}</strong>
-            <span style="font-size:12.5px; color:var(--text-muted); margin-left:8px;">${new Date(o.createdAt).toLocaleString("zh-TW")}</span>
+            <span style="font-size:12.5px; color:var(--text-muted); margin-left:8px;">下單：${fmtTime(o.createdAt)}</span>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <select class="select-ctrl" style="width:auto; padding:6px 12px;" data-order-status="${idx}">
               ${statuses.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
             </select>
             <button type="button" class="btn btn-danger btn-sm" style="padding:5px 10px;" data-order-del="${idx}">刪除</button>
           </div>
         </div>
+
+        <div class="inset-panel" style="display:grid; gap:12px; margin-bottom:12px; padding:14px 16px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:10px;">
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">🚚 出貨日期時間選擇</label>
+              <input type="datetime-local" class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" data-shipped-input="${idx}" value="${toLocalInput(o.shippedAt)}">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">✅ 完成日期時間選擇</label>
+              <input type="datetime-local" class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" data-completed-input="${idx}" value="${toLocalInput(o.completedAt)}">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">📦 物流業者與單號</label>
+              <input type="text" class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" data-tracking-input="${idx}" value="${esc(o.trackingNo || "")}" placeholder="如 黑貓 9012-3456">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:10px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">🧾 電子發票開立狀態</label>
+              <select class="select-ctrl" style="padding:6px 10px; font-size:12.5px;" data-inv-status="${idx}">
+                ${invStatuses.map((s) => `<option value="${s}" ${(o.invoiceStatus || "未開立") === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">發票號碼（如 AB-12345678）</label>
+              <input type="text" class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" data-inv-no="${idx}" value="${esc(o.invoiceNo || "")}" placeholder="AB-12345678">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:12px; margin-bottom:4px;">發票開立日期時間</label>
+              <input type="datetime-local" class="input-ctrl" style="padding:6px 10px; font-size:12.5px;" data-invoiced-input="${idx}" value="${toLocalInput(o.invoicedAt)}">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--text-muted);">儲存後將立即同步顯示於客戶「會員中心 → 購買紀錄查詢」</span>
+            <button type="button" class="btn btn-primary btn-sm" style="padding:6px 16px;" data-save-order-meta="${idx}">✓ 儲存出貨時間與發票設定</button>
+          </div>
+        </div>
+
         <div style="font-size:13.5px; color:var(--text-secondary); line-height:1.8; margin-bottom:10px;">
           收件人：<strong>${esc(o.customerName)}</strong>（${esc(o.phone)}${o.tel ? ` / ${esc(o.tel)}` : ""}）｜地址：${esc(o.address)}<br>
           付款：${esc(o.payment)} ｜發票：${esc(o.invoice)}${o.companyTitle ? `（${esc(o.companyTitle)}${o.taxId ? ` / 統編 ${esc(o.taxId)}` : ""}）` : (o.taxId ? `（統編 ${esc(o.taxId)}）` : "")}${o.invoiceEmail ? ` ｜發票信箱：${esc(o.invoiceEmail)}` : ""}${o.coupon ? ` ｜優惠碼：${esc(o.coupon)}` : ""}
@@ -770,15 +821,45 @@
       </div>
     `).join("");
 
-    root.querySelectorAll("[data-order-status]").forEach((s) => s.addEventListener("change", async () => {
-      const ord = orders[+s.dataset.orderStatus];
-      ord.status = s.value;
+    async function patchOrder(idx, payload, successMsg) {
+      const ord = orders[idx];
+      const now = new Date().toISOString();
       if (cloudMode && adminToken()) {
-        await window.YHCloud.request(`/api/admin/orders/${encodeURIComponent(ord.orderNo)}`, { method: "PATCH", token: adminToken(), body: { status: s.value } });
+        const res = await window.YHCloud.request(`/api/admin/orders/${encodeURIComponent(ord.orderNo)}`, { method: "PATCH", token: adminToken(), body: payload });
+        if (res.ok && res.order) orders[idx] = res.order;
+        else { toast(res.error || "更新失敗，請重試"); return; }
       } else {
+        Object.assign(ord, payload);
+        if (payload.status === "已出貨" && !ord.shippedAt) ord.shippedAt = now;
+        if (payload.status === "已完成") { if (!ord.completedAt) ord.completedAt = now; if (!ord.shippedAt) ord.shippedAt = now; }
+        if (payload.invoiceStatus === "已開立" && !ord.invoicedAt) ord.invoicedAt = now;
+        ord.updatedAt = now;
         saveOrders(orders);
       }
-      toast(`✓ 訂單 ${ord.orderNo} 狀態已更新為「${s.value}」`);
+      renderOrders();
+      toast(successMsg);
+    }
+
+    root.querySelectorAll("[data-order-status]").forEach((s) => s.addEventListener("change", () => {
+      const idx = +s.dataset.orderStatus;
+      patchOrder(idx, { status: s.value }, `✓ 訂單 ${orders[idx].orderNo} 已更新為「${s.value}」並同步時間`);
+    }));
+    root.querySelectorAll("[data-save-order-meta]").forEach((b) => b.addEventListener("click", () => {
+      const idx = +b.dataset.saveOrderMeta;
+      const shippedVal = fromLocalInput(root.querySelector(`[data-shipped-input="${idx}"]`)?.value);
+      const completedVal = fromLocalInput(root.querySelector(`[data-completed-input="${idx}"]`)?.value);
+      const trackingNo = (root.querySelector(`[data-tracking-input="${idx}"]`)?.value || "").trim();
+      const invoiceStatus = root.querySelector(`[data-inv-status="${idx}"]`)?.value || "未開立";
+      const invoiceNo = (root.querySelector(`[data-inv-no="${idx}"]`)?.value || "").trim().toUpperCase();
+      const invoicedVal = fromLocalInput(root.querySelector(`[data-invoiced-input="${idx}"]`)?.value);
+      patchOrder(idx, {
+        shippedAt: shippedVal,
+        completedAt: completedVal,
+        trackingNo,
+        invoiceStatus,
+        invoiceNo,
+        invoicedAt: invoicedVal || (invoiceStatus === "已開立" ? new Date().toISOString() : "")
+      }, `✓ 已儲存訂單 ${orders[idx].orderNo} 出貨時間與電子發票資訊`);
     }));
     root.querySelectorAll("[data-order-del]").forEach((b) => b.addEventListener("click", async () => {
       const ord = orders[+b.dataset.orderDel];
@@ -796,10 +877,10 @@
   document.getElementById("btn-export-orders-csv")?.addEventListener("click", () => {
     const orders = loadOrders();
     if (!orders.length) { toast("目前沒有訂單可匯出"); return; }
-    const header = ["訂單編號", "建立時間", "狀態", "收件人", "手機", "聯絡電話", "地址", "付款方式", "發票類型", "公司抬頭", "統編", "發票信箱", "優惠碼", "應付總額", "商品明細"];
+    const header = ["訂單編號", "建立時間", "狀態", "付款時間", "出貨時間", "完成時間", "物流單號", "電子發票狀態", "發票號碼", "發票開立時間", "收件人", "手機", "聯絡電話", "地址", "付款方式", "發票類型", "公司抬頭", "統編", "發票信箱", "優惠碼", "應付總額", "商品明細"];
     const csvRows = [header.join(",")].concat(orders.map((o) => {
       const itemsStr = (o.items || []).map((i) => `${i.name}(${i.variant})x${i.qty}`).join(" / ");
-      return [o.orderNo, o.createdAt, o.status, o.customerName, o.phone, o.tel || "", o.address, o.payment, o.invoice, o.companyTitle || "", o.taxId || "", o.invoiceEmail || "", o.coupon || "", o.total, itemsStr]
+      return [o.orderNo, o.createdAt, o.status, o.paidAt || "", o.shippedAt || "", o.completedAt || "", o.trackingNo || "", o.invoiceStatus || "未開立", o.invoiceNo || "", o.invoicedAt || "", o.customerName, o.phone, o.tel || "", o.address, o.payment, o.invoice, o.companyTitle || "", o.taxId || "", o.invoiceEmail || "", o.coupon || "", o.total, itemsStr]
         .map((v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",");
     }));
     downloadText("\uFEFF" + csvRows.join("\n"), `enbox-orders-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8");
