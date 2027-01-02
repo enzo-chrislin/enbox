@@ -345,14 +345,13 @@
             </div>
 
             <div>
-              <h4 style="font-size:15px; font-weight:800; color:var(--text-strong); margin-bottom:12px;">顧客服務與獨立專區</h4>
+              <h4 style="font-size:15px; font-weight:800; color:var(--text-strong); margin-bottom:12px;">顧客服務</h4>
               <div style="display:grid; gap:8px; font-size:13.5px; color:var(--text-secondary);">
                 <a href="enterprise.html">企業大量採購與福委方案</a>
                 <a href="support.html">配送、保固與退換貨須知</a>
                 <a href="cart.html">我的購物袋與結帳</a>
                 <a href="privacy.html">隱私權與購物條款</a>
-                <a href="yanhong-corp/">研弘工程形象官網（獨立版）</a>
-                <a href="dataking/">藍科 DATAKING ERP（獨立版）</a>
+                <a href="contact.html">聯絡線上客服</a>
               </div>
             </div>
 
