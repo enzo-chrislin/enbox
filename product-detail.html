@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>商品詳情｜enbox. 找質感好物</title>
-  <meta name="description" content="檢視 enbox select 質感 3C、小家電與美學收納商品完整規格、分期優惠、保固與配送說明。">
+  <title>商品詳情｜ENBOX SELECT 精緻生活選物</title>
+  <meta name="description" content="檢視 ENBOX SELECT 精緻 3C、小家電與美學收納商品完整規格、保固與配送說明。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,43 +14,22 @@
 <body>
   <div id="store-header-mount"></div>
 
-  <main class="section" style="padding-top:26px; padding-bottom:96px;">
+  <main class="section" style="padding-top:36px;">
     <div class="container">
-      <div id="pdp-breadcrumb" style="font-size:12.5px; color:var(--text-muted); margin-bottom:20px;"></div>
+      <div id="pdp-breadcrumb" style="font-size:13px; color:var(--text-muted); margin-bottom:22px;"></div>
       <div id="pdp-root"></div>
 
-      <!-- Recently Viewed & Recommendations -->
-      <section id="recent-wrap" style="margin-top:64px; display:none;">
-        <div class="section-head-row"><h2 class="section-title" style="font-size:22px;">最近瀏覽</h2></div>
-        <div class="grid-4" id="recent-grid"></div>
-      </section>
-
-      <section style="margin-top:56px;">
-        <div class="section-head-row">
-          <h2 class="section-title" style="font-size:22px;">你可能也會喜歡</h2>
-          <a href="products.html" class="view-all-link">看全部好物 ›</a>
+      <section style="margin-top:64px;">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-title serif" style="font-size:26px;">您可能也會喜歡</h2>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">看全館商品 →</a>
         </div>
-        <div class="grid-4" id="related-grid"></div>
+        <div class="grid-4" id="pdp-related"></div>
       </section>
     </div>
   </main>
-
-  <!-- Sticky Bottom Buy Bar (citiesocial Signature PDP UX) -->
-  <div class="sticky-pdp-bar" id="sticky-pdp-bar">
-    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <div id="sticky-art"></div>
-        <div>
-          <div id="sticky-name" style="font-size:14px; font-weight:700; color:var(--text-strong);"></div>
-          <div id="sticky-price" style="font-size:15px; font-weight:800; color:var(--coral);"></div>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button type="button" class="btn btn-outline btn-sm" id="sticky-add">加入購物車</button>
-        <button type="button" class="btn btn-primary btn-sm" id="sticky-buy">直接購買</button>
-      </div>
-    </div>
-  </div>
 
   <div id="store-footer-mount"></div>
 
@@ -60,244 +39,103 @@
     (function () {
       const D = window.YH_STORE_DATA;
       const id = new URLSearchParams(window.location.search).get("id");
-      const p = D.products.find((x) => x.id === id) || D.products[0];
-      document.title = `${p.name}｜enbox. 找質感好物`;
-      window.YHCart.trackRecent(p.id);
-
-      const pct = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-      const perMonth = Math.ceil(p.price / 6);
-      const wished = window.YHCart.getWishlist().includes(p.id);
+      const prod = D.products.find((p) => p.id === id) || D.products[0];
+      document.title = `${prod.name}｜ENBOX SELECT 精緻生活選物`;
 
       document.getElementById("pdp-breadcrumb").innerHTML = `
-        <a href="index.html">首頁</a> › <a href="products.html?cat=${p.category}">${p.categoryName}</a> › <span style="color:var(--text-strong); font-weight:700;">${p.name}</span>
+        <a href="index.html">選物首頁</a> / <a href="products.html?cat=${prod.category}">${prod.categoryName}</a> / <span style="color:var(--brand); font-weight:700;">${prod.name}</span>
       `;
 
+      let selectedVariant = prod.variants[0];
       let qty = 1;
-      let galleryIdx = 0;
-      const galleryLabels = ["商品主視覺", "細節工藝視角", "桌面情境尺寸"];
 
       const root = document.getElementById("pdp-root");
       root.innerHTML = `
         <div class="pdp-grid">
-          <!-- Left: 1:1 Gallery with Arrows + Thumbnails -->
-          <div>
-            <div class="pdp-gallery-main">
-              <div style="text-align:center;">
-                <span class="pill coral" style="margin-bottom:14px;">${p.badge}</span>
-                <div id="pdp-main-art">${window.renderProductArt(p.iconType, 220)}</div>
-                <div id="pdp-gallery-caption" style="margin-top:14px; font-size:12.5px; color:var(--text-muted);">${galleryLabels[0]} ｜ 編號 ${p.sku}</div>
+          <div class="pdp-stage">
+            <div style="text-align:center;">
+              <div style="margin-bottom:18px; display:flex; justify-content:center; gap:8px;">
+                <span class="pill promo">${prod.badge}</span>
+                <span class="pill ok">台灣現貨供應</span>
               </div>
-              <button type="button" class="carousel-arrow prev" id="gal-prev" aria-label="上一張">‹</button>
-              <button type="button" class="carousel-arrow next" id="gal-next" aria-label="下一張">›</button>
-            </div>
-            <div class="pdp-thumbs">
-              ${galleryLabels.map((lbl, i) => `
-                <button type="button" class="pdp-thumb ${i === 0 ? "active" : ""}" data-gal="${i}">
-                  ${window.renderProductArt(p.iconType, 56)}
-                  <span style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">${lbl}</span>
-                </button>
-              `).join("")}
+              ${window.renderProductArt(prod.iconType, 210)}
+              <div style="margin-top:18px; font-size:12.5px; color:var(--text-muted);">商品編號：${prod.sku}</div>
             </div>
           </div>
 
-          <!-- Right: High-Conversion citiesocial Buy-Box -->
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--border-subtle); flex-wrap:wrap;">
-              <span style="font-size:13.5px; font-weight:800; color:var(--coral);">⚡ 限時特惠${pct ? ` ${100 - pct} 折` : ""}</span>
-              <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">倒數 <span class="js-pdp-countdown" style="color:var(--coral);">01 天 : 09 時 : 48 分 : 00 秒</span></span>
+            <div style="font-size:13px; font-weight:700; color:var(--brand); margin-bottom:6px;">${prod.categoryName}</div>
+            <h1 class="serif" style="font-size:clamp(24px,3vw,34px); color:var(--text-strong); line-height:1.3; margin-bottom:10px;">${prod.name}</h1>
+            <p style="font-size:15px; color:var(--text-secondary); margin-bottom:14px;">${prod.shortSpec}</p>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">
+              ★ ${prod.rating} 滿意評價（已售出 ${prod.sold} 件） ｜ 庫存尚有 ${prod.stock} 組
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <a href="products.html?brand=${encodeURIComponent(p.brand)}" style="font-size:14px; font-weight:700; color:var(--text-secondary); text-decoration:underline; text-underline-offset:3px;">${p.brand}</a>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="icon-action-btn ${wished ? "wished" : ""}" data-wish-toggle="${p.id}" title="收藏商品" aria-label="收藏商品" style="width:36px; height:36px;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                </button>
-                <button type="button" class="icon-action-btn" id="share-btn" title="複製商品連結" aria-label="分享商品連結" style="width:36px; height:36px;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                </button>
+            <div class="inset-panel" style="margin-bottom:20px;">
+              <div class="price-row" style="margin:0;">
+                <span class="price-now" style="font-size:28px;">${window.YHCart.formatNT(prod.price)}</span>
+                ${prod.oldPrice > prod.price ? `<span class="price-old" style="font-size:15px;">原價 ${window.YHCart.formatNT(prod.oldPrice)}</span>` : ""}
+              </div>
+              <div style="font-size:12.5px; color:var(--ok); font-weight:700; margin-top:6px;">
+                ✓ 結帳輸入優惠碼 ENBOX95 再享 95 折 ｜ 滿 NT$2,000 免運費
               </div>
             </div>
 
-            <h1 style="font-size:clamp(22px,2.6vw,28px); font-weight:800; color:var(--text-strong); line-height:1.35; margin-bottom:14px;">${p.name}</h1>
-
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-              <span style="font-size:28px; font-weight:800; color:var(--text-strong); font-variant-numeric:tabular-nums;">${window.YHCart.formatNT(p.price)}</span>
-              ${p.oldPrice > p.price ? `<span style="font-size:15px; color:var(--text-muted); text-decoration:line-through;">${window.YHCart.formatNT(p.oldPrice)}</span>` : ""}
-              ${pct ? `<span class="pill coral">-${pct}%</span>` : ""}
-            </div>
-            <div style="font-size:13px; font-weight:700; color:var(--coral); margin-bottom:18px;">🔥 已有 ${p.sold} 人購買 ｜ ★ ${p.rating} 好評</div>
-
-            <!-- Installment & Shipping -->
-            <div style="display:grid; gap:10px; font-size:13.5px; padding:14px 0; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle); margin-bottom:18px;">
-              <div style="display:grid; grid-template-columns:76px 1fr; gap:8px;">
-                <span style="color:var(--text-muted); font-weight:700;">分期付款</span>
-                <span>最高 6 期 0 利率，每期約 <strong>${window.YHCart.formatNT(perMonth)}</strong></span>
+            <div style="margin-bottom:20px;">
+              <div class="field-label">選擇款式／規格</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;" id="variant-list">
+                ${prod.variants.map((v, i) => `<button type="button" class="variant-btn ${i === 0 ? "active" : ""}" data-var="${v}">${v}</button>`).join("")}
               </div>
-              <div style="display:grid; grid-template-columns:76px 1fr; gap:8px; align-items:center;">
-                <span style="color:var(--text-muted); font-weight:700;">配送方式</span>
-                <div style="display:flex; gap:14px; flex-wrap:wrap;">
-                  <label style="cursor:pointer;"><input type="radio" name="ship_mode" checked> ENBOX 宅配</label>
-                  <label style="cursor:pointer;"><input type="radio" name="ship_mode"> 超商取貨</label>
+            </div>
+
+            <div style="margin-bottom:22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+              <div class="qty-stepper">
+                <button type="button" id="qty-dec" aria-label="減少數量">-</button>
+                <span id="qty-val">1</span>
+                <button type="button" id="qty-inc" aria-label="增加數量">+</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="pdp-add-btn" style="flex:1; min-width:170px;">加入購物袋</button>
+              <button type="button" class="btn btn-ok btn-lg" id="pdp-buy-btn">立即結帳 →</button>
+            </div>
+
+            <div class="card" style="padding:20px;">
+              <h2 style="font-size:16px; color:var(--text-strong); margin-bottom:12px;">詳細產品規格與保固</h2>
+              <div style="display:grid; gap:10px; font-size:14px;">
+                ${Object.entries(prod.specs).map(([k, v]) => `
+                  <div style="display:grid; grid-template-columns:110px 1fr; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+                    <strong style="color:var(--text-muted);">${k}</strong>
+                    <span style="color:var(--text-secondary);">${v}</span>
+                  </div>
+                `).join("")}
+                <div style="display:grid; grid-template-columns:110px 1fr; gap:10px;">
+                  <strong style="color:var(--text-muted);">售後保固</strong>
+                  <span style="color:var(--ok); font-weight:700;">${prod.warranty}</span>
                 </div>
               </div>
-              <div style="display:grid; grid-template-columns:76px 1fr; gap:8px;">
-                <span style="color:var(--text-muted); font-weight:700;">預計出貨</span>
-                <span style="color:var(--ok); font-weight:700;">台灣現貨・下單後 1–2 個工作天依序出貨</span>
-              </div>
-            </div>
-
-            <!-- Variant Dropdown & Qty -->
-            <div class="field-group">
-              <label class="field-label" for="pdp-variant">規格款式</label>
-              <select id="pdp-variant" class="select-ctrl">
-                ${p.variants.map((v) => `<option value="${v}">${v}</option>`).join("")}
-              </select>
-            </div>
-
-            <div class="field-group">
-              <span class="field-label">購買數量（現貨 ${p.stock} 件）</span>
-              <div class="qty-stepper" style="width:100%; justify-content:space-between;">
-                <button type="button" id="q-dec" aria-label="減少数量">−</button>
-                <span id="q-val">1</span>
-                <button type="button" id="q-inc" aria-label="增加數量">+</button>
-              </div>
-            </div>
-
-            <!-- Dual CTAs -->
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;" id="pdp-main-ctas">
-              <button type="button" class="btn btn-outline btn-lg" id="pdp-add">加入購物車</button>
-              <button type="button" class="btn btn-primary btn-lg" id="pdp-buy">直接購買</button>
-            </div>
-
-            <!-- 4 Trust Icons -->
-            <div class="trust-row-4">
-              <div><strong>🚚 滿額免運</strong><div style="color:var(--text-muted); font-size:11px;">滿 $2,000 免運</div></div>
-              <div><strong>✓ 正品保證</strong><div style="color:var(--text-muted); font-size:11px;">台灣原廠保固</div></div>
-              <div><strong>☎ 專人客服</strong><div style="color:var(--text-muted); font-size:11px;">02-27202377</div></div>
-              <div><strong>↺ 七天鑑賞</strong><div style="color:var(--text-muted); font-size:11px;">安心退換保障</div></div>
-            </div>
-
-            <!-- Mint-Badged Discount Promotions List -->
-            <div style="margin-top:16px;">
-              <div style="font-size:13.5px; font-weight:800; color:var(--text-strong); margin-bottom:6px;">折扣優惠</div>
-              <div class="promo-list-row"><span class="pill">全站</span><span>全館單筆滿 NT$ 2,000 即享免運費配送</span></div>
-              <div class="promo-list-row"><span class="pill">優惠碼</span><span>結帳輸入 <strong>ENBOX95</strong> 立即享 95 折優惠</span></div>
-              <div class="promo-list-row"><span class="pill">發票</span><span>支援二聯式雲端載具與企業三聯式統編發票</span></div>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;">
-              ${(p.tags || []).map((t) => `<a class="pill teal" href="products.html?tag=${encodeURIComponent(t)}">#${t}</a>`).join("")}
             </div>
           </div>
         </div>
-
-        <!-- Below-the-fold Story, Specs & Accordions -->
-        <section style="margin-top:56px; max-width:920px;">
-          <div style="border-top:2px solid var(--text-strong); padding-top:24px; margin-bottom:32px;">
-            <h2 class="section-title" style="font-size:21px; margin-bottom:14px;">商品特色與介紹</h2>
-            <p style="font-size:15px; color:var(--text-secondary); line-height:1.9; margin-bottom:14px;">${p.story}</p>
-            <div id="pdp-more-story" style="display:none; padding:16px; border-radius:8px; background:var(--surface-inset); font-size:14.5px; color:var(--text-secondary); line-height:1.85; margin-bottom:14px;">
-              <strong>編輯選品筆記：</strong>${p.shortSpec}。本產品由 <strong>恩左科技有限公司</strong> 嚴格把關出貨，享 <strong>${p.warranty}</strong>，適合重視空間質感與高效日常的個人或企業團隊。
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" id="toggle-story-btn">展開全部介紹 ▾</button>
-          </div>
-
-          <div style="margin-bottom:32px;">
-            <h2 class="section-title" style="font-size:21px; margin-bottom:14px;">商品規格</h2>
-            <div class="card" style="padding:20px;">
-              ${Object.entries(p.specs).map(([k, v]) => `
-                <div style="display:grid; grid-template-columns:130px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-subtle); font-size:14px;">
-                  <strong style="color:var(--text-muted);">${k}</strong>
-                  <span style="color:var(--text-primary);">${v}</span>
-                </div>
-              `).join("")}
-              <div style="display:grid; grid-template-columns:130px 1fr; gap:12px; padding:10px 0; font-size:14px;">
-                <strong style="color:var(--text-muted);">保固期限</strong>
-                <span style="color:var(--ok); font-weight:700;">${p.warranty}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Collapsible Info Accordions -->
-          <div>
-            <div class="acc-item">
-              <button type="button" class="acc-btn"><span>運送說明</span><span>+</span></button>
-              <div class="acc-body"><div class="acc-inner">單筆消費滿 NT$ 2,000 免運費（未滿酌收運費 NT$ 120）。現貨商品於確認訂單後 1–2 個工作天出貨，台灣本島一般 1–3 個工作天送達。</div></div>
-            </div>
-            <div class="acc-item">
-              <button type="button" class="acc-btn"><span>退購須知與七天鑑賞期</span><span>+</span></button>
-              <div class="acc-body"><div class="acc-inner">依消保法享有商品到貨次日起 7 天猶豫期（非試用期），退貨請維持全新未拆封與原包裝完整。如有新品瑕疵，請致電客服專線 <a href="tel:+886227202377" style="color:var(--brand); font-weight:700;">02-27202377</a> 免費換新。</div></div>
-            </div>
-          </div>
-        </section>
       `;
 
-      // Gallery controls
-      const thumbs = root.querySelectorAll("[data-gal]");
-      const capEl = document.getElementById("pdp-gallery-caption");
-      function setGal(n) {
-        galleryIdx = (n + galleryLabels.length) % galleryLabels.length;
-        thumbs.forEach((t, i) => t.classList.toggle("active", i === galleryIdx));
-        capEl.textContent = `${galleryLabels[galleryIdx]} ｜ 編號 ${p.sku}`;
-      }
-      document.getElementById("gal-prev").addEventListener("click", () => setGal(galleryIdx - 1));
-      document.getElementById("gal-next").addEventListener("click", () => setGal(galleryIdx + 1));
-      thumbs.forEach((t) => t.addEventListener("click", () => setGal(+t.dataset.gal)));
-
-      // Qty & Add / Buy
-      const qVal = document.getElementById("q-val");
-      const varSel = document.getElementById("pdp-variant");
-      document.getElementById("q-dec").addEventListener("click", () => { qty = Math.max(1, qty - 1); qVal.textContent = qty; });
-      document.getElementById("q-inc").addEventListener("click", () => { qty = Math.min(p.stock, qty + 1); qVal.textContent = qty; });
-      const doAdd = () => window.YHCart.add(p.id, qty, varSel.value);
-      const doBuy = () => { doAdd(); window.location.href = "cart.html"; };
-      document.getElementById("pdp-add").addEventListener("click", doAdd);
-      document.getElementById("pdp-buy").addEventListener("click", doBuy);
-
-      // Share button
-      document.getElementById("share-btn").addEventListener("click", () => {
-        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
-        window.YHCart.showToast("✓ 已複製商品連結");
-      });
-
-      // Expandable story & accordions
-      const moreStory = document.getElementById("pdp-more-story");
-      document.getElementById("toggle-story-btn").addEventListener("click", (e) => {
-        const show = moreStory.style.display === "none";
-        moreStory.style.display = show ? "block" : "none";
-        e.currentTarget.textContent = show ? "收合介紹 ▴" : "展開全部介紹 ▾";
-      });
-      root.querySelectorAll(".acc-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const body = btn.nextElementSibling;
-          const open = body.style.maxHeight && body.style.maxHeight !== "0px";
-          body.style.maxHeight = open ? "0px" : body.scrollHeight + "px";
-          btn.lastElementChild.textContent = open ? "+" : "−";
+      document.querySelectorAll("#variant-list .variant-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#variant-list .variant-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          selectedVariant = b.dataset.var;
         });
       });
 
-      // Sticky bottom buy bar
-      document.getElementById("sticky-art").innerHTML = window.renderProductArt(p.iconType, 40);
-      document.getElementById("sticky-name").textContent = p.name;
-      document.getElementById("sticky-price").textContent = window.YHCart.formatNT(p.price);
-      document.getElementById("sticky-add").addEventListener("click", doAdd);
-      document.getElementById("sticky-buy").addEventListener("click", doBuy);
-      const stickyBar = document.getElementById("sticky-pdp-bar");
-      window.addEventListener("scroll", () => stickyBar.classList.toggle("visible", window.scrollY > 520), { passive: true });
+      const qEl = document.getElementById("qty-val");
+      document.getElementById("qty-dec").addEventListener("click", () => { qty = Math.max(1, qty - 1); qEl.textContent = qty; });
+      document.getElementById("qty-inc").addEventListener("click", () => { qty = Math.min(prod.stock, qty + 1); qEl.textContent = qty; });
+      document.getElementById("pdp-add-btn").addEventListener("click", () => window.YHCart.add(prod.id, qty, selectedVariant));
+      document.getElementById("pdp-buy-btn").addEventListener("click", () => {
+        window.YHCart.add(prod.id, qty, selectedVariant);
+        window.location.href = "cart.html";
+      });
 
-      // Recently viewed & related
-      const recIds = window.YHCart.getRecent().filter((x) => x !== p.id).slice(0, 4);
-      if (recIds.length) {
-        document.getElementById("recent-wrap").style.display = "block";
-        document.getElementById("recent-grid").innerHTML = recIds
-          .map((rid) => D.products.find((x) => x.id === rid)).filter(Boolean)
-          .map((x) => window.renderProductCard(x)).join("");
-      }
-      const rel = D.products.filter((x) => x.id !== p.id).sort((a, b) => (a.category === p.category ? -1 : 1)).slice(0, 4);
-      document.getElementById("related-grid").innerHTML = rel.map((x) => window.renderProductCard(x)).join("");
-
-      window.startCountdown(".js-pdp-countdown", 33.8);
+      const related = D.products.filter((p) => p.id !== prod.id).sort((a, b) => (a.category === prod.category ? -1 : 1)).slice(0, 4);
+      document.getElementById("pdp-related").innerHTML = related.map(window.renderProductCard).join("");
     })();
   </script>
 </body>

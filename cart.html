@@ -76,7 +76,7 @@
                             <a href="product-detail.html?id=${encodeURIComponent(item.id)}" style="font-weight:800; color:var(--text-strong);">${item.name}</a>
                             <div style="font-size:12px; color:var(--text-muted);">${item.variant} ｜ ${item.sku}</div>
                           </div>
-                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; color:var(--coral);" data-rm="${idx}">移除</button>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; color:var(--promo);" data-rm="${idx}">移除</button>
                         </div>
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                           <div class="qty-stepper" style="height:32px;">
@@ -84,7 +84,7 @@
                             <span style="min-width:30px; font-size:13.5px;">${item.qty}</span>
                             <button type="button" style="height:32px; width:30px;" data-inc="${idx}">+</button>
                           </div>
-                          <strong style="font-size:16px; color:var(--coral);">${window.YHCart.formatNT(item.price * item.qty)}</strong>
+                          <strong style="font-size:16px; color:var(--promo);">${window.YHCart.formatNT(item.price * item.qty)}</strong>
                         </div>
                       </div>
                     </div>
@@ -148,7 +148,7 @@
               </div>
               <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px; margin-bottom:16px;">
                 <strong style="font-size:16px;">應付總金額（含稅）</strong>
-                <strong style="font-size:24px; color:var(--coral);">${window.YHCart.formatNT(t.total)}</strong>
+                <strong style="font-size:24px; color:var(--promo);">${window.YHCart.formatNT(t.total)}</strong>
               </div>
               <div class="inset-panel" style="font-size:13px; color:var(--text-muted); line-height:1.7;">
                 ✓ 滿 NT$2,000 即享免運配送<br>
