@@ -1,12 +1,12 @@
 /* ==========================================================================
-   ENBOX 精緻選物商城 — Curated 3C Electronics, Home Appliances & Storage Catalog
-   Operated by 恩左科技有限公司
+   ENBOX SELECT — citiesocial-Style Curated 3C, Home Appliances & Storage Catalog
+   Operated by 恩左科技有限公司 (Tax ID: 83440172 | Hotline: 02-27202377)
    ========================================================================== */
 
 window.YH_STORE_DATA = {
   company: {
     zh: "恩左科技有限公司",
-    storeName: "ENBOX 精緻生活選物",
+    storeName: "enbox select",
     en: "ENBOX SELECT · ENZO TECH",
     taxId: "83440172",
     phone: "02-27202377",
@@ -16,25 +16,33 @@ window.YH_STORE_DATA = {
     shippingFee: 120
   },
 
+  hotKeywords: ["氮化鎵快充", "手沖壺", "螢幕增高架", "磁吸收納箱", "空氣清淨機", "降噪耳機", "Wi-Fi 7"],
+
+  brands: ["VoltAura", "Atelier", "Kanso", "BreezeMini", "BrewCraft", "NordicDesk", "StackPure", "VisionPro"],
+
+  tags: ["台灣現貨", "BSMI 認證", "極簡美學", "滿額免運", "人氣排行", "企業團購"],
+
   categories: [
-    { id: "tech3c", name: "精緻 3C 設備", desc: "快充・降噪・無線桌面" },
+    { id: "tech3c", name: "3C 科技", desc: "快充・降噪・無線桌面" },
     { id: "appliances", name: "質感小家電", desc: "手沖壺・清淨機・咖啡機" },
-    { id: "storage", name: "美學收納整理", desc: "桌面架・磁吸理線・防塵箱" },
-    { id: "av-office", name: "會議與顯示器", desc: "4K 視訊・護眼螢幕・簡報" },
-    { id: "smart-home", name: "智慧居家安防", desc: "Wi-Fi 7・4K 監控・人臉門禁" },
-    { id: "gift-sets", name: "質感禮盒組", desc: "入厝送禮・企業福委首選" }
+    { id: "storage", name: "美學收納", desc: "桌面架・磁吸理線・防塵箱" },
+    { id: "av-office", name: "會議與顯示器", desc: "4K 視訊・護眼螢幕" },
+    { id: "smart-home", name: "智慧居家", desc: "Wi-Fi 7・質感連網" },
+    { id: "gift-sets", name: "質感禮盒", desc: "入厝送禮・企業福委" }
   ],
 
   products: [
-    /* --- 1. 精緻 3C 設備 --- */
     {
       id: "en-gan-140w",
       sku: "EB-3C-140",
+      brand: "VoltAura",
       category: "tech3c",
-      categoryName: "精緻 3C 設備",
+      categoryName: "3C 科技",
       badge: "熱銷 No.1",
+      tags: ["台灣現貨", "BSMI 認證", "人氣排行"],
       name: "VoltAura 140W GaN 霧面磨砂四孔氮化鎵快充",
       shortSpec: "霧面莫蘭迪質感外殼 ・ 3C1A 同時極速快充 ・ 台灣 BSMI 安全認證",
+      story: "告別傳統厚重筆電磚塊！VoltAura 採用新一代氮化鎵晶片與防指紋親膚霧面機身，單顆即可同時為 MacBook Pro、平板與手機高速補電，讓差旅包與書桌空間瞬間輕盈。",
       price: 1890,
       oldPrice: 2390,
       rating: 4.9,
@@ -50,81 +58,16 @@ window.YH_STORE_DATA = {
       iconType: "charger"
     },
     {
-      id: "en-dock-tb4",
-      sku: "EB-3C-D14",
-      category: "tech3c",
-      categoryName: "精緻 3C 設備",
-      badge: "桌面必備",
-      name: "Atelier 14 合 1 陽極鋁合金 Thunderbolt 4 擴充座",
-      shortSpec: "CNC 航太鋁合金機身 ・ 雙 4K 螢幕輸出 ・ 96W 一線供電告別雜亂",
-      price: 5490,
-      oldPrice: 6490,
-      rating: 4.9,
-      sold: 318,
-      stock: 26,
-      warranty: "原廠 2 年保固",
-      variants: ["星燦銀鋁合金", "深邃太空灰"],
-      specs: {
-        "高速埠口": "3 × Thunderbolt 4 (40Gbps)、4 × USB-A、2.5G 有線網、SD 4.0",
-        "顯示支援": "單 8K 或雙 4K 60Hz 外接螢幕，適用 MacBook / Windows",
-        "簡潔桌面": "96W 主機反向供電，一條線整合全桌周邊"
-      },
-      iconType: "dock"
-    },
-    {
-      id: "en-kb-quiet",
-      sku: "EB-3C-KB3",
-      category: "tech3c",
-      categoryName: "精緻 3C 設備",
-      badge: "質感推薦",
-      name: "MellowKey 三模超靜音極簡無線鍵鼠組",
-      shortSpec: "一鍵切換 3 台裝置 ・ 柔和剪刀腳手感 ・ Type-C 充電續航 90 天",
-      price: 2490,
-      oldPrice: 2980,
-      rating: 4.8,
-      sold: 520,
-      stock: 41,
-      warranty: "原廠 1 年保固",
-      variants: ["暖霜白（注音倉頡）", "曜石黑（注音倉頡）"],
-      specs: {
-        "多裝置連線": "2.4G 無線接收器＋雙藍牙 5.2，秒切筆電、平板與手機",
-        "靜音設計": "低分貝按鍵與靜音微動滑鼠，深夜居家與辦公皆優雅安靜",
-        "續航表現": "內建可充電鋰電池，單次充滿最長可用 90 天"
-      },
-      iconType: "keyboard"
-    },
-    {
-      id: "en-anc-buds",
-      sku: "EB-3C-ANC",
-      category: "tech3c",
-      categoryName: "精緻 3C 設備",
-      badge: "新品上架",
-      name: "SerenePod Pro -48dB 主動降噪真無線藍牙耳機",
-      shortSpec: "高解析 Hi-Res 音質 ・ 6 麥克風清晰通話 ・ 質感皮革紋充電倉",
-      price: 3290,
-      oldPrice: 3990,
-      rating: 4.9,
-      sold: 295,
-      stock: 34,
-      warranty: "原廠 1 年保固",
-      variants: ["晨霧米白", "霧夜墨黑"],
-      specs: {
-        "降噪深度": "自適應混合主動降噪達 -48dB，通勤與專注工作一秒靜謐",
-        "續航力": "搭配充電倉總續航 36 小時，支援 Qi 無線充電",
-        "防水等級": "IPX5 防潑水抗汗，日常與輕運動皆適用"
-      },
-      iconType: "earbuds"
-    },
-
-    /* --- 2. 質感小家電 --- */
-    {
       id: "en-kettle-gooseneck",
       sku: "EB-HA-K01",
+      brand: "Kanso",
       category: "appliances",
       categoryName: "質感小家電",
       badge: "人氣精選",
+      tags: ["台灣現貨", "BSMI 認證", "極簡美學", "滿額免運", "人氣排行"],
       name: "Kanso 日系精準溫控手沖細口快煮壺（800ml）",
       shortSpec: "1°C 精準控溫 ・ 304 食品級不鏽鋼 ・ 黃金 90° 斷水細口壺嘴",
+      story: "專為手沖咖啡與品茗愛好者設計。極簡無接縫壺身搭配胡桃木紋防燙手柄，支援 40°C 至 100°C 每 1°C 精準溫控與 60 分鐘自動保溫，每一次注水都是優雅的早晨儀式。",
       price: 2680,
       oldPrice: 3280,
       rating: 4.9,
@@ -140,81 +83,16 @@ window.YH_STORE_DATA = {
       iconType: "kettle"
     },
     {
-      id: "en-air-pure",
-      sku: "EB-HA-AP2",
-      category: "appliances",
-      categoryName: "質感小家電",
-      badge: "靜音護眠",
-      name: "BreezeMini HEPA-13 靜音桌面空氣清淨機",
-      shortSpec: "360° 環狀 HEPA-13 濾網 ・ 22dB 圖書館級靜音 ・ 暖光小夜燈",
-      price: 3480,
-      oldPrice: 4280,
-      rating: 4.9,
-      sold: 384,
-      stock: 24,
-      warranty: "原廠 2 年保固",
-      variants: ["純粹白（含濾網 1 入）", "純粹白＋備用濾網雙入組"],
-      specs: {
-        "濾淨效能": "醫療級 True HEPA-13 搭配活性碳層，濾除 99.97% PM2.5 與異味",
-        "適用空間": "4–8 坪書房、臥室、辦公桌面與個人工作室",
-        "貼心細節": "睡眠模式僅 22dB 超靜音，內建三段柔和暖白氛圍夜燈"
-      },
-      iconType: "purifier"
-    },
-    {
-      id: "en-coffee-bar",
-      sku: "EB-HA-CF3",
-      category: "appliances",
-      categoryName: "質感小家電",
-      badge: "生活美學",
-      name: "BrewCraft 19 Bar 極簡高壓義式膠囊咖啡機",
-      shortSpec: "25 秒極速預熱 ・ 機身寬僅 11 公分超省空間 ・ 濃郁黃金油脂萃取",
-      price: 4580,
-      oldPrice: 5490,
-      rating: 4.8,
-      sold: 238,
-      stock: 16,
-      warranty: "原廠 1 年保固",
-      variants: ["奶油杏白", "深焙曜石黑"],
-      specs: {
-        "萃取壓力": "義大利高壓幫浦 19 Bar，一鍵沖出濃縮 Espresso 或美式 Lungo",
-        "極簡尺寸": "11cm 窄身美型設計，輕鬆融入茶水間與居家餐邊櫃",
-        "節能設計": "9 分鐘無操作自動待機節電，可拆式水箱清潔輕鬆"
-      },
-      iconType: "coffee"
-    },
-    {
-      id: "en-vac-hand",
-      sku: "EB-HA-VC4",
-      category: "appliances",
-      categoryName: "質感小家電",
-      badge: "輕量美型",
-      name: "FeatherVac 520g 無線手持桌面／車用吹吸兩用吸塵器",
-      shortSpec: "僅 520g 輕巧單手掌握 ・ 16,000Pa 無刷馬達大吸力 ・ 附桌面充電座",
-      price: 2290,
-      oldPrice: 2890,
-      rating: 4.8,
-      sold: 412,
-      stock: 37,
-      warranty: "原廠 1 年保固",
-      variants: ["象牙白（附收納充電座）", "岩灰色（附收納充電座）"],
-      specs: {
-        "吸力系統": "高轉速無刷數位馬達，提供標準／強力兩段吸力與吹塵功能",
-        "濾網清潔": "可水洗不鏽鋼初濾＋HEPA 濾芯，一鍵彈蓋倒塵不髒手",
-        "多用途刷頭": "附扁嘴吸頭、毛刷頭與吹氣嘴，鍵盤縫隙、沙發與車內皆適用"
-      },
-      iconType: "vacuum"
-    },
-
-    /* --- 3. 美學收納整理 --- */
-    {
       id: "en-desk-shelf",
       sku: "EB-ST-01",
+      brand: "NordicDesk",
       category: "storage",
-      categoryName: "美學收納整理",
-      badge: "熱銷必收",
+      categoryName: "美學收納",
+      badge: "桌面必收",
+      tags: ["台灣現貨", "極簡美學", "滿額免運", "人氣排行"],
       name: "NordicDesk 北美胡桃木 × 霧黑鋼藝螢幕增高收納架",
       shortSpec: "雙層大容量桌面分區 ・ 符合人體工學視角 ・ 承重 25kg 穩固不晃",
+      story: "將雜亂桌面轉化為雜誌級工作空間。精選北美胡桃木溫潤木紋結合消光粉體鋼架，抬高螢幕視角減輕肩頸負擔，下層完美隱藏全尺寸鍵鼠與筆記本。",
       price: 2380,
       oldPrice: 2880,
       rating: 4.9,
@@ -232,11 +110,14 @@ window.YH_STORE_DATA = {
     {
       id: "en-cable-box",
       sku: "EB-ST-02",
+      brand: "NordicDesk",
       category: "storage",
-      categoryName: "美學收納整理",
+      categoryName: "美學收納",
       badge: "理線救星",
+      tags: ["台灣現貨", "極簡美學", "人氣排行"],
       name: "NeatLine 磁吸木蓋防火延長線與變壓器收納盒",
       shortSpec: "隱藏雜亂插頭與變壓器 ・ 上蓋可當手機支架 ・ V0 阻燃散熱孔設計",
+      story: "把桌上與電視櫃旁纏繞的電源線一次藏好！採用阻燃安全盒身與溫潤木質磁吸上蓋，兩側 L 型大開口理線俐落，上蓋凹槽更可直接放置手機和平板充電。",
       price: 980,
       oldPrice: 1280,
       rating: 4.9,
@@ -252,13 +133,41 @@ window.YH_STORE_DATA = {
       iconType: "cablebox"
     },
     {
+      id: "en-air-pure",
+      sku: "EB-HA-AP2",
+      brand: "BreezeMini",
+      category: "appliances",
+      categoryName: "質感小家電",
+      badge: "靜音護眠",
+      tags: ["台灣現貨", "BSMI 認證", "滿額免運", "人氣排行"],
+      name: "BreezeMini HEPA-13 靜音桌面空氣清淨機",
+      shortSpec: "360° 環狀 HEPA-13 濾網 ・ 22dB 圖書館級靜音 ・ 暖光小夜燈",
+      story: "專為 4–8 坪個人書房與臥室打造的圓潤簡約空氣清淨機。睡眠模式僅 22 分貝幾乎無聲，同時濾除 99.97% PM2.5、花粉與異味，讓呼吸與睡眠都更輕盈。",
+      price: 3480,
+      oldPrice: 4280,
+      rating: 4.9,
+      sold: 384,
+      stock: 24,
+      warranty: "原廠 2 年保固",
+      variants: ["純粹白（含濾網 1 入）", "純粹白＋備用濾網雙入組"],
+      specs: {
+        "濾淨效能": "醫療級 True HEPA-13 搭配活性碳層，濾除 99.97% PM2.5 與異味",
+        "適用空間": "4–8 坪書房、臥室、辦公桌面與個人工作室",
+        "貼心細節": "睡眠模式僅 22dB 超靜音，內建三段柔和暖白氛圍夜燈"
+      },
+      iconType: "purifier"
+    },
+    {
       id: "en-mod-box",
       sku: "EB-ST-03",
+      brand: "StackPure",
       category: "storage",
-      categoryName: "美學收納整理",
+      categoryName: "美學收納",
       badge: "模組堆疊",
+      tags: ["台灣現貨", "極簡美學", "人氣排行"],
       name: "StackPure 霧面半透前開磁吸折疊收納箱（三入美學組）",
       shortSpec: "前開磁吸門免搬動取物 ・ 10 秒免工具展開折疊 ・ 附靜音萬向滑輪",
+      story: "不用再把整疊收納箱搬上搬下！正面霧面茶透磁吸門單手一拉即取物，奶油白極簡色調融入任何居家裝潢，不用時 10 秒折疊不佔空間。",
       price: 1680,
       oldPrice: 2180,
       rating: 4.8,
@@ -274,13 +183,41 @@ window.YH_STORE_DATA = {
       iconType: "box"
     },
     {
+      id: "en-kb-quiet",
+      sku: "EB-3C-KB3",
+      brand: "Atelier",
+      category: "tech3c",
+      categoryName: "3C 科技",
+      badge: "靜音高效",
+      tags: ["台灣現貨", "極簡美學", "滿額免運"],
+      name: "MellowKey 三模超靜音極簡無線鍵鼠組",
+      shortSpec: "一鍵切換 3 台裝置 ・ 柔和剪刀腳手感 ・ Type-C 充電續航 90 天",
+      story: "極致纖薄的俐落線條搭配溫潤霧面鍵帽，輕盈靜音敲擊在咖啡廳、開放辦公室或深夜書房都不打擾他人，支援三裝置秒速切換。",
+      price: 2490,
+      oldPrice: 2980,
+      rating: 4.8,
+      sold: 520,
+      stock: 41,
+      warranty: "原廠 1 年保固",
+      variants: ["暖霜白（注音倉頡）", "曜石黑（注音倉頡）"],
+      specs: {
+        "多裝置連線": "2.4G 無線接收器＋雙藍牙 5.2，秒切筆電、平板與手機",
+        "靜音設計": "低分貝按鍵與靜音微動滑鼠，深夜居家與辦公皆優雅安靜",
+        "續航表現": "內建可充電鋰電池，單次充滿最長可用 90 天"
+      },
+      iconType: "keyboard"
+    },
+    {
       id: "en-tech-pouch",
       sku: "EB-ST-04",
+      brand: "StackPure",
       category: "storage",
-      categoryName: "美學收納整理",
-      badge: "差旅美學",
+      categoryName: "美學收納",
+      badge: "差旅熱銷",
+      tags: ["台灣現貨", "極簡美學", "企業團購"],
       name: "NomadCase 180° 攤平防潑水 3C 數位配件收納包",
       shortSpec: "摺紙式多隔層一目瞭然 ・ 防潑水荔枝紋面料 ・ 筆電電源線滑鼠全收",
+      story: "180° 像書本般完整攤平，充電器、行動電源、傳輸線與滑鼠各有專屬隔層不互相刮傷，讓通勤與商務出差優雅有條理。",
       price: 1180,
       oldPrice: 1480,
       rating: 4.9,
@@ -295,16 +232,117 @@ window.YH_STORE_DATA = {
       },
       iconType: "pouch"
     },
-
-    /* --- 4. 會議與顯示器 --- */
+    {
+      id: "en-coffee-bar",
+      sku: "EB-HA-CF3",
+      brand: "BrewCraft",
+      category: "appliances",
+      categoryName: "質感小家電",
+      badge: "限時 83 折",
+      tags: ["台灣現貨", "BSMI 認證", "極簡美學", "滿額免運"],
+      name: "BrewCraft 19 Bar 極簡高壓義式膠囊咖啡機",
+      shortSpec: "25 秒極速預熱 ・ 機身寬僅 11 公分超省空間 ・ 濃郁黃金油脂萃取",
+      story: "僅 11 公分窄身設計輕鬆放入居家餐邊櫃或辦公室茶水角，25 秒快速預熱、19 Bar 義大利高壓幫浦一鍵萃出如咖啡館般的綿密 Crema。",
+      price: 4580,
+      oldPrice: 5490,
+      rating: 4.8,
+      sold: 238,
+      stock: 16,
+      warranty: "原廠 1 年保固",
+      variants: ["奶油杏白", "深焙曜石黑"],
+      specs: {
+        "萃取壓力": "義大利高壓幫浦 19 Bar，一鍵沖出濃縮 Espresso 或美式 Lungo",
+        "極簡尺寸": "11cm 窄身美型設計，輕鬆融入茶水間與居家餐邊櫃",
+        "節能設計": "9 分鐘無操作自動待機節電，可拆式水箱清潔輕鬆"
+      },
+      iconType: "coffee"
+    },
+    {
+      id: "en-vac-hand",
+      sku: "EB-HA-VC4",
+      brand: "BreezeMini",
+      category: "appliances",
+      categoryName: "質感小家電",
+      badge: "輕量美型",
+      tags: ["台灣現貨", "極簡美學", "滿額免運"],
+      name: "FeatherVac 520g 無線手持桌面／車用吹吸兩用吸塵器",
+      shortSpec: "僅 520g 輕巧單手掌握 ・ 16,000Pa 無刷馬達大吸力 ・ 附桌面充電座",
+      story: "像保溫瓶般俐落直立在書桌或玄關，隨時隨手吸除鍵盤縫隙、沙發碎屑與車內灰塵，強勁無刷馬達兼具吹塵與吸塵雙機能。",
+      price: 2290,
+      oldPrice: 2890,
+      rating: 4.8,
+      sold: 412,
+      stock: 37,
+      warranty: "原廠 1 年保固",
+      variants: ["象牙白（附收納充電座）", "岩灰色（附收納充電座）"],
+      specs: {
+        "吸力系統": "高轉速無刷數位馬達，提供標準／強力兩段吸力與吹塵功能",
+        "濾網清潔": "可水洗不鏽鋼初濾＋HEPA 濾芯，一鍵彈蓋倒塵不髒手",
+        "多用途刷頭": "附扁嘴吸頭、毛刷頭與吹氣嘴，鍵盤縫隙、沙發與車內皆適用"
+      },
+      iconType: "vacuum"
+    },
+    {
+      id: "en-dock-tb4",
+      sku: "EB-3C-D14",
+      brand: "Atelier",
+      category: "tech3c",
+      categoryName: "3C 科技",
+      badge: "編輯精選",
+      tags: ["台灣現貨", "極簡美學", "滿額免運"],
+      name: "Atelier 14 合 1 陽極鋁合金 Thunderbolt 4 擴充座",
+      shortSpec: "CNC 航太鋁合金機身 ・ 雙 4K 螢幕輸出 ・ 96W 一線供電告別雜亂",
+      story: "精密 CNC 切削全鋁合金外殼，回家只需插上一條 Thunderbolt 4 傳輸線，立即串聯雙 4K 螢幕、高速有線網路、SD 讀卡機與 96W 筆電充電。",
+      price: 5490,
+      oldPrice: 6490,
+      rating: 4.9,
+      sold: 318,
+      stock: 26,
+      warranty: "原廠 2 年保固",
+      variants: ["星燦銀鋁合金", "深邃太空灰"],
+      specs: {
+        "高速埠口": "3 × Thunderbolt 4 (40Gbps)、4 × USB-A 10Gbps、2.5G 有線網、SD 4.0",
+        "顯示支援": "單 8K 或雙 4K 60Hz 外接螢幕，適用 MacBook / Windows",
+        "簡潔桌面": "96W 主機反向供電，一條線整合全桌周邊"
+      },
+      iconType: "dock"
+    },
+    {
+      id: "en-anc-buds",
+      sku: "EB-3C-ANC",
+      brand: "VoltAura",
+      category: "tech3c",
+      categoryName: "3C 科技",
+      badge: "新品上架",
+      tags: ["台灣現貨", "滿額免運"],
+      name: "SerenePod Pro -48dB 主動降噪真無線藍牙耳機",
+      shortSpec: "高解析 Hi-Res 音質 ・ 6 麥克風清晰通話 ・ 質感皮革紋充電倉",
+      story: "戴上即隔絕城市喧囂。-48dB 自適應主動降噪搭配溫潤細膩人聲調音，細緻皮革紋充電盒握感溫潤，通勤與專注工作皆不可或缺。",
+      price: 3290,
+      oldPrice: 3990,
+      rating: 4.9,
+      sold: 295,
+      stock: 34,
+      warranty: "原廠 1 年保固",
+      variants: ["晨霧米白", "霧夜墨黑"],
+      specs: {
+        "降噪深度": "自適應混合主動降噪達 -48dB，通勤與專注工作一秒靜謐",
+        "續航力": "搭配充電倉總續航 36 小時，支援 Qi 無線充電",
+        "防水等級": "IPX5 防潑水抗汗，日常與輕運動皆適用"
+      },
+      iconType: "earbuds"
+    },
     {
       id: "en-mon-32k",
       sku: "EB-AV-32K",
+      brand: "VisionPro",
       category: "av-office",
       categoryName: "會議與顯示器",
-      badge: "護眼旗艦",
+      badge: "護眼 4K",
+      tags: ["台灣現貨", "滿額免運", "企業團購"],
       name: "VisionPro 32 吋 4K IPS Type-C 90W 極簡美型護眼顯示器",
       shortSpec: "四邊微邊框極簡美學 ・ Type-C 一線充電傳輸 ・ 德國萊因低藍光認證",
+      story: "極簡純白銀灰機身與四邊超窄邊框，99% sRGB 專業色準搭配硬體級低藍光不閃屏技術，為設計創作與居家辦公帶來全天候舒適視野。",
       price: 13900,
       oldPrice: 16500,
       rating: 4.9,
@@ -322,35 +360,39 @@ window.YH_STORE_DATA = {
     {
       id: "en-cam-4kpro",
       sku: "EB-AV-4K1",
+      brand: "VisionPro",
       category: "av-office",
       categoryName: "會議與顯示器",
       badge: "企業首選",
+      tags: ["台灣現貨", "滿額免運", "企業團購"],
       name: "ProMeet 4K AI 自動追蹤視訊會議一體機",
       shortSpec: "4K 60fps 廣角鏡頭 ・ 6 陣列波束麥克風 ・ 隨插即用支援 Teams / Zoom",
+      story: "免繁複佈線，USB 單線連接即刻升級專業會議室。4K AI 發言人自動特寫搭配 6 陣列波束降噪麥克風，跨國線上會議清晰如臨現場。",
       price: 18900,
       oldPrice: 22800,
       rating: 4.9,
       sold: 342,
       stock: 15,
-      warranty: "原廠 2 年保固（可加購現場安裝調音）",
+      warranty: "原廠 2 年保固",
       variants: ["標準版（6–12 人會議室）", "旗艦延伸麥克風版（15–20 人）"],
       specs: {
         "AI 視訊": "4K 超高畫質搭配 AI 發言人自動特寫追蹤",
         "清晰收音": "內建 6 顆波束陣列麥克風與消回音降噪，最遠 8 公尺收音",
-        "工程選配": "可由恩左科技專業團隊協助評估整合安裝與線材隱藏施工"
+        "相容平台": "Teams、Zoom、Google Meet 免驅動隨插即用"
       },
       iconType: "camera"
     },
-
-    /* --- 5. 智慧居家安防 --- */
     {
       id: "en-wifi7-mesh",
       sku: "EB-SH-W7",
+      brand: "Atelier",
       category: "smart-home",
-      categoryName: "智慧居家安防",
+      categoryName: "智慧居家",
       badge: "次世代高速",
+      tags: ["台灣現貨", "極簡美學", "滿額免運"],
       name: "AeroMesh BE11000 極簡純白 Wi-Fi 7 網狀路由器",
       shortSpec: "無外露醜天線極簡柱狀設計 ・ 三頻 11Gbps ・ 大坪數全屋無死角",
+      story: "把路由器變成客廳裡的極簡擺飾！純白霧面無天線設計，支援最新 Wi-Fi 7 三頻高速與雙 2.5G 連接埠，4K 影音串流與多裝置連網全屋零死角。",
       price: 7900,
       oldPrice: 9200,
       rating: 4.9,
@@ -365,16 +407,17 @@ window.YH_STORE_DATA = {
       },
       iconType: "wifi"
     },
-
-    /* --- 6. 質感禮盒組 --- */
     {
       id: "en-gift-desk",
       sku: "EB-GF-01",
+      brand: "ENBOX SELECT",
       category: "gift-sets",
-      categoryName: "質感禮盒組",
-      badge: "限量優惠",
+      categoryName: "質感禮盒",
+      badge: "獨家禮盒",
+      tags: ["台灣現貨", "極簡美學", "滿額免運", "企業團購"],
       name: "ENBOX 精緻書桌美學三件禮盒組（增高架＋理線盒＋140W 快充）",
       shortSpec: "一次升級整個辦公書桌質感 ・ 附專屬簡約禮盒包裝 ・ 企業福委團購熱銷",
+      story: "ENBOX 編輯部嚴選最受歡迎的桌面三件組，一次搞定螢幕視角、充電速度與雜亂線材收納，搭配專屬燙金簡約禮盒，入厝或企業贈禮最體面。",
       price: 4680,
       oldPrice: 5550,
       rating: 5.0,
