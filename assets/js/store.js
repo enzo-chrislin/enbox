@@ -172,15 +172,44 @@
         <div class="container header-top">
           <a href="index.html" class="brand-logo" aria-label="ENBOX SELECT 首頁">
             <span class="brand-mark-unbox" aria-hidden="true">
-              <svg width="38" height="40" viewBox="0 0 64 68" fill="none">
-                <polygon class="unbox-glow" points="13,27 32,17 51,27 32,37"/>
-                <g class="unbox-body">
-                  <path d="M11 27.5L32 39L53 27.5V49.5L32 61L11 49.5V27.5Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
-                  <line x1="32" y1="39" x2="32" y2="61" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <svg width="42" height="44" viewBox="0 0 68 68" fill="none">
+                <defs>
+                  <radialGradient id="enboxAuraGrad" cx="50%" cy="55%" r="55%">
+                    <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.72"/>
+                    <stop offset="52%" stop-color="var(--logo-gold)" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="enboxBeamGrad" x1="30" y1="36" x2="48" y2="8" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.52"/>
+                    <stop offset="65%" stop-color="var(--logo-gold)" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Soft Radiating Aura & Light Cone Emerging from Opened Box -->
+                <circle class="unbox-aura" cx="35" cy="27" r="24" fill="url(#enboxAuraGrad)"/>
+                <polygon class="unbox-beam" points="16,32 32,22 50,32 58,9 39,4" fill="url(#enboxBeamGrad)"/>
+                <!-- Interior Warm Glow -->
+                <polygon class="unbox-glow" points="14,32 32,22 50,32 32,42"/>
+                <!-- Delicate Radiating Micro Rays & Floating Sparkles -->
+                <g class="unbox-rays" stroke="var(--logo-gold)" stroke-linecap="round">
+                  <line x1="39" y1="24" x2="49" y2="14" stroke-width="1.8" stroke-opacity="0.8"/>
+                  <line x1="34" y1="21" x2="40" y2="10" stroke-width="1.5" stroke-opacity="0.62"/>
+                  <line x1="44" y1="27" x2="55" y2="21" stroke-width="1.5" stroke-opacity="0.62"/>
+                  <circle class="unbox-spark s1" cx="53" cy="11" r="1.7" fill="var(--logo-glow)" stroke="none"/>
+                  <circle class="unbox-spark s2" cx="46" cy="7" r="1.2" fill="var(--logo-gold)" stroke="none"/>
+                  <circle class="unbox-spark s3" cx="59" cy="19" r="1.2" fill="var(--logo-gold)" stroke="none"/>
                 </g>
+                <!-- Back-right inner rim -->
+                <path d="M32 21L52 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45"/>
+                <!-- Open Box Base -->
+                <g class="unbox-body">
+                  <path d="M12 32L32 43L52 32V52L32 63L12 52V32Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+                  <line x1="32" y1="43" x2="32" y2="63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                </g>
+                <!-- Hinged Flipped-Open Gold Lid -->
                 <g class="unbox-lid">
-                  <path d="M11 22.5L32 11L53 22.5L32 33.8L11 22.5Z" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
-                  <circle cx="32" cy="22.4" r="2.7" fill="var(--logo-gold)"/>
+                  <polygon points="12,32 32,21 42,7 22,18" fill="var(--logo-gold)" fill-opacity="0.16" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+                  <line x1="21" y1="23.5" x2="33" y2="16.8" stroke="var(--logo-gold)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.78"/>
                 </g>
               </svg>
             </span>
@@ -394,7 +423,7 @@
 
   function mountFavicon() {
     if (document.querySelector('link[rel="icon"]')) return;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#292524"/><stop offset="100%" stop-color="#5E3818"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><g transform="translate(8,7) scale(0.75)"><path d="M11 23.5L32 35L53 23.5V45.5L32 57L11 45.5V23.5Z" fill="none" stroke="#FAF8F5" stroke-width="4" stroke-linejoin="round"/><line x1="32" y1="35" x2="32" y2="57" stroke="#FAF8F5" stroke-width="3.8"/><path d="M11 18.5L32 7L53 18.5L32 29.8L11 18.5Z" fill="none" stroke="#DFB27D" stroke-width="3.8" stroke-linejoin="round"/><circle cx="32" cy="18.4" r="3" fill="#DFB27D"/></g></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#292524"/><stop offset="100%" stop-color="#5E3818"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><g transform="translate(8,5) scale(0.75)"><path d="M32 20L52 31" fill="none" stroke="#FAF8F5" stroke-width="3" stroke-opacity="0.45"/><path d="M12 31L32 42L52 31V51L32 62L12 51V31Z" fill="none" stroke="#FAF8F5" stroke-width="4" stroke-linejoin="round"/><line x1="32" y1="42" x2="32" y2="62" stroke="#FAF8F5" stroke-width="3.8"/><polygon points="12,31 32,20 42,6 22,17" fill="#DFB27D" fill-opacity="0.2" stroke="#DFB27D" stroke-width="3.8" stroke-linejoin="round"/></g></svg>`;
     const link = document.createElement("link");
     link.rel = "icon";
     link.type = "image/svg+xml";
