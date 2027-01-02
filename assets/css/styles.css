@@ -122,15 +122,77 @@ svg, img { display: block; max-width: 100%; }
   min-height: 74px;
   display: flex; align-items: center; justify-content: space-between; gap: 18px;
 }
-.brand-logo { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.brand-mark {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, #292524 0%, #5e3818 100%);
-  display: grid; place-items: center;
-  box-shadow: 0 8px 20px -8px rgba(28, 25, 23, 0.45);
+.brand-logo {
+  display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0;
+  --logo-gold: #a66d36;
+  color: var(--text-strong);
 }
-.brand-name { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; color: var(--text-strong); line-height: 1.1; }
-.brand-sub { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; color: var(--brand); text-transform: uppercase; margin-top: 2px; }
+[data-theme="night"] .brand-logo { --logo-gold: #dfb27d; }
+
+.brand-mark-unbox {
+  width: 38px; height: 40px;
+  display: inline-grid; place-items: center;
+  overflow: visible;
+}
+.brand-mark-unbox svg { overflow: visible; }
+.brand-mark-unbox .unbox-lid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: enboxLidIntro 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
+             enboxLidFloat 4.2s ease-in-out 1.4s infinite;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.brand-mark-unbox .unbox-glow {
+  fill: var(--logo-gold);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+.brand-logo:hover .unbox-lid,
+.brand-logo:focus-visible .unbox-lid {
+  animation: none;
+  transform: translateY(-6.5px) rotate(-3.5deg);
+  filter: drop-shadow(0 4px 8px rgba(223, 178, 125, 0.38));
+}
+.brand-logo:hover .unbox-glow,
+.brand-logo:focus-visible .unbox-glow {
+  opacity: 0.24;
+  transform: translateY(-2px) scale(1.04);
+}
+
+@keyframes enboxLidIntro {
+  0%   { transform: translateY(4.5px); opacity: 0.85; }
+  55%  { transform: translateY(-5.5px) rotate(-2.5deg); opacity: 1; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+}
+@keyframes enboxLidFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-2.8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark-unbox .unbox-lid { animation: none; }
+}
+
+.brand-wordmark-min {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1;
+}
+.brand-wordmark-min strong {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: var(--text-strong);
+}
+.brand-wordmark-min span {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--logo-gold);
+}
 
 .header-search { flex: 1 1 340px; max-width: 450px; position: relative; }
 .header-search input {

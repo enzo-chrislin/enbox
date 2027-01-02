@@ -170,17 +170,23 @@
     host.innerHTML = `
       <header class="store-header">
         <div class="container header-top">
-          <a href="index.html" class="brand-logo" aria-label="ENBOX 精緻生活選物首頁">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z" stroke="#faf8f5" stroke-width="1.9" stroke-linejoin="round"/>
-                <path d="M4 7.5L12 12l8-4.5M12 12v9" stroke="#dfb27d" stroke-width="1.9" stroke-linejoin="round"/>
+          <a href="index.html" class="brand-logo" aria-label="ENBOX SELECT 首頁">
+            <span class="brand-mark-unbox" aria-hidden="true">
+              <svg width="38" height="40" viewBox="0 0 64 68" fill="none">
+                <polygon class="unbox-glow" points="13,27 32,17 51,27 32,37"/>
+                <g class="unbox-body">
+                  <path d="M11 27.5L32 39L53 27.5V49.5L32 61L11 49.5V27.5Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+                  <line x1="32" y1="39" x2="32" y2="61" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                </g>
+                <g class="unbox-lid">
+                  <path d="M11 22.5L32 11L53 22.5L32 33.8L11 22.5Z" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+                  <circle cx="32" cy="22.4" r="2.7" fill="var(--logo-gold)"/>
+                </g>
               </svg>
             </span>
-            <div>
-              <div class="brand-name serif">ENBOX SELECT</div>
-              <div class="brand-sub">3C · 小家電 · 精緻收納選物</div>
-            </div>
+            <span class="brand-wordmark-min">
+              <strong>ENBOX</strong><span>SELECT</span>
+            </span>
           </a>
 
           <form class="header-search" id="global-search-form" role="search">
@@ -386,7 +392,18 @@
     YHCart.add(btn.dataset.quickAdd, 1);
   });
 
+  function mountFavicon() {
+    if (document.querySelector('link[rel="icon"]')) return;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#292524"/><stop offset="100%" stop-color="#5E3818"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><g transform="translate(8,7) scale(0.75)"><path d="M11 23.5L32 35L53 23.5V45.5L32 57L11 45.5V23.5Z" fill="none" stroke="#FAF8F5" stroke-width="4" stroke-linejoin="round"/><line x1="32" y1="35" x2="32" y2="57" stroke="#FAF8F5" stroke-width="3.8"/><path d="M11 18.5L32 7L53 18.5L32 29.8L11 18.5Z" fill="none" stroke="#DFB27D" stroke-width="3.8" stroke-linejoin="round"/><circle cx="32" cy="18.4" r="3" fill="#DFB27D"/></g></svg>`;
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = "data:image/svg+xml," + encodeURIComponent(svg);
+    document.head.appendChild(link);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    mountFavicon();
     mountHeader();
     mountFooter();
     updateCartUI();
