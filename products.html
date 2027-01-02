@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>全部選物商品｜3C 電子・質感小家電・美學收納｜ENBOX SELECT</title>
+  <meta name="description" content="瀏覽 ENBOX SELECT 全部 16 款嚴選 3C 電子設備、質感小家電與居家書桌美學收納商品，支援分類、價格與關鍵字即時篩選。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="store-header-mount"></div>
+
+  <main class="section" style="padding-top:38px;">
+    <div class="container">
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+        <a href="index.html">選物首頁</a> / <span style="color:var(--brand); font-weight:700;">全部選物商品</span>
+      </div>
+
+      <div class="section-bar" style="margin-bottom:24px;">
+        <div>
+          <h1 class="section-title serif" id="catalog-heading">全館精緻選物</h1>
+          <p class="section-sub" id="catalog-count">共 16 件商品</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label for="sort-select" style="font-size:13.5px; color:var(--text-muted); font-weight:700;">排序方式：</label>
+          <select id="sort-select" class="select-ctrl" style="width:auto; min-width:170px;">
+            <option value="featured">綜合推薦</option>
+            <option value="sold">熱銷排行</option>
+            <option value="price-asc">價格由低到高</option>
+            <option value="price-desc">價格由高到低</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filter-sidebar" aria-label="商品篩選條件">
+          <div class="filter-group">
+            <div class="filter-title">關鍵字篩選</div>
+            <input type="search" id="side-search" class="input-ctrl" placeholder="搜尋商品或規格...">
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">商品分類</div>
+            <div id="side-cat-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">價格區間</div>
+            <select id="price-filter" class="select-ctrl">
+              <option value="all">不限價格</option>
+              <option value="under2000">NT$2,000 以下</option>
+              <option value="2000-5000">NT$2,000 – NT$5,000</option>
+              <option value="over5000">NT$5,000 以上</option>
+            </select>
+          </div>
+
+          <button type="button" id="reset-filters" class="btn btn-outline btn-sm" style="width:100%;">重設所有條件</button>
+        </aside>
+
+        <div>
+          <div class="grid-3" id="catalog-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      const D = window.YH_STORE_DATA;
+      const params = new URLSearchParams(window.location.search);
+      let activeCat = params.get("cat") || "all";
+      const searchEl = document.getElementById("side-search");
+      const priceEl = document.getElementById("price-filter");
+      const sortEl = document.getElementById("sort-select");
+      const grid = document.getElementById("catalog-grid");
+      const heading = document.getElementById("catalog-heading");
+      const countEl = document.getElementById("catalog-count");
+      const catBox = document.getElementById("side-cat-list");
+
+      if (params.get("q")) searchEl.value = params.get("q");
+
+      function renderCats() {
+        const allBtn = `<button type="button" class="cat-filter-btn ${activeCat === "all" ? "active" : ""}" data-cat="all"><span>全部商品</span><span>${D.products.length}</span></button>`;
+        const items = D.categories.map((c) => {
+          const cnt = D.products.filter((p) => p.category === c.id).length;
+          return `<button type="button" class="cat-filter-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}"><span>${c.name}</span><span>${cnt}</span></button>`;
+        }).join("");
+        catBox.innerHTML = allBtn + items;
+        catBox.querySelectorAll("[data-cat]").forEach((b) => {
+          b.addEventListener("click", () => {
+            activeCat = b.dataset.cat;
+            renderCats();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const kw = (searchEl.value || "").trim().toLowerCase();
+        const pr = priceEl.value;
+        let list = D.products.filter((p) => {
+          if (activeCat !== "all" && p.category !== activeCat) return false;
+          if (kw && !(p.name + p.shortSpec + p.categoryName + p.sku).toLowerCase().includes(kw)) return false;
+          if (pr === "under2000" && p.price >= 2000) return false;
+          if (pr === "2000-5000" && (p.price < 2000 || p.price > 5000)) return false;
+          if (pr === "over5000" && p.price <= 5000) return false;
+          return true;
+        });
+
+        if (sortEl.value === "sold") list.sort((a, b) => b.sold - a.sold);
+        else if (sortEl.value === "price-asc") list.sort((a, b) => a.price - b.price);
+        else if (sortEl.value === "price-desc") list.sort((a, b) => b.price - a.price);
+
+        const catObj = D.categories.find((c) => c.id === activeCat);
+        heading.textContent = catObj ? catObj.name : "全館精緻選物";
+        countEl.textContent = `顯示 ${list.length} 件商品${kw ? `（關鍵字：${kw}）` : ""}`;
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:48px;"><p style="color:var(--text-muted); margin-bottom:14px;">目前找不到符合條件的商品。</p><button type="button" class="btn btn-primary btn-sm" id="empty-reset">顯示全館商品</button></div>`;
+          document.getElementById("empty-reset")?.addEventListener("click", resetAll);
+          return;
+        }
+        grid.innerHTML = list.map(window.renderProductCard).join("");
+      }
+
+      function resetAll() {
+        activeCat = "all";
+        searchEl.value = "";
+        priceEl.value = "all";
+        sortEl.value = "featured";
+        renderCats();
+        renderGrid();
+      }
+
+      searchEl.addEventListener("input", renderGrid);
+      priceEl.addEventListener("change", renderGrid);
+      sortEl.addEventListener("change", renderGrid);
+      document.getElementById("reset-filters").addEventListener("click", resetAll);
+
+      renderCats();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

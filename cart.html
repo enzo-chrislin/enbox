@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>購物袋與結帳｜ENBOX SELECT 精緻生活選物</title>
+  <meta name="description" content="檢視 ENBOX SELECT 購物袋明細、套用優惠碼與填寫收件及三聯式發票資訊。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="store-header-mount"></div>
+
+  <main class="section" style="padding-top:38px;">
+    <div class="container">
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+        <a href="index.html">選物首頁</a> / <span style="color:var(--brand); font-weight:700;">購物袋與結帳</span>
+      </div>
+      <h1 class="section-title serif" style="margin-bottom:26px;">我的購物袋與結帳</h1>
+
+      <div id="checkout-root"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal-box" id="order-modal-box" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("checkout-root");
+      const modal = document.getElementById("order-modal");
+      const modalBox = document.getElementById("order-modal-box");
+      let discountRate = 0;
+      let appliedCode = "";
+
+      function render() {
+        const items = window.YHCart.get();
+        const t = window.YHCart.totals(discountRate);
+
+        if (!items.length) {
+          root.innerHTML = `
+            <div class="card" style="text-align:center; padding:56px 24px;">
+              <h2 class="serif" style="font-size:24px; color:var(--text-strong); margin-bottom:10px;">購物袋目前還沒有商品</h2>
+              <p style="color:var(--text-muted); margin-bottom:22px;">逛逛我們的精緻 3C、質感小家電與美學收納，滿 NT$2,000 即享免運優惠。</p>
+              <a href="products.html" class="btn btn-primary btn-lg">前往挑選好物 →</a>
+            </div>
+          `;
+          return;
+        }
+
+        root.innerHTML = `
+          <div class="pdp-grid" style="grid-template-columns:1.15fr 0.85fr;">
+            <div style="display:grid; gap:20px;">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                  <h2 style="font-size:18px; color:var(--text-strong);">選購商品明細（共 ${t.count} 件）</h2>
+                  <a href="products.html" style="font-size:13.5px; color:var(--brand); font-weight:700;">+ 繼續挑選</a>
+                </div>
+                <div style="display:grid; gap:12px;">
+                  ${items.map((item, idx) => `
+                    <div class="cart-line" style="grid-template-columns:72px 1fr;">
+                      <div style="width:72px; height:72px; border-radius:10px; background:var(--surface-media); display:grid; place-items:center;">
+                        ${window.renderProductArt(item.iconType, 56)}
+                      </div>
+                      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                        <div style="display:flex; justify-content:space-between; gap:10px;">
+                          <div>
+                            <a href="product-detail.html?id=${encodeURIComponent(item.id)}" style="font-weight:800; color:var(--text-strong);">${item.name}</a>
+                            <div style="font-size:12px; color:var(--text-muted);">${item.variant} ｜ ${item.sku}</div>
+                          </div>
+                          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; color:var(--promo);" data-rm="${idx}">移除</button>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                          <div class="qty-stepper" style="height:32px;">
+                            <button type="button" style="height:32px; width:30px;" data-dec="${idx}">-</button>
+                            <span style="min-width:30px; font-size:13.5px;">${item.qty}</span>
+                            <button type="button" style="height:32px; width:30px;" data-inc="${idx}">+</button>
+                          </div>
+                          <strong style="font-size:16px; color:var(--promo);">${window.YHCart.formatNT(item.price * item.qty)}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 style="font-size:18px; color:var(--text-strong); margin-bottom:16px;">收件與發票資訊</h2>
+                <form id="checkout-form">
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="o-name">收件人姓名 *</label>
+                      <input class="input-ctrl" id="o-name" name="name" type="text" required placeholder="請輸入真實姓名">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="o-phone">聯絡手機 *</label>
+                      <input class="input-ctrl" id="o-phone" name="phone" type="tel" required placeholder="09XX-XXX-XXX">
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="o-addr">配送地址 *</label>
+                    <input class="input-ctrl" id="o-addr" name="address" type="text" required placeholder="縣市、區域、路街號樓層">
+                  </div>
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="o-invoice">發票類型</label>
+                      <select class="select-ctrl" id="o-invoice" name="invoice">
+                        <option value="二聯式雲端發票">二聯式雲端發票（手機載具／Email）</option>
+                        <option value="三聯式公司發票">三聯式發票（公司報帳填統編）</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="o-taxid">統一編號（三聯式選填）</label>
+                      <input class="input-ctrl" id="o-taxid" name="taxid" type="text" placeholder="8 碼統一編號">
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="o-pay">付款方式</label>
+                    <select class="select-ctrl" id="o-pay" name="payment">
+                      <option value="信用卡一次付清">信用卡一次付清（待串接金流）</option>
+                      <option value="ATM 虛擬帳號轉帳">ATM 轉帳匯款</option>
+                      <option value="企業月結／正式報價單">企業大量採購（索取正式報價單）</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">確認建立訂單（${window.YHCart.formatNT(t.total)}）</button>
+                </form>
+              </div>
+            </div>
+
+            <aside class="card" style="position:sticky; top:136px;">
+              <h2 style="font-size:18px; color:var(--text-strong); margin-bottom:16px;">訂單金額試算</h2>
+              <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <input type="text" id="coupon-input" class="input-ctrl" value="${appliedCode}" placeholder="輸入優惠碼（試試 ENBOX95）">
+                <button type="button" id="apply-coupon" class="btn btn-outline btn-sm">套用</button>
+              </div>
+              <div style="display:grid; gap:10px; font-size:14.5px; padding-bottom:16px; border-bottom:1px solid var(--border-subtle);">
+                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">商品小計</span><strong>${window.YHCart.formatNT(t.subtotal)}</strong></div>
+                ${t.discount > 0 ? `<div style="display:flex; justify-content:space-between; color:var(--ok);"><span>優惠碼折扣（${appliedCode}）</span><strong>-${window.YHCart.formatNT(t.discount)}</strong></div>` : ""}
+                <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">運費</span><strong>${t.shipping === 0 ? "免運費" : window.YHCart.formatNT(t.shipping)}</strong></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:16px; margin-bottom:16px;">
+                <strong style="font-size:16px;">應付總金額（含稅）</strong>
+                <strong style="font-size:24px; color:var(--promo);">${window.YHCart.formatNT(t.total)}</strong>
+              </div>
+              <div class="inset-panel" style="font-size:13px; color:var(--text-muted); line-height:1.7;">
+                ✓ 滿 NT$2,000 即享免運配送<br>
+                ✓ 營運商：研弘科技有限公司（統編 53709566）<br>
+                ✓ 客服專線：<a href="tel:+886930333089" style="color:var(--brand); font-weight:700;">0930-333-089</a>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        root.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => window.YHCart.setQty(+b.dataset.dec, items[+b.dataset.dec].qty - 1)));
+        root.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => window.YHCart.setQty(+b.dataset.inc, items[+b.dataset.inc].qty + 1)));
+        root.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => window.YHCart.remove(+b.dataset.rm)));
+
+        document.getElementById("apply-coupon")?.addEventListener("click", () => {
+          const code = (document.getElementById("coupon-input").value || "").trim().toUpperCase();
+          if (code === "ENBOX95" || code === "YH2026") {
+            discountRate = 0.05;
+            appliedCode = code;
+            window.YHCart.showToast(`✓ 已套用優惠碼 ${code}（全館 95 折）`);
+            render();
+          } else {
+            window.YHCart.showToast("無效優惠碼，請輸入 ENBOX95 試用 95 折");
+          }
+        });
+
+        document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const orderNo = "EB" + Date.now().toString().slice(-8);
+          const lines = [
+            `訂單編號：${orderNo}`,
+            `收件人：${fd.get("name")}（${fd.get("phone")}）`,
+            `配送地址：${fd.get("address")}`,
+            `發票：${fd.get("invoice")}${fd.get("taxid") ? `（統編 ${fd.get("taxid")}）` : ""}`,
+            `付款方式：${fd.get("payment")}`,
+            `--- 商品明細 ---`,
+            ...items.map((i) => `・${i.name} [${i.variant}] ×${i.qty} = ${window.YHCart.formatNT(i.price * i.qty)}`),
+            `應付總計：${window.YHCart.formatNT(t.total)}`
+          ].join("\n");
+
+          modalBox.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span class="pill ok">✓ 訂單明細已建立</span>
+              <button type="button" class="btn btn-outline btn-sm" id="close-ord-modal">關閉</button>
+            </div>
+            <h3 class="serif" style="font-size:23px; color:var(--text-strong); margin-bottom:8px;">感謝您的訂購！（單號 ${orderNo}）</h3>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
+              目前為展示版結帳流程（正式金流串接上線前不實際扣款）。您可以複製下方訂單摘要直接聯繫客服確認出貨與報價：
+            </p>
+            <pre style="background:var(--surface-inset); border:1px solid var(--border-subtle); border-radius:12px; padding:16px; font-size:13px; color:var(--text-secondary); white-space:pre-wrap; line-height:1.75; margin-bottom:18px;">${lines.replace(/</g, "&lt;")}</pre>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="copy-ord-btn">複製訂單摘要</button>
+              <a href="tel:+886930333089" class="btn btn-ok">致電客服 0930-333-089</a>
+            </div>
+          `;
+          modal.classList.add("open");
+          document.getElementById("close-ord-modal").addEventListener("click", () => modal.classList.remove("open"));
+          document.getElementById("copy-ord-btn").addEventListener("click", (ev) => {
+            if (navigator.clipboard) navigator.clipboard.writeText(lines).catch(() => {});
+            ev.currentTarget.textContent = "✓ 已複製訂單摘要";
+          });
+          window.YHCart.clear();
+        });
+      }
+
+      window.addEventListener("yh-cart-updated", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

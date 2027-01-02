@@ -4,463 +4,190 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>研弘科技有限公司｜智慧會議系統建置・客戶端機房弱電・監控門禁工程</title>
-  <meta name="description" content="研弘科技有限公司專精企業智慧視訊會議系統建置、客戶端機房規劃與弱電結構化佈線、4K 監控與門禁安防系統、企業網路電話 IP PBX 工程，提供免費場勘與一條龍施工驗收服務。">
+  <title>ENBOX SELECT 精緻生活選物｜3C 電子設備・質感小家電・美學收納商城</title>
+  <meta name="description" content="ENBOX SELECT 精緻生活選物商城（研弘科技有限公司營運），嚴選 3C 電子設備、日系質感小家電與書桌居家美學收納好物，滿 NT$2,000 免運並提供原廠安心保固。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <div id="site-header-mount"></div>
+  <div id="store-header-mount"></div>
 
   <main>
-    <!-- 1. HERO SECTION -->
-    <section class="hero">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container hero-inner">
-        <div class="hero-grid">
-          <div>
-            <span class="badge-pill signal">
-              <span class="live-dot"></span>
-              企業弱電・機房建置・視訊會議系統整合專家
-            </span>
-            <h1 class="hero-title">
-              精密規劃每一條線路<br>
-              <span class="accent-text">打造高穩定企業會議與機房基礎建設</span>
-            </h1>
-            <p class="hero-lead">
-              <strong>研弘科技有限公司</strong>專注於<strong>智慧視訊會議系統建置</strong>、<strong>客戶端機房弱電工程</strong>、<strong>高清監控與門禁安防</strong>及<strong>企業網路電話整合</strong>。從免費場勘、圖面設計、規範化整線施工到儀器認證驗收，讓您的辦公空間與機房十年穩健運作。
-            </p>
-            <div class="hero-ctas">
-              <a href="#home-survey" class="btn btn-primary btn-lg">預約免費現場勘查 →</a>
-              <a href="solutions.html" class="btn btn-outline btn-lg">檢視四大建置服務</a>
+    <!-- 1. EDITORIAL BENTO HERO -->
+    <section class="store-hero">
+      <div class="container">
+        <div class="hero-bento">
+          <div class="hero-main-banner">
+            <div>
+              <span class="pill" style="background:rgba(223,178,125,0.2); color:#f0cea4;">CURATED COLLECTION 2027 · 精緻選物美學</span>
+              <h1 class="serif">把高效 3C 與質感家電，<br>收進剛剛好的生活風景裡</h1>
+              <p>嚴選極簡 3C 桌面設備、靜音質感小家電與模組化美學收納。每一件單品都兼顧實用機能與溫潤外觀，讓書桌與居家空間回歸俐落有序。</p>
             </div>
-            <div class="hero-checks">
-              <span>✓ 免費場勘與透明報價</span>
-              <span>✓ 結構化整線與儀器測線</span>
-              <span>✓ 夜間／假日彈性施工</span>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <a href="products.html" class="btn btn-lg" style="background:#faf8f5; color:#1c1917;">探索全館選物 →</a>
+              <a href="products.html?cat=gift-sets" class="btn btn-lg" style="border-color:rgba(250,248,245,0.35); color:#faf8f5;">書桌美學禮盒組</a>
+              <span style="font-size:13px; color:#d6cfc7;">輸入 <strong>ENBOX95</strong> 享全館 95 折</span>
             </div>
           </div>
 
-          <!-- Interactive 4-System Live Topology Console -->
-          <div class="sys-console" aria-label="研弘科技四大工程系統整合監控示意">
-            <div class="console-head">
-              <div class="console-dots"><span></span><span></span><span></span></div>
-              <div class="console-mono">YANHONG ELV / AV · 系統整合狀態示意</div>
-              <span class="badge-pill signal" style="padding:3px 10px; font-size:11px;"><span class="live-dot"></span>全系統上線</span>
-            </div>
-            <div class="console-tabs" role="tablist">
-              <button class="console-tab active" data-sys-tab="av" type="button">會議系統 AV</button>
-              <button class="console-tab" data-sys-tab="server" type="button">機房弱電骨幹</button>
-              <button class="console-tab" data-sys-tab="cctv" type="button">監控與門禁</button>
-              <button class="console-tab" data-sys-tab="voip" type="button">網路電話</button>
-            </div>
-            <div class="console-body">
-              <div class="metric-row" id="sys-metrics">
-                <div class="metric-box"><div class="metric-label">視訊解析度</div><div class="metric-val accent">4K 60Hz</div></div>
-                <div class="metric-box"><div class="metric-label">DSP 降噪收音</div><div class="metric-val signal">清晰無回音</div></div>
-                <div class="metric-box"><div class="metric-label">中控啟動</div><div class="metric-val">1-Touch</div></div>
+          <div class="hero-side-stack">
+            <a href="products.html?cat=appliances" class="hero-side-card">
+              <div>
+                <span class="pill ok" style="margin-bottom:8px;">質感小家電</span>
+                <h2 class="serif" style="font-size:21px; color:var(--text-strong); margin-bottom:6px;">日系精準溫控手沖壺 & 靜音清淨機</h2>
+                <p style="font-size:13.5px; color:var(--text-muted);">極簡霧面外型，點亮早晨手沖與深夜靜謐時光 →</p>
               </div>
-              <table class="spec-table">
-                <thead>
-                  <tr id="sys-thead"><th>子系統設備</th><th>規格配置</th><th>整合介面</th><th>運作狀態</th></tr>
-                </thead>
-                <tbody id="sys-tbody">
-                  <tr><td>4K 自動追蹤攝影機</td><td>AI 發言人特寫</td><td>USB / HDMI 矩陣</td><td><span class="chip ok">連線正常</span></td></tr>
-                  <tr><td>吸頂波束陣列麥克風</td><td>全室 360° 均勻收音</td><td>Dante / DSP 處理器</td><td><span class="chip ok">自動消回音</span></td></tr>
-                  <tr><td>無線簡報切換主機</td><td>筆電／手機一鍵投影</td><td>BYOD 單線連接</td><td><span class="chip info">支援 Teams/Zoom</span></td></tr>
-                  <tr><td>牆面環境中控面板</td><td>燈光・布幕・投影連動</td><td>RS-232 / IP 中控</td><td><span class="chip ok">單鍵開會就緒</span></td></tr>
-                </tbody>
-              </table>
+              <div style="flex-shrink:0;" id="hero-art-1"></div>
+            </a>
+
+            <a href="products.html?cat=storage" class="hero-side-card">
+              <div>
+                <span class="pill" style="margin-bottom:8px;">美學收納整理</span>
+                <h2 class="serif" style="font-size:21px; color:var(--text-strong); margin-bottom:6px;">胡桃木桌面增高架 & 磁吸理線收納盒</h2>
+                <p style="font-size:13.5px; color:var(--text-muted);">告別凌亂充電線，一秒擁有雜誌級清爽桌面 →</p>
+              </div>
+              <div style="flex-shrink:0;" id="hero-art-2"></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CURATED 6 CATEGORIES -->
+    <section class="section" style="padding:48px 0;">
+      <div class="container">
+        <div class="cat-grid" id="home-cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. BESTSELLERS -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <span class="pill promo" style="margin-bottom:8px;">BESTSELLERS · 人氣熱銷</span>
+            <h2 class="section-title serif">本週人氣精選好物</h2>
+            <p class="section-sub">橫跨 3C 桌面設備、日系小家電與美學收納，回購率最高之選品推薦</p>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">查看全部 16 件商品 →</a>
+        </div>
+        <div class="grid-4" id="home-best-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. HOME APPLIANCES & STORAGE SPOTLIGHT -->
+    <section class="section">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <span class="pill ok" style="margin-bottom:8px;">LIFESTYLE · 質感小家電與收納美學</span>
+            <h2 class="section-title serif">讓日常更有秩序的居家選品</h2>
+            <p class="section-sub">溫潤木紋、消光霧白與俐落機能，從茶水角落到工作書桌一次升級</p>
+          </div>
+          <a href="products.html?cat=storage" class="btn btn-outline btn-sm">逛更多收納與家電 →</a>
+        </div>
+        <div class="grid-4" id="home-lifestyle-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL GIFT SET & ENTERPRISE BANNER -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+            <div>
+              <span class="pill promo" style="margin-bottom:12px;">CURATED BUNDLE · 限量優惠</span>
+              <h2 class="section-title serif" style="font-size:26px;">ENBOX 精緻書桌美學三件禮盒組</h2>
+              <p style="font-size:14.5px; color:var(--text-secondary); margin-top:10px;">
+                一次收齊北美胡桃木螢幕增高架、磁吸木蓋防火理線盒與 140W 霧面 GaN 快充，單組現省 NT$870，附專屬簡約禮盒，入厝自用或企業贈禮皆體面。
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a href="product-detail.html?id=en-gift-desk" class="btn btn-primary">查看禮盒詳情（NT$4,680）</a>
+              <button type="button" class="btn btn-outline" data-quick-add="en-gift-desk">直接加入購物袋</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:space-between; gap:20px; background:linear-gradient(135deg, #1c1917 0%, #2f261f 100%); color:#faf8f5;">
+            <div>
+              <span class="pill" style="background:rgba(223,178,125,0.2); color:#f0cea4; margin-bottom:12px;">CORPORATE · 企業福委與採購</span>
+              <h2 class="serif" style="font-size:26px; color:#faf8f5;">企業大量採購・開立三聯發票・設備安裝整合</h2>
+              <p style="font-size:14.5px; color:#d6cfc7; margin-top:10px;">
+                由研弘科技有限公司專業團隊支援，提供企業節慶禮盒客製、員工辦公 3C 批次採購、會議室視訊設備與機房弱電工程一站整合服務。
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="enterprise.html" class="btn" style="background:#faf8f5; color:#1c1917;">了解企業採購方案 →</a>
+              <a href="yanhong-corp/" class="btn" style="border-color:rgba(250,248,245,0.35); color:#faf8f5;">前往研弘工程官網</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. ENGINEERING CAPABILITY STRIP -->
-    <section class="section" style="padding:46px 0; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle);">
+    <!-- 6. FOUR STORE GUARANTEES -->
+    <section class="section">
       <div class="container">
         <div class="grid-4">
-          <div>
-            <div style="font-size:28px; font-weight:800; color:var(--accent);">4 大核心工程</div>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">會議 AV・機房弱電・監控門禁・企業通信一站統包</p>
+          <div class="card" style="text-align:center;">
+            <div class="cat-icon" style="margin:0 auto 12px;">🚚</div>
+            <h3 style="font-size:16px; color:var(--text-strong); margin-bottom:6px;">滿 NT$2,000 免運</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">台灣本島現貨 1–2 個工作天快速出貨，妥善防震包裝送達。</p>
           </div>
-          <div>
-            <div style="font-size:28px; font-weight:800; color:var(--text-signal);">100% 測線認證</div>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">每條 Cat.6A／光纖點位皆附儀器測試與雙端編號標籤</p>
+          <div class="card" style="text-align:center;">
+            <div class="cat-icon" style="margin:0 auto 12px;">🛡️</div>
+            <h3 style="font-size:16px; color:var(--text-strong); margin-bottom:6px;">台灣 BSMI 認證與保固</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">全館 3C 與小家電皆享原廠 1–3 年保固，售後專人窗口處理。</p>
           </div>
-          <div>
-            <div style="font-size:28px; font-weight:800; color:var(--text-strong);">零中斷切換</div>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">支援夜間與週末機房整線施工，不影響平日營運</p>
+          <div class="card" style="text-align:center;">
+            <div class="cat-icon" style="margin:0 auto 12px;">🧾</div>
+            <h3 style="font-size:16px; color:var(--text-strong); margin-bottom:6px;">支援三聯式統編發票</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">公司行號採購報帳便利，支援電子載具與三聯式統編發票。</p>
           </div>
-          <div>
-            <div style="font-size:28px; font-weight:800; color:var(--accent);">單一專案窗口</div>
-            <p style="font-size:13.5px; color:var(--text-muted); margin-top:4px;">裝潢配管同步對接，杜絕多包商推諉延宕</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FOUR CORE ENGINEERING SERVICES -->
-    <section class="section blueprint-bg">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="badge-pill">CORE SOLUTIONS · 核心系統建置</span>
-          <h2 class="section-title">從會議室到核心機房，一站式弱電工程整合</h2>
-          <p class="section-desc">無論是新辦公室裝潢統包、跨國視訊會議室升級，或是老舊機房整線改造，研弘科技以嚴謹工法為企業建立穩固可靠的資訊神經網絡。</p>
-        </div>
-
-        <div class="grid-2 reveal">
-          <article class="card top-bar-accent">
-            <div class="icon-badge">01</div>
-            <h3 style="font-size:21px; color:var(--text-strong); margin-bottom:10px;">智慧視訊會議系統建置</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary); margin-bottom:16px;">
-              針對中小型會議室至大型簡報廳，整合 4K 視訊鏡頭、吸頂／桌面陣列麥克風、專業 DSP 消回音擴音、無線簡報矩陣與一鍵中控面板，完美支援 Teams、Zoom、Google Meet。
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-              <span class="tag-pill">Teams / Zoom 整合</span>
-              <span class="tag-pill">陣列麥克風收音</span>
-              <span class="tag-pill">無線投影矩陣</span>
-              <span class="tag-pill">一鍵中控</span>
-            </div>
-            <a href="solutions.html#sys-conferencing" style="font-size:14px; font-weight:700; color:var(--accent);">查看會議系統完整規劃 →</a>
-          </article>
-
-          <article class="card top-bar-signal">
-            <div class="icon-badge signal">02</div>
-            <h3 style="font-size:21px; color:var(--text-strong); margin-bottom:10px;">客戶端機房與弱電系統工程</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary); margin-bottom:16px;">
-              涵蓋企業端機房從零規劃與老舊機房「麵條線」改造，採用規範化 Cat.6A／光纖結構化佈線、19 吋機櫃理線標籤化、UPS 不斷電與溫濕度環控告警，搭配全區企業 Wi-Fi 建置。
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-              <span class="tag-pill">Cat.6A / 光纖佈線</span>
-              <span class="tag-pill">機櫃整線理線</span>
-              <span class="tag-pill">UPS 與環控</span>
-              <span class="tag-pill">企業級 Wi-Fi</span>
-            </div>
-            <a href="solutions.html#sys-server-elv" style="font-size:14px; font-weight:700; color:var(--accent);">查看機房弱電完整規劃 →</a>
-          </article>
-
-          <article class="card top-bar-accent">
-            <div class="icon-badge">03</div>
-            <h3 style="font-size:21px; color:var(--text-strong); margin-bottom:10px;">智慧監控與門禁安防系統</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary); margin-bottom:16px;">
-              部署 4K 星光夜視 IP Camera 網路攝影機、NVR RAID 備援錄影、AI 越界異常偵測與手機即時監看；整合感應卡、指紋、人臉辨識門禁與機房雙重權限管制，全面守護企業資產。
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-              <span class="tag-pill">4K 星光夜視監控</span>
-              <span class="tag-pill">人臉／刷卡門禁</span>
-              <span class="tag-pill">機房權限管制</span>
-              <span class="tag-pill">手機遠端巡檢</span>
-            </div>
-            <a href="solutions.html#sys-surveillance" style="font-size:14px; font-weight:700; color:var(--accent);">查看監控門禁完整規劃 →</a>
-          </article>
-
-          <article class="card top-bar-signal">
-            <div class="icon-badge signal">04</div>
-            <h3 style="font-size:21px; color:var(--text-strong); margin-bottom:10px;">企業網路電話與通聯系統</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary); margin-bottom:16px;">
-              協助企業導入 IP PBX 數位總機與 VoIP 網路電話，實現跨分公司免費內線互撥、手機 APP 行動分機、自動語音總機（IVR）與重要通話錄音，提升商務應答效率並節省話費。
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
-              <span class="tag-pill">IP PBX 數位總機</span>
-              <span class="tag-pill">跨區分機互撥</span>
-              <span class="tag-pill">手機行動分機</span>
-              <span class="tag-pill">通話錄音存查</span>
-            </div>
-            <a href="solutions.html#sys-voip-comm" style="font-size:14px; font-weight:700; color:var(--accent);">查看企業通信完整規劃 →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. COMMON CLIENT PAIN POINTS -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="badge-pill signal">PROBLEM SOLVING · 現場痛點診斷</span>
-          <h2 class="section-title">這些辦公與機房困擾，研弘幫您一次根治</h2>
-        </div>
-
-        <div class="grid-3 reveal">
-          <article class="card">
-            <h3 style="font-size:18px; color:var(--text-strong); margin-bottom:10px;">開視訊會議老是回音、收音不清？</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary);">一般筆電內建麥克風無法涵蓋整間會議室。我們依空間聲學配置波束陣列麥克風與 DSP 數位音訊處理，坐最後一排發言一樣清晰。</p>
-          </article>
-          <article class="card">
-            <h3 style="font-size:18px; color:var(--text-strong); margin-bottom:10px;">機房線路纏成一團，斷線查不到？</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary);">多年累積的雜亂跳線讓排障變成噩夢。我們提供老舊機房週末無痛整線改造、雙端編號標籤與完整拓撲圖交接。</p>
-          </article>
-          <article class="card">
-            <h3 style="font-size:18px; color:var(--text-strong); margin-bottom:10px;">弱電、監控、會議找不同廠商互踢皮球？</h3>
-            <p style="font-size:14.5px; color:var(--text-secondary);">研弘科技一站統包會議 AV、機房網路、監控門禁與總機電話，從裝潢放樣預留管路到最終整合驗收，全程單一窗口負責。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 5-STEP STANDARD ENGINEERING PROCESS -->
-    <section class="section blueprint-bg">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="badge-pill">ENGINEERING SOP · 標準工程流程</span>
-          <h2 class="section-title">透明嚴謹五步驟，交付經得起考驗的品質</h2>
-        </div>
-
-        <div class="grid-5 reveal">
-          <article class="card top-bar-accent" style="padding:22px;">
-            <div class="console-mono" style="color:var(--accent); font-weight:700; margin-bottom:8px;">STEP 01</div>
-            <h3 style="font-size:17px; color:var(--text-strong); margin-bottom:8px;">免費現場勘查</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">實地量測空間動線、聲學條件、既有弱電箱與機房環境。</p>
-          </article>
-          <article class="card top-bar-accent" style="padding:22px;">
-            <div class="console-mono" style="color:var(--accent); font-weight:700; margin-bottom:8px;">STEP 02</div>
-            <h3 style="font-size:17px; color:var(--text-strong); margin-bottom:8px;">規劃與分項報價</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">提供點位平面配置、設備型號建議與清楚透明之分項報價單。</p>
-          </article>
-          <article class="card top-bar-signal" style="padding:22px;">
-            <div class="console-mono" style="color:var(--text-signal); font-weight:700; margin-bottom:8px;">STEP 03</div>
-            <h3 style="font-size:17px; color:var(--text-strong); margin-bottom:8px;">規範化整線施工</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">配合裝潢或假日進場，堅持配管整齊、雙端標籤與現場清潔保護。</p>
-          </article>
-          <article class="card top-bar-accent" style="padding:22px;">
-            <div class="console-mono" style="color:var(--accent); font-weight:700; margin-bottom:8px;">STEP 04</div>
-            <h3 style="font-size:17px; color:var(--text-strong); margin-bottom:8px;">儀器測試與教學</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">全點位儀器測線、視訊調音與實機演練，確認團隊輕鬆上手。</p>
-          </article>
-          <article class="card top-bar-signal" style="padding:22px;">
-            <div class="console-mono" style="color:var(--text-signal); font-weight:700; margin-bottom:8px;">STEP 05</div>
-            <h3 style="font-size:17px; color:var(--text-strong); margin-bottom:8px;">交付保固與維運</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">移交完整線路編號清冊，提供設備施工保固與後續維護合約。</p>
-          </article>
-        </div>
-
-        <div style="text-align:center; margin-top:30px;">
-          <a href="process.html" class="btn btn-outline">查看完整驗收檢核標準 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. FEATURED SCENARIOS PREVIEW -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="badge-pill signal">APPLICATIONS · 場域建置實務</span>
-          <h2 class="section-title">跨產業辦公空間、廠辦與機房實戰經驗</h2>
-        </div>
-
-        <div class="grid-3 reveal">
-          <article class="card">
-            <span class="badge-pill" style="margin-bottom:12px;">智慧會議</span>
-            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:10px;">企業總部 20 人主管會議室視訊整合</h3>
-            <p style="font-size:14px; color:var(--text-secondary);">4K 追蹤鏡頭＋吸頂陣列麥克風＋無線簡報＋一鍵中控，進門單鍵立即展開跨國視訊會議。</p>
-          </article>
-          <article class="card">
-            <span class="badge-pill signal" style="margin-bottom:12px;">機房弱電</span>
-            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:10px;">科技公司 3 座 42U 機櫃週末整線改造</h3>
-            <p style="font-size:14px; color:var(--text-secondary);">180+ 網路與光纖點位全數重新理線、標號認證並加裝 UPS 與溫濕度告警，排障效率倍增。</p>
-          </article>
-          <article class="card">
-            <span class="badge-pill" style="margin-bottom:12px;">監控門禁</span>
-            <h3 style="font-size:18.5px; color:var(--text-strong); margin-bottom:10px;">新北廠辦 48 支 4K 監控與人臉門禁聯防</h3>
-            <p style="font-size:14px; color:var(--text-secondary);">星光級夜視無死角監控結合機房雙重驗證門禁與 RAID 60 天備援錄影，手機隨時巡檢。</p>
-          </article>
-        </div>
-
-        <div style="text-align:center; margin-top:30px;">
-          <a href="projects.html" class="btn btn-primary">探索 6 大場域工程實務詳情 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FAQ -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="badge-pill">FAQ · 常見工程疑問</span>
-          <h2 class="section-title">預約場勘前，客戶最常問的 5 件事</h2>
-        </div>
-        <div class="faq-list reveal" id="home-faq-list"></div>
-      </div>
-    </section>
-
-    <!-- 8. QUICK SURVEY FORM -->
-    <section class="section section-alt" id="home-survey">
-      <div class="container">
-        <div class="form-shell reveal">
-          <div class="form-grid">
-            <div>
-              <span class="badge-pill signal" style="margin-bottom:14px;">FREE SITE SURVEY · 免費場勘估價</span>
-              <h2 class="section-title" style="margin-top:0;">立即預約研弘工程團隊現場勘查</h2>
-              <p style="color:var(--text-secondary); font-size:15px; margin-bottom:22px;">
-                不需要先準備複雜圖紙。只要勾選您需要建置的項目並填寫聯絡方式，專案窗口將迅速與您聯繫並安排免費到場評估與報價。
-              </p>
-              <div class="inset-panel" style="display:grid; gap:10px; font-size:14.5px; color:var(--text-secondary);">
-                <div><strong style="color:var(--text-strong);">專案聯繫窗口：</strong>陳伯川</div>
-                <div><strong style="color:var(--text-strong);">專線電話：</strong><a href="tel:+886930333089" style="color:var(--accent); font-weight:700;">0930-333-089</a></div>
-                <div><strong style="color:var(--text-strong);">公司地址：</strong>新北市蘆洲區長樂路 85 號</div>
-                <div><strong style="color:var(--text-strong);">統一編號：</strong>53709566</div>
-              </div>
-            </div>
-
-            <div class="form-card">
-              <form data-survey-form>
-                <div class="field-row">
-                  <div class="field-group">
-                    <label class="field-label" for="h-company">公司／單位名稱 *</label>
-                    <input class="input-ctrl" id="h-company" name="company" type="text" required placeholder="請輸入公司或機構名稱">
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="h-name">聯絡人 *</label>
-                    <input class="input-ctrl" id="h-name" name="name" type="text" required placeholder="您的稱呼">
-                  </div>
-                </div>
-                <div class="field-row">
-                  <div class="field-group">
-                    <label class="field-label" for="h-phone">聯絡電話 *</label>
-                    <input class="input-ctrl" id="h-phone" name="phone" type="tel" required placeholder="手機或公司市話分機">
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="h-location">施工地區 *</label>
-                    <input class="input-ctrl" id="h-location" name="location" type="text" required placeholder="例如：台北市內湖區／新北市蘆洲區">
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <span class="field-label">需求建置項目（可複選）</span>
-                  <div class="pill-checks">
-                    <label class="pill-check"><input type="checkbox" name="services" value="智慧視訊會議系統"><span>智慧視訊會議系統</span></label>
-                    <label class="pill-check"><input type="checkbox" name="services" value="客戶端機房建置／整線"><span>客戶端機房建置／整線</span></label>
-                    <label class="pill-check"><input type="checkbox" name="services" value="弱電網路／光纖佈線"><span>弱電網路／光纖佈線</span></label>
-                    <label class="pill-check"><input type="checkbox" name="services" value="高清監控系統"><span>高清監控系統</span></label>
-                    <label class="pill-check"><input type="checkbox" name="services" value="門禁管制系統"><span>門禁管制系統</span></label>
-                    <label class="pill-check"><input type="checkbox" name="services" value="企業網路電話總機"><span>企業網路電話總機</span></label>
-                  </div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="h-note">空間規模與需求簡述（選填）</label>
-                  <textarea class="textarea-ctrl" id="h-note" name="note" placeholder="例如：預計新建 1 間 15 人會議室＋30 個網路點位＋8 支監控鏡頭，預計下個月進場..."></textarea>
-                </div>
-
-                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
-                  您提供的資訊僅用於本次場勘聯繫與報價規劃，詳見 <a href="privacy.html" style="color:var(--accent);">隱私權政策</a>。
-                </p>
-                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">整理場勘需求單並預約 →</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. FINAL CTA BANNER -->
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner reveal">
-          <h2>讓研弘科技為您的企業打下最穩固的弱電與會議基礎</h2>
-          <p>無論是會議室影音升級、客戶端機房整線改造，或全室弱電監控門禁統包，立即致電或線上預約免費場勘。</p>
-          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
-            <a href="contact.html#survey-form" class="btn btn-primary btn-lg">線上預約免費場勘</a>
-            <a href="tel:+886930333089" class="btn btn-signal btn-lg">直撥專線 0930-333-089</a>
+          <div class="card" style="text-align:center;">
+            <div class="cat-icon" style="margin:0 auto 12px;">✨</div>
+            <h3 style="font-size:16px; color:var(--text-strong); margin-bottom:6px;">7 天安心鑑賞期</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">遵守消保法規範，未拆封享 7 天鑑賞退換服務，購物無負擔。</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer-mount"></div>
+  <div id="store-footer-mount"></div>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
   <script>
     (function () {
-      // Interactive Hero 4-System Topology Console
-      const tabs = {
-        av: {
-          metrics: [
-            ["視訊解析度", "4K 60Hz", "accent"],
-            ["DSP 降噪收音", "清晰無回音", "signal"],
-            ["中控啟動", "1-Touch", ""]
-          ],
-          head: ["子系統設備", "規格配置", "整合介面", "運作狀態"],
-          rows: [
-            ["4K 自動追蹤攝影機", "AI 發言人特寫", "USB / HDMI 矩陣", '<span class="chip ok">連線正常</span>'],
-            ["吸頂波束陣列麥克風", "全室 360° 均勻收音", "Dante / DSP 處理器", '<span class="chip ok">自動消回音</span>'],
-            ["無線簡報切換主機", "筆電／手機一鍵投影", "BYOD 單線連接", '<span class="chip info">支援 Teams/Zoom</span>'],
-            ["牆面環境中控面板", "燈光・布幕・投影連動", "RS-232 / IP 中控", '<span class="chip ok">單鍵開會就緒</span>']
-          ]
-        },
-        server: {
-          metrics: [
-            ["骨幹傳輸規格", "10G 光纖", "accent"],
-            ["點位認證率", "100% PASS", "signal"],
-            ["UPS 電力備援", "在線式保護", ""]
-          ],
-          head: ["機房基礎項目", "工程規格", "管理標準", "驗收狀態"],
-          rows: [
-            ["結構化網路佈線", "Cat.6A ＋ 單模光纖", "全點位測線儀報告", '<span class="chip ok">認證通過</span>'],
-            ["42U 標準伺服器機櫃", "前中後理線槽跳線", "雙端防脫落編號標籤", '<span class="chip ok">整線完成</span>'],
-            ["在線式 UPS ＋ PDU", "雙迴路負載監測", "斷電自動安全關機", '<span class="chip info">負載 38%</span>'],
-            ["機房溫濕度環控", "24H 溫度／漏水感測", "異常即時告警通知", '<span class="chip ok">22.4°C 正常</span>']
-          ]
-        },
-        cctv: {
-          metrics: [
-            ["星光級鏡頭", "4K 全彩", "accent"],
-            ["錄影陣列備援", "RAID 60天", "signal"],
-            ["門禁驗證", "人臉＋感應", ""]
-          ],
-          head: ["安防監控區域", "設備部署", "管理功能", "即時狀態"],
-          rows: [
-            ["廠辦大門與車道", "4K 星光夜視槍型機", "AI 人車越界偵測", '<span class="chip ok">錄影中</span>'],
-            ["核心機房出入口", "人臉辨識＋卡片雙重驗證", "進出人員完整稽核", '<span class="chip ok">權限控管中</span>'],
-            ["倉儲理貨作業區", "高清變焦追蹤鏡頭", "單據細節快速回放", '<span class="chip info">獨立 VLAN</span>'],
-            ["管理端手機 APP", "多據點即時加密預覽", "異常即時推播警報", '<span class="chip ok">遠端已連線</span>']
-          ]
-        },
-        voip: {
-          metrics: [
-            ["總機架構", "IP PBX", "accent"],
-            ["跨區內線話費", "$0 互撥", "signal"],
-            ["行動整合", "APP 分機", ""]
-          ],
-          head: ["企業通信模組", "功能配置", "部署範圍", "運作狀態"],
-          rows: [
-            ["數位 IP 總機核心", "整合市話與 SIP Trunk", "總部機房主機", '<span class="chip ok">通話穩定</span>'],
-            ["跨據點分機互撥", "VPN 專線加密內線", "總部・廠區・分公司", '<span class="chip ok">免長途費</span>'],
-            ["外勤手機行動分機", "外出接聽公司來電", "業務與主管團隊", '<span class="chip info">隨身在線</span>'],
-            ["自動總機與通話錄音", "多層語音導覽 IVR", "客服與業務專線", '<span class="chip ok">自動存檔</span>']
-          ]
-        }
-      };
+      const D = window.YH_STORE_DATA;
+      document.getElementById("hero-art-1").innerHTML = window.renderProductArt("kettle", 84);
+      document.getElementById("hero-art-2").innerHTML = window.renderProductArt("shelf", 84);
 
-      const mEl = document.getElementById("sys-metrics");
-      const hEl = document.getElementById("sys-thead");
-      const bEl = document.getElementById("sys-tbody");
-
-      document.querySelectorAll("[data-sys-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("[data-sys-tab]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const d = tabs[btn.dataset.sysTab] || tabs.av;
-          mEl.innerHTML = d.metrics.map((m) => `<div class="metric-box"><div class="metric-label">${m[0]}</div><div class="metric-val ${m[2]}">${m[1]}</div></div>`).join("");
-          hEl.innerHTML = d.head.map((x) => `<th>${x}</th>`).join("");
-          bEl.innerHTML = d.rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
-        });
-      });
-
-      // Render Home FAQ
-      const faqEl = document.getElementById("home-faq-list");
-      faqEl.innerHTML = window.YANHONG_DATA.faqs.map((f, i) => `
-        <div class="faq-item ${i === 0 ? "open" : ""}">
-          <button class="faq-q" type="button"><span>${f.q}</span><span class="faq-icon">+</span></button>
-          <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
-        </div>
+      const icons = { tech3c: "⚡", appliances: "☕", storage: "📦", "av-office": "🖥️", "smart-home": "📡", "gift-sets": "🎁" };
+      document.getElementById("home-cat-grid").innerHTML = D.categories.map((c) => `
+        <a href="products.html?cat=${c.id}" class="cat-tile">
+          <span class="cat-icon" aria-hidden="true">${icons[c.id] || "✦"}</span>
+          <strong>${c.name}</strong>
+          <span>${c.desc}</span>
+        </a>
       `).join("");
-      window.bindFaqAccordions(faqEl);
+
+      const bestIds = ["en-gan-140w", "en-kettle-gooseneck", "en-desk-shelf", "en-air-pure"];
+      document.getElementById("home-best-grid").innerHTML = bestIds
+        .map((id) => D.products.find((p) => p.id === id))
+        .filter(Boolean)
+        .map(window.renderProductCard)
+        .join("");
+
+      const lifeIds = ["en-coffee-bar", "en-cable-box", "en-mod-box", "en-vac-hand"];
+      document.getElementById("home-lifestyle-grid").innerHTML = lifeIds
+        .map((id) => D.products.find((p) => p.id === id))
+        .filter(Boolean)
+        .map(window.renderProductCard)
+        .join("");
     })();
   </script>
 </body>
