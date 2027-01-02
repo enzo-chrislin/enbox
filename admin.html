@@ -99,6 +99,10 @@
             <span>🧾 訂單明細管理</span>
             <span class="admin-nav-count" id="nav-order-count">0</span>
           </button>
+          <button type="button" class="admin-nav-btn" data-tab="members">
+            <span>👥 會員名單管理</span>
+            <span class="admin-nav-count" id="nav-member-count">0</span>
+          </button>
           <button type="button" class="admin-nav-btn" data-tab="coupons">
             <span>🎟️ 優惠碼與運費</span>
           </button>
@@ -214,6 +218,32 @@
             <button type="button" id="btn-export-orders-csv" class="btn btn-outline btn-sm">⬇ 匯出訂單 CSV</button>
           </div>
           <div id="orders-list-root" style="display:grid; gap:14px;"></div>
+        </section>
+
+        <!-- TAB 3B: MEMBERS -->
+        <section id="tab-members" class="admin-tab-panel" style="display:none;">
+          <div class="admin-toolbar">
+            <div>
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong);">註冊會員名單管理</h2>
+              <p style="font-size:13px; color:var(--text-muted);">查看前台註冊之會員資料、累計消費、啟用／停用狀態，並支援匯出 CSV。</p>
+            </div>
+            <button type="button" id="btn-export-members-csv" class="btn btn-outline btn-sm">⬇ 匯出會員 CSV</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>會員編號 / 姓名</th>
+                  <th>聯絡 Email / 手機</th>
+                  <th>常用統編 / 發票</th>
+                  <th>購買次數 / 累計消費</th>
+                  <th>帳號狀態</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body"></tbody>
+            </table>
+          </div>
         </section>
 
         <!-- TAB 4: COUPONS & STORE SETTINGS -->

@@ -8,6 +8,7 @@
 
   const STORAGE_CATALOG_KEY = "enbox_admin_catalog_v1";
   const STORAGE_ORDERS_KEY = "enbox_admin_orders_v1";
+  const STORAGE_MEMBERS_KEY = "enbox_members_v1";
   const STORAGE_AUTH_KEY = "enbox_admin_session_v1";
   const STORAGE_PASS_HASH_KEY = "enbox_admin_pass_hash_v1";
   const STORAGE_GH_KEY = "enbox_admin_gh_cfg_v1";
@@ -37,6 +38,7 @@
     products: "商品品項管理（獨立新增・修改・刪除）",
     categories: "商品分類管理",
     orders: "顧客訂單明細管理",
+    members: "註冊會員名單管理",
     coupons: "優惠碼與商店設定",
     publish: "雲端發布至正式網站與備份"
   };
@@ -107,6 +109,12 @@
   }
   function saveOrders(list) {
     try { localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+  function loadMembers() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_MEMBERS_KEY) || "[]"); } catch (_) { return []; }
+  }
+  function saveMembers(list) {
+    try { localStorage.setItem(STORAGE_MEMBERS_KEY, JSON.stringify(list)); } catch (_) {}
   }
 
   /* ------------------------------------------------------------------------
@@ -182,6 +190,8 @@
     document.getElementById("nav-prod-count").textContent = prods.length;
     document.getElementById("nav-cat-count").textContent = (state.categories || []).length;
     document.getElementById("nav-order-count").textContent = orders.length;
+    const navMem = document.getElementById("nav-member-count");
+    if (navMem) navMem.textContent = loadMembers().length;
     document.getElementById("sync-banner").style.display = hasLocalChanges ? "flex" : "none";
 
     document.getElementById("admin-kpis").innerHTML = `
@@ -659,6 +669,81 @@
   });
 
   /* ------------------------------------------------------------------------
+     Members Management
+     ------------------------------------------------------------------------ */
+  function renderMembers() {
+    const tbody = document.getElementById("members-table-body");
+    if (!tbody) return;
+    const members = loadMembers();
+    const orders = loadOrders();
+    if (!members.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:40px; color:var(--text-muted);">目前尚未有註冊會員。顧客於前台 <a href="member.html" target="_blank" style="color:var(--brand); font-weight:700;">會員註冊頁</a> 完成註冊後會立即顯示於此！</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = members.map((m, idx) => {
+      const mOrders = orders.filter((o) => o.memberEmail && o.memberEmail.toLowerCase() === String(m.email || "").toLowerCase());
+      const spent = mOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const isAct = m.active !== false;
+      return `
+        <tr>
+          <td>
+            <div style="font-weight:800; color:var(--text-strong);">${esc(m.name)}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${esc(m.id)} · ${new Date(m.createdAt).toLocaleDateString("zh-TW")}</div>
+          </td>
+          <td>
+            <div>${esc(m.email)}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${esc(m.phone || "未填手機")}</div>
+          </td>
+          <td>
+            <div>${esc(m.invoice || "三聯式雲端發票")}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${m.taxId ? `統編 ${esc(m.taxId)}` : "未填統編"}</div>
+          </td>
+          <td>
+            <strong>${mOrders.length} 筆</strong>
+            <div style="font-size:12px; color:var(--promo); font-weight:700;">${formatNT(spent)}</div>
+          </td>
+          <td>
+            <button type="button" class="toggle-pill ${isAct ? "on" : "off"}" data-mem-toggle="${idx}">
+              ${isAct ? "● 正常啟用" : "○ 已停用"}
+            </button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:5px 10px;" data-mem-del="${idx}">刪除</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.querySelectorAll("[data-mem-toggle]").forEach((b) => b.addEventListener("click", () => {
+      const m = members[+b.dataset.memToggle];
+      m.active = m.active === false ? true : false;
+      saveMembers(members);
+      renderAll();
+      toast(`✓ 會員 ${m.name} 帳號已${m.active ? "啟用" : "停用"}`);
+    }));
+    tbody.querySelectorAll("[data-mem-del]").forEach((b) => b.addEventListener("click", () => {
+      const m = members[+b.dataset.memDel];
+      if (!confirm(`確定要刪除會員「${m.name}（${m.email}）」嗎？`)) return;
+      members.splice(+b.dataset.memDel, 1);
+      saveMembers(members);
+      renderAll();
+      toast("🗑️ 已刪除會員帳號");
+    }));
+  }
+
+  document.getElementById("btn-export-members-csv")?.addEventListener("click", () => {
+    const members = loadMembers();
+    if (!members.length) { toast("目前沒有會員資料可匯出"); return; }
+    const header = ["會員編號", "姓名", "Email", "手機", "常用地址", "預設發票", "統編", "狀態", "註冊時間"];
+    const rows = [header.join(",")].concat(members.map((m) =>
+      [m.id, m.name, m.email, m.phone || "", m.address || "", m.invoice || "", m.taxId || "", m.active !== false ? "啟用" : "停用", m.createdAt]
+        .map((v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")
+    ));
+    downloadText("\uFEFF" + rows.join("\n"), `enbox-members-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8");
+  });
+
+  /* ------------------------------------------------------------------------
      Coupons & Store Settings
      ------------------------------------------------------------------------ */
   function renderCouponsAndSettings() {
@@ -879,6 +964,7 @@ window.YH_STORE_DATA = ${JSON.stringify(clean, null, 2)};
     renderProductsTable();
     renderCategories();
     renderOrders();
+    renderMembers();
     renderCouponsAndSettings();
   }
 

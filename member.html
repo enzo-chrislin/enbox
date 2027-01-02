@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>會員中心與登入｜ENBOX SELECT 精緻生活選物</title>
+  <meta name="description" content="登入或註冊 ENBOX SELECT 會員，管理收件與三聯式雲端發票資訊、查詢歷史訂單與檢視收藏清單。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="store-header-mount"></div>
+
+  <main class="section" style="padding-top:38px;">
+    <div class="container" style="max-width:1040px;">
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+        <a href="index.html">選物首頁</a> / <span style="color:var(--brand); font-weight:700;">會員中心</span>
+      </div>
+
+      <div id="member-page-root"></div>
+    </div>
+  </main>
+
+  <div id="store-footer-mount"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("member-page-root");
+      let activeTab = "orders";
+      let authMode = "login";
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function getMemberOrders(email) {
+        try {
+          const all = JSON.parse(localStorage.getItem("enbox_admin_orders_v1") || "[]");
+          return all.filter((o) => o.memberEmail && o.memberEmail.toLowerCase() === email.toLowerCase());
+        } catch (_) { return []; }
+      }
+
+      function renderGuest() {
+        root.innerHTML = `
+          <div style="max-width:520px; margin:16px auto 32px;">
+            <div class="card" style="padding:34px;">
+              <div style="display:flex; gap:10px; margin-bottom:22px;">
+                <button type="button" class="btn ${authMode === "login" ? "btn-primary" : "btn-outline"}" style="flex:1;" id="pg-tab-login">會員登入</button>
+                <button type="button" class="btn ${authMode === "register" ? "btn-primary" : "btn-outline"}" style="flex:1;" id="pg-tab-reg">免費註冊會員</button>
+              </div>
+
+              ${authMode === "login" ? `
+                <h1 class="serif" style="font-size:24px; color:var(--text-strong); margin-bottom:6px;">歡迎回到 ENBOX SELECT</h1>
+                <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:20px;">登入後可快速帶入收件地址與三聯式雲端發票統編，並隨時追蹤訂單狀態。</p>
+                <form id="pg-login-form">
+                  <div class="field-group">
+                    <label class="field-label" for="pl-email">電子信箱 Email *</label>
+                    <input id="pl-email" type="email" class="input-ctrl" required placeholder="name@example.com">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pl-pass">會員密碼 *</label>
+                    <input id="pl-pass" type="password" class="input-ctrl" required placeholder="請輸入您的密碼">
+                  </div>
+                  <div id="pl-err" style="display:none; color:var(--promo); font-size:13px; font-weight:700; margin-bottom:14px;"></div>
+                  <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">登入會員中心 →</button>
+                </form>
+              ` : `
+                <h1 class="serif" style="font-size:24px; color:var(--text-strong); margin-bottom:6px;">註冊 ENBOX 精緻選物會員</h1>
+                <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:20px;">填寫基本資料即完成註冊，結帳享自動帶入收件與發票資訊。</p>
+                <form id="pg-reg-form">
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="pr-name">姓名／稱呼 *</label>
+                      <input id="pr-name" type="text" class="input-ctrl" required placeholder="請輸入姓名">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="pr-phone">聯絡手機 *</label>
+                      <input id="pr-phone" type="tel" class="input-ctrl" required placeholder="09XX-XXX-XXX">
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pr-email">電子信箱 Email *</label>
+                    <input id="pr-email" type="email" class="input-ctrl" required placeholder="name@example.com">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pr-pass">設定密碼（至少 6 碼）*</label>
+                    <input id="pr-pass" type="password" minlength="6" class="input-ctrl" required placeholder="至少 6 位英數字">
+                  </div>
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="pr-addr">常用配送地址（選填）</label>
+                      <input id="pr-addr" type="text" class="input-ctrl" placeholder="縣市、區域、路街號樓層">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="pr-taxid">公司統一編號（選填）</label>
+                      <input id="pr-taxid" type="text" class="input-ctrl" placeholder="8 碼統編">
+                    </div>
+                  </div>
+                  <div id="pr-err" style="display:none; color:var(--promo); font-size:13px; font-weight:700; margin-bottom:14px;"></div>
+                  <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">立即完成註冊 →</button>
+                </form>
+              `}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("pg-tab-login").addEventListener("click", () => { authMode = "login"; render(); });
+        document.getElementById("pg-tab-reg").addEventListener("click", () => { authMode = "register"; render(); });
+
+        document.getElementById("pg-login-form")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const err = document.getElementById("pl-err");
+          const res = await window.YHMember.login(document.getElementById("pl-email").value, document.getElementById("pl-pass").value);
+          if (!res.ok) { err.textContent = res.error; err.style.display = "block"; return; }
+          window.YHCart.showToast(`歡迎回來，${res.member.name}！`);
+          render();
+        });
+
+        document.getElementById("pg-reg-form")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const err = document.getElementById("pr-err");
+          const res = await window.YHMember.register({
+            name: document.getElementById("pr-name").value,
+            phone: document.getElementById("pr-phone").value,
+            email: document.getElementById("pr-email").value,
+            password: document.getElementById("pr-pass").value,
+            address: document.getElementById("pr-addr").value,
+            taxId: document.getElementById("pr-taxid").value
+          });
+          if (!res.ok) { err.textContent = res.error; err.style.display = "block"; return; }
+          window.YHCart.showToast(`✓ 註冊成功！歡迎加入 ENBOX，${res.member.name}`);
+          render();
+        });
+      }
+
+      function renderMember(m) {
+        const orders = getMemberOrders(m.email);
+        const totalSpent = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+        const wishIds = window.YHMember.getWishlist();
+        const wishProds = wishIds.map((id) => window.YH_STORE_DATA.products.find((p) => p.id === id)).filter(Boolean);
+
+        root.innerHTML = `
+          <div class="section-bar" style="margin-bottom:20px;">
+            <div>
+              <span class="pill ok" style="margin-bottom:8px;">● 會員已登入 · 編號 ${esc(m.id)}</span>
+              <h1 class="section-title serif">你好，${esc(m.name)}</h1>
+              <p class="section-sub">${esc(m.email)} ｜ 加入日期：${new Date(m.createdAt).toLocaleDateString("zh-TW")}</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="products.html" class="btn btn-outline btn-sm">逛逛精選商品</a>
+              <button type="button" id="mb-logout-btn" class="btn btn-outline btn-sm">登出帳號</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:24px;">
+            <div class="card" style="padding:18px 20px;">
+              <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">歷史購買筆數</div>
+              <div style="font-size:24px; font-weight:800; color:var(--text-strong); margin-top:4px;">${orders.length} 筆</div>
+            </div>
+            <div class="card" style="padding:18px 20px;">
+              <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">累計消費金額</div>
+              <div style="font-size:24px; font-weight:800; color:var(--promo); margin-top:4px;">${window.YHCart.formatNT(totalSpent)}</div>
+            </div>
+            <div class="card" style="padding:18px 20px;">
+              <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">收藏好物清單</div>
+              <div style="font-size:24px; font-weight:800; color:var(--text-strong); margin-top:4px;">${wishProds.length} 件</div>
+            </div>
+            <div class="card" style="padding:18px 20px;">
+              <div style="font-size:12.5px; color:var(--text-muted); font-weight:700;">預設發票設定</div>
+              <div style="font-size:15px; font-weight:800; color:var(--brand); margin-top:8px;">${esc(m.invoice || "三聯式雲端發票")}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;">
+            <button type="button" class="btn ${activeTab === "orders" ? "btn-primary" : "btn-outline"} btn-sm" data-mtab="orders">🧾 購買紀錄查詢（${orders.length}）</button>
+            <button type="button" class="btn ${activeTab === "profile" ? "btn-primary" : "btn-outline"} btn-sm" data-mtab="profile">👤 個人資料與收件設定</button>
+            <button type="button" class="btn ${activeTab === "wishlist" ? "btn-primary" : "btn-outline"} btn-sm" data-mtab="wishlist">♥ 我的收藏清單（${wishProds.length}）</button>
+            <button type="button" class="btn ${activeTab === "security" ? "btn-primary" : "btn-outline"} btn-sm" data-mtab="security">🔒 密碼與安全</button>
+          </div>
+
+          <div id="member-tab-body"></div>
+        `;
+
+        root.querySelectorAll("[data-mtab]").forEach((b) => b.addEventListener("click", () => {
+          activeTab = b.dataset.mtab;
+          render();
+        }));
+        document.getElementById("mb-logout-btn").addEventListener("click", () => {
+          window.YHMember.logout();
+          render();
+        });
+
+        const body = document.getElementById("member-tab-body");
+        if (activeTab === "profile") {
+          body.innerHTML = `
+            <div class="card" style="max-width:720px;">
+              <h2 class="serif" style="font-size:20px; color:var(--text-strong); margin-bottom:14px;">常用收件與發票資訊</h2>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">儲存後，您在購物袋結帳時會自動帶入以下資訊，省去重複填寫。</p>
+              <form id="mb-profile-form">
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="mp-name">收件人姓名 *</label>
+                    <input id="mp-name" class="input-ctrl" required value="${esc(m.name)}">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mp-phone">聯絡手機 *</label>
+                    <input id="mp-phone" class="input-ctrl" required value="${esc(m.phone || "")}">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mp-addr">常用配送地址</label>
+                  <input id="mp-addr" class="input-ctrl" value="${esc(m.address || "")}" placeholder="縣市、區域、路街號樓層">
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="mp-invoice">預設發票類型</label>
+                    <select id="mp-invoice" class="select-ctrl">
+                      <option value="三聯式雲端發票" ${(m.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填統編／Email）</option>
+                      <option value="二聯式雲端發票" ${m.invoice === "二聯式雲端發票" ? "selected" : ""}>二聯式雲端發票（手機載具／Email）</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mp-taxid">常用統一編號</label>
+                    <input id="mp-taxid" class="input-ctrl" value="${esc(m.taxId || "")}" placeholder="8 碼統一編號">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">✓ 儲存會員資料</button>
+              </form>
+            </div>
+          `;
+          document.getElementById("mb-profile-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            window.YHMember.updateProfile({
+              name: document.getElementById("mp-name").value,
+              phone: document.getElementById("mp-phone").value,
+              address: document.getElementById("mp-addr").value,
+              invoice: document.getElementById("mp-invoice").value,
+              taxId: document.getElementById("mp-taxid").value
+            });
+            window.YHCart.showToast("✓ 會員資料與常用收件設定已儲存");
+            render();
+          });
+        } else if (activeTab === "orders") {
+          if (!orders.length) {
+            body.innerHTML = `<div class="card" style="text-align:center; padding:48px;"><p style="color:var(--text-muted); margin-bottom:16px;">目前尚無歷史訂單紀錄。</p><a href="products.html" class="btn btn-primary btn-sm">前往挑選質感好物 →</a></div>`;
+          } else {
+            body.innerHTML = `<div style="display:grid; gap:14px;">` + orders.map((o, idx) => `
+              <div class="card" style="padding:22px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                  <div>
+                    <strong style="font-size:16px; color:var(--text-strong);">訂單編號 ${esc(o.orderNo)}</strong>
+                    <span style="font-size:12.5px; color:var(--text-muted); margin-left:8px;">${new Date(o.createdAt).toLocaleString("zh-TW")}</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="pill ok">${esc(o.status || "待確認")}</span>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:4px 12px;" data-reorder="${idx}">↻ 再次購買</button>
+                  </div>
+                </div>
+                <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">
+                  收件人：${esc(o.customerName)}（${esc(o.phone)}）｜配送地址：${esc(o.address)}<br>
+                  發票：${esc(o.invoice)}${o.taxId ? `（統編 ${esc(o.taxId)}）` : ""} ｜ 付款：${esc(o.payment)}
+                </div>
+                <div class="inset-panel" style="display:grid; gap:6px; font-size:13.5px;">
+                  ${(o.items || []).map((i) => `<div style="display:flex; justify-content:space-between;"><span>${esc(i.name)} [${esc(i.variant)}] ×${i.qty}</span><strong>${window.YHCart.formatNT(i.price * i.qty)}</strong></div>`).join("")}
+                  <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-subtle); padding-top:8px; margin-top:4px;">
+                    <strong>訂單總金額（含稅）</strong>
+                    <strong style="color:var(--promo); font-size:16px;">${window.YHCart.formatNT(o.total)}</strong>
+                  </div>
+                </div>
+              </div>
+            `).join("") + `</div>`;
+            body.querySelectorAll("[data-reorder]").forEach((b) => b.addEventListener("click", () => {
+              const ord = orders[+b.dataset.reorder];
+              if (!ord || !ord.items) return;
+              ord.items.forEach((i) => window.YHCart.add(i.id, i.qty, i.variant));
+              window.YHCart.showToast(`✓ 已將訂單 ${ord.orderNo} 的商品重新加入購物袋`);
+            }));
+          }
+        } else if (activeTab === "wishlist") {
+          if (!wishProds.length) {
+            body.innerHTML = `<div class="card" style="text-align:center; padding:48px;"><p style="color:var(--text-muted); margin-bottom:16px;">目前還沒有收藏的商品，點擊商品圖片右下角的愛心即可收藏！</p><a href="products.html" class="btn btn-primary btn-sm">探索全館好物 →</a></div>`;
+          } else {
+            body.innerHTML = `<div class="grid-3">${wishProds.map(window.renderProductCard).join("")}</div>`;
+          }
+        } else if (activeTab === "security") {
+          body.innerHTML = `
+            <div class="card" style="max-width:520px;">
+              <h2 class="serif" style="font-size:20px; color:var(--text-strong); margin-bottom:14px;">變更會員密碼</h2>
+              <form id="mb-pass-form">
+                <div class="field-group">
+                  <label class="field-label" for="ms-old">目前密碼 *</label>
+                  <input id="ms-old" type="password" class="input-ctrl" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ms-new">新密碼（至少 6 碼）*</label>
+                  <input id="ms-new" type="password" minlength="6" class="input-ctrl" required>
+                </div>
+                <div id="ms-msg" style="display:none; font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+                <button type="submit" class="btn btn-primary">更新密碼</button>
+              </form>
+            </div>
+          `;
+          document.getElementById("mb-pass-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById("ms-msg");
+            const res = await window.YHMember.changePassword(document.getElementById("ms-old").value, document.getElementById("ms-new").value);
+            msg.style.display = "block";
+            if (!res.ok) { msg.style.color = "var(--promo)"; msg.textContent = res.error; return; }
+            msg.style.color = "var(--ok)";
+            msg.textContent = "✓ 密碼已更新成功";
+            e.target.reset();
+          });
+        }
+      }
+
+      function render() {
+        const cur = window.YHMember.current();
+        if (cur) renderMember(cur);
+        else renderGuest();
+      }
+
+      window.addEventListener("yh-member-updated", render);
+      window.addEventListener("yh-wishlist-updated", () => { if (activeTab === "wishlist") render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

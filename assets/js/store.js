@@ -10,6 +10,138 @@
   const CO = DATA.company;
   const THEME_KEY = "enbox_boutique_theme";
   const CART_KEY = "enbox_boutique_cart_v1";
+  const MEMBERS_KEY = "enbox_members_v1";
+  const MEMBER_SESSION_KEY = "enbox_member_session_v1";
+  const WISHLIST_KEY = "enbox_wishlist_v1";
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    return "plain:" + str;
+  }
+
+  function loadMembers() {
+    try { return JSON.parse(localStorage.getItem(MEMBERS_KEY) || "[]"); } catch (_) { return []; }
+  }
+  function saveMembers(list) {
+    try { localStorage.setItem(MEMBERS_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  const YHMember = {
+    list: loadMembers,
+    current() {
+      try {
+        const email = localStorage.getItem(MEMBER_SESSION_KEY);
+        if (!email) return null;
+        return loadMembers().find((m) => m.email === email && m.active !== false) || null;
+      } catch (_) { return null; }
+    },
+    async register({ name, email, phone, password, address, taxId, invoice }) {
+      const normEmail = String(email || "").trim().toLowerCase();
+      if (!name || !normEmail || !password || password.length < 6) {
+        return { ok: false, error: "請完整填寫姓名、Email 與至少 6 碼密碼" };
+      }
+      const list = loadMembers();
+      if (list.some((m) => m.email === normEmail)) {
+        return { ok: false, error: "此 Email 已註冊過會員，請直接登入" };
+      }
+      const passHash = await sha256Hex(password);
+      const member = {
+        id: "MB" + Date.now().toString().slice(-7),
+        name: String(name).trim(),
+        email: normEmail,
+        phone: String(phone || "").trim(),
+        address: String(address || "").trim(),
+        taxId: String(taxId || "").trim(),
+        invoice: invoice || "三聯式雲端發票",
+        passHash,
+        active: true,
+        createdAt: new Date().toISOString()
+      };
+      list.unshift(member);
+      saveMembers(list);
+      localStorage.setItem(MEMBER_SESSION_KEY, normEmail);
+      updateMemberUI();
+      window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: member }));
+      return { ok: true, member };
+    },
+    async login(email, password) {
+      const normEmail = String(email || "").trim().toLowerCase();
+      const list = loadMembers();
+      const m = list.find((x) => x.email === normEmail);
+      if (!m) return { ok: false, error: "查無此 Email 會員帳號，請先註冊" };
+      if (m.active === false) return { ok: false, error: "此帳號目前已停用，請聯繫客服 02-27202377" };
+      const hash = await sha256Hex(String(password || ""));
+      if (hash !== m.passHash) return { ok: false, error: "密碼不正確，請重新輸入" };
+      localStorage.setItem(MEMBER_SESSION_KEY, normEmail);
+      updateMemberUI();
+      window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: m }));
+      return { ok: true, member: m };
+    },
+    logout() {
+      localStorage.removeItem(MEMBER_SESSION_KEY);
+      updateMemberUI();
+      window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: null }));
+      showToast("已安全登出會員帳號");
+    },
+    updateProfile(patch) {
+      const cur = this.current();
+      if (!cur) return { ok: false, error: "尚未登入" };
+      const list = loadMembers();
+      const idx = list.findIndex((m) => m.email === cur.email);
+      if (idx < 0) return { ok: false, error: "找不到帳號" };
+      list[idx] = Object.assign({}, list[idx], {
+        name: String(patch.name || list[idx].name).trim(),
+        phone: String(patch.phone ?? list[idx].phone).trim(),
+        address: String(patch.address ?? list[idx].address).trim(),
+        taxId: String(patch.taxId ?? list[idx].taxId).trim(),
+        invoice: patch.invoice || list[idx].invoice || "三聯式雲端發票"
+      });
+      saveMembers(list);
+      updateMemberUI();
+      window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: list[idx] }));
+      return { ok: true, member: list[idx] };
+    },
+    async changePassword(oldPass, newPass) {
+      const cur = this.current();
+      if (!cur) return { ok: false, error: "尚未登入" };
+      if (!newPass || newPass.length < 6) return { ok: false, error: "新密碼至少需 6 碼" };
+      const oldHash = await sha256Hex(String(oldPass || ""));
+      if (oldHash !== cur.passHash) return { ok: false, error: "目前密碼輸入不正確" };
+      const list = loadMembers();
+      const idx = list.findIndex((m) => m.email === cur.email);
+      if (idx < 0) return { ok: false, error: "找不到帳號" };
+      list[idx].passHash = await sha256Hex(newPass);
+      saveMembers(list);
+      return { ok: true };
+    },
+    getWishlist() {
+      const cur = this.current();
+      const key = cur ? `${WISHLIST_KEY}_${cur.email}` : WISHLIST_KEY;
+      try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; }
+    },
+    toggleWishlist(productId) {
+      const cur = this.current();
+      const key = cur ? `${WISHLIST_KEY}_${cur.email}` : WISHLIST_KEY;
+      let ids = this.getWishlist();
+      const exists = ids.includes(productId);
+      if (exists) { ids = ids.filter((id) => id !== productId); showToast("已從收藏清單移除"); }
+      else { ids.unshift(productId); showToast("♥ 已加入收藏清單"); }
+      try { localStorage.setItem(key, JSON.stringify(ids)); } catch (_) {}
+      updateWishlistButtons();
+      window.dispatchEvent(new CustomEvent("yh-wishlist-updated", { detail: ids }));
+      return !exists;
+    },
+    openAuthModal(defaultTab) {
+      const m = document.getElementById("member-auth-modal");
+      if (!m) { window.location.href = "member.html"; return; }
+      m.classList.add("open");
+      switchAuthModalTab(defaultTab || "login");
+    }
+  };
+  window.YHMember = YHMember;
 
   function getTheme() {
     try {
@@ -159,15 +291,21 @@
 
   window.renderProductCard = function (p) {
     const discountPct = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    const wished = YHMember.getWishlist().includes(p.id);
     return `
       <article class="product-card">
-        <a href="product-detail.html?id=${encodeURIComponent(p.id)}" class="product-thumb" aria-label="檢視 ${p.name}">
+        <div class="product-thumb" style="position:relative;">
+          <a href="product-detail.html?id=${encodeURIComponent(p.id)}" aria-label="檢視 ${p.name}" style="width:100%; height:100%; display:grid; place-items:center;">
+            ${window.renderProductVisual(p, 118)}
+          </a>
           <div class="product-badges">
             ${p.badge ? `<span class="pill promo">${p.badge}</span>` : ""}
             ${discountPct > 0 ? `<span class="pill ok">省 ${discountPct}%</span>` : ""}
           </div>
-          ${window.renderProductVisual(p, 118)}
-        </a>
+          <button type="button" class="card-wish-btn ${wished ? "wished" : ""}" data-wish-toggle="${p.id}" aria-label="收藏 ${p.name}" title="收藏此商品">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.1"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+        </div>
         <div class="product-body">
           <div class="product-cat">${p.categoryName} · ${p.sku}</div>
           <a href="product-detail.html?id=${encodeURIComponent(p.id)}" class="product-title">${p.name}</a>
@@ -255,6 +393,10 @@
               <button type="button" class="theme-opt" data-set-theme="standard">☀️ 標準</button>
               <button type="button" class="theme-opt" data-set-theme="night">🌙 護眼</button>
             </div>
+            <button type="button" class="member-trigger" id="header-member-btn" aria-label="會員登入或會員中心">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span id="header-member-label">會員登入</span>
+            </button>
             <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="開啟購物袋">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
               <span>購物袋</span>
@@ -280,6 +422,57 @@
           </div>
         </nav>
       </header>
+
+      <div class="modal-backdrop" id="member-auth-modal">
+        <div class="modal-box" style="max-width:440px;" role="dialog" aria-modal="true" aria-label="會員登入與註冊">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="auth-tab-login">會員登入</button>
+              <button type="button" class="btn btn-outline btn-sm" id="auth-tab-register">免費註冊</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="close-auth-modal" style="padding:5px 11px;">✕</button>
+          </div>
+
+          <form id="modal-login-form">
+            <div class="field-group">
+              <label class="field-label" for="ml-email">電子信箱 Email *</label>
+              <input id="ml-email" type="email" class="input-ctrl" required placeholder="name@example.com">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ml-pass">會員密碼 *</label>
+              <input id="ml-pass" type="password" class="input-ctrl" required placeholder="請輸入密碼">
+            </div>
+            <div id="ml-error" style="display:none; color:var(--promo); font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">立即登入</button>
+            <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-top:12px;">
+              登入後可自動帶入結帳收件與統編資訊、追蹤歷史訂單與收藏好物。
+            </p>
+          </form>
+
+          <form id="modal-register-form" style="display:none;">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="mr-name">姓名／稱呼 *</label>
+                <input id="mr-name" type="text" class="input-ctrl" required placeholder="您的姓名">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="mr-phone">聯絡手機 *</label>
+                <input id="mr-phone" type="tel" class="input-ctrl" required placeholder="09XX-XXX-XXX">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="mr-email">電子信箱 Email *</label>
+              <input id="mr-email" type="email" class="input-ctrl" required placeholder="name@example.com">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="mr-pass">設定密碼（至少 6 碼）*</label>
+              <input id="mr-pass" type="password" minlength="6" class="input-ctrl" required placeholder="至少 6 位英數字">
+            </div>
+            <div id="mr-error" style="display:none; color:var(--promo); font-size:13px; font-weight:700; margin-bottom:12px;"></div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">建立 ENBOX 會員帳號</button>
+          </form>
+        </div>
+      </div>
 
       <div class="drawer-overlay" id="cart-overlay"></div>
       <aside class="cart-drawer" id="cart-drawer" aria-label="購物袋明細">
@@ -315,10 +508,76 @@
     document.getElementById("close-cart-btn")?.addEventListener("click", () => setDrawer(false));
     overlay?.addEventListener("click", () => setDrawer(false));
 
+    document.getElementById("header-member-btn")?.addEventListener("click", () => {
+      if (YHMember.current()) window.location.href = "member.html";
+      else YHMember.openAuthModal("login");
+    });
+    document.getElementById("auth-tab-login")?.addEventListener("click", () => switchAuthModalTab("login"));
+    document.getElementById("auth-tab-register")?.addEventListener("click", () => switchAuthModalTab("register"));
+    document.getElementById("close-auth-modal")?.addEventListener("click", () => document.getElementById("member-auth-modal")?.classList.remove("open"));
+    document.getElementById("member-auth-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "member-auth-modal") e.currentTarget.classList.remove("open");
+    });
+    document.getElementById("modal-login-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("ml-error");
+      const res = await YHMember.login(document.getElementById("ml-email").value, document.getElementById("ml-pass").value);
+      if (!res.ok) { err.textContent = res.error; err.style.display = "block"; return; }
+      err.style.display = "none";
+      document.getElementById("member-auth-modal")?.classList.remove("open");
+      showToast(`歡迎回來，${res.member.name}！`);
+    });
+    document.getElementById("modal-register-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("mr-error");
+      const res = await YHMember.register({
+        name: document.getElementById("mr-name").value,
+        phone: document.getElementById("mr-phone").value,
+        email: document.getElementById("mr-email").value,
+        password: document.getElementById("mr-pass").value
+      });
+      if (!res.ok) { err.textContent = res.error; err.style.display = "block"; return; }
+      err.style.display = "none";
+      document.getElementById("member-auth-modal")?.classList.remove("open");
+      showToast(`✓ 註冊成功！歡迎加入 ENBOX，${res.member.name}`);
+    });
+
     document.querySelectorAll("[data-set-theme]").forEach((b) => {
       b.addEventListener("click", () => setTheme(b.dataset.setTheme));
     });
     setTheme(getTheme());
+    updateMemberUI();
+  }
+
+  function switchAuthModalTab(tab) {
+    const isLogin = tab !== "register";
+    const lf = document.getElementById("modal-login-form");
+    const rf = document.getElementById("modal-register-form");
+    const bl = document.getElementById("auth-tab-login");
+    const br = document.getElementById("auth-tab-register");
+    if (lf) lf.style.display = isLogin ? "block" : "none";
+    if (rf) rf.style.display = isLogin ? "none" : "block";
+    if (bl) { bl.classList.toggle("btn-primary", isLogin); bl.classList.toggle("btn-outline", !isLogin); }
+    if (br) { br.classList.toggle("btn-primary", !isLogin); br.classList.toggle("btn-outline", isLogin); }
+  }
+
+  function updateMemberUI() {
+    const cur = YHMember.current();
+    const label = document.getElementById("header-member-label");
+    const btn = document.getElementById("header-member-btn");
+    if (label) label.textContent = cur ? cur.name : "會員登入";
+    if (btn) btn.classList.toggle("logged-in", Boolean(cur));
+    updateWishlistButtons();
+  }
+
+  function updateWishlistButtons() {
+    const ids = YHMember.getWishlist();
+    document.querySelectorAll("[data-wish-toggle]").forEach((btn) => {
+      const w = ids.includes(btn.dataset.wishToggle);
+      btn.classList.toggle("wished", w);
+      const svg = btn.querySelector("svg");
+      if (svg) svg.setAttribute("fill", w ? "currentColor" : "none");
+    });
   }
 
   function updateCartUI() {
@@ -409,6 +668,7 @@
               <div style="display:grid; gap:8px; font-size:13.5px; color:var(--text-secondary);">
                 <a href="enterprise.html">企業大量採購與福委方案</a>
                 <a href="support.html">配送、保固與退換貨須知</a>
+                <a href="member.html">會員中心與訂單查詢</a>
                 <a href="cart.html">我的購物袋與結帳</a>
                 <a href="privacy.html">隱私權與購物條款</a>
                 <a href="contact.html">聯絡線上客服</a>
@@ -440,6 +700,12 @@
   }
 
   document.addEventListener("click", (e) => {
+    const wishBtn = e.target.closest("[data-wish-toggle]");
+    if (wishBtn) {
+      e.preventDefault();
+      YHMember.toggleWishlist(wishBtn.dataset.wishToggle);
+      return;
+    }
     const btn = e.target.closest("[data-quick-add]");
     if (!btn) return;
     e.preventDefault();

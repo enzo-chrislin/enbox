@@ -44,6 +44,8 @@
       function render() {
         const items = window.YHCart.get();
         const t = window.YHCart.totals(discountRate);
+        const curMember = window.YHMember ? window.YHMember.current() : null;
+        const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
         if (!items.length) {
           root.innerHTML = `
@@ -93,33 +95,38 @@
               </div>
 
               <div class="card">
-                <h2 style="font-size:18px; color:var(--text-strong); margin-bottom:16px;">收件與發票資訊</h2>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                  <h2 style="font-size:18px; color:var(--text-strong);">收件與發票資訊</h2>
+                  ${curMember
+                    ? `<span class="pill ok">✓ 已登入會員：${esc(curMember.name)}（自動帶入資料並保存購買紀錄）</span>`
+                    : `<button type="button" id="checkout-login-btn" class="btn btn-outline btn-sm">👤 登入會員自動帶入資料</button>`}
+                </div>
                 <form id="checkout-form">
                   <div class="field-row">
                     <div class="field-group">
                       <label class="field-label" for="o-name">收件人姓名 *</label>
-                      <input class="input-ctrl" id="o-name" name="name" type="text" required placeholder="請輸入真實姓名">
+                      <input class="input-ctrl" id="o-name" name="name" type="text" required placeholder="請輸入真實姓名" value="${esc(curMember?.name || "")}">
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="o-phone">聯絡手機 *</label>
-                      <input class="input-ctrl" id="o-phone" name="phone" type="tel" required placeholder="09XX-XXX-XXX">
+                      <input class="input-ctrl" id="o-phone" name="phone" type="tel" required placeholder="09XX-XXX-XXX" value="${esc(curMember?.phone || "")}">
                     </div>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="o-addr">配送地址 *</label>
-                    <input class="input-ctrl" id="o-addr" name="address" type="text" required placeholder="縣市、區域、路街號樓層">
+                    <input class="input-ctrl" id="o-addr" name="address" type="text" required placeholder="縣市、區域、路街號樓層" value="${esc(curMember?.address || "")}">
                   </div>
                   <div class="field-row">
                     <div class="field-group">
                       <label class="field-label" for="o-invoice">發票類型</label>
                       <select class="select-ctrl" id="o-invoice" name="invoice">
-                        <option value="三聯式雲端發票" selected>三聯式雲端發票（公司報帳填統編／Email）</option>
-                        <option value="二聯式雲端發票">二聯式雲端發票（手機載具／Email）</option>
+                        <option value="三聯式雲端發票" ${(curMember?.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填統編／Email）</option>
+                        <option value="二聯式雲端發票" ${curMember?.invoice === "二聯式雲端發票" ? "selected" : ""}>二聯式雲端發票（手機載具／Email）</option>
                       </select>
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="o-taxid">統一編號（三聯式雲端發票填寫）</label>
-                      <input class="input-ctrl" id="o-taxid" name="taxid" type="text" placeholder="8 碼統一編號">
+                      <input class="input-ctrl" id="o-taxid" name="taxid" type="text" placeholder="8 碼統一編號" value="${esc(curMember?.taxId || "")}">
                     </div>
                   </div>
                   <div class="field-group">
@@ -163,6 +170,8 @@
         root.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => window.YHCart.setQty(+b.dataset.inc, items[+b.dataset.inc].qty + 1)));
         root.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => window.YHCart.remove(+b.dataset.rm)));
 
+        document.getElementById("checkout-login-btn")?.addEventListener("click", () => window.YHMember?.openAuthModal("login"));
+
         document.getElementById("apply-coupon")?.addEventListener("click", () => {
           const code = (document.getElementById("coupon-input").value || "").trim().toUpperCase();
           const cp = window.YHStore.findCoupon(code);
@@ -188,6 +197,8 @@
             orderNo,
             createdAt: new Date().toISOString(),
             status: "待確認",
+            memberEmail: curMember ? curMember.email : "",
+            memberId: curMember ? curMember.id : "",
             customerName: String(fd.get("name") || ""),
             phone: String(fd.get("phone") || ""),
             address: String(fd.get("address") || ""),
@@ -238,6 +249,7 @@
       }
 
       window.addEventListener("yh-cart-updated", render);
+      window.addEventListener("yh-member-updated", render);
       render();
     })();
   </script>
