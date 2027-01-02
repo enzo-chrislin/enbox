@@ -1,14 +1,14 @@
 /* ==========================================================================
    ENBOX 精緻選物商城 — Curated 3C Electronics, Home Appliances & Storage Catalog
-   Operated by 研弘科技有限公司
+   Operated by 恩左科技有限公司
    ========================================================================== */
 
 window.YH_STORE_DATA = {
   company: {
-    zh: "研弘科技有限公司",
+    zh: "恩左科技有限公司",
     storeName: "ENBOX 精緻生活選物",
-    en: "ENBOX SELECT · YANHONG TECH",
-    taxId: "53709566",
+    en: "ENBOX SELECT · ENZO TECH",
+    taxId: "83440172",
     contactPerson: "陳伯川",
     phone: "0930-333-089",
     phoneHref: "+886930333089",
@@ -339,7 +339,7 @@ window.YH_STORE_DATA = {
       specs: {
         "AI 視訊": "4K 超高畫質搭配 AI 發言人自動特寫追蹤",
         "清晰收音": "內建 6 顆波束陣列麥克風與消回音降噪，最遠 8 公尺收音",
-        "工程選配": "可由研弘科技工程團隊到府整合安裝與線材隱藏施工"
+        "工程選配": "可由恩左科技專業團隊協助評估整合安裝與線材隱藏施工"
       },
       iconType: "camera"
     },
