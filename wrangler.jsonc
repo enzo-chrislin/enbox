@@ -18,5 +18,12 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "enbox-db",
+      "database_id": "5b77abc1-30bc-4bb9-af0c-e5c1bbc5fa5e"
+    }
+  ]
 }
