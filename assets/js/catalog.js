@@ -9,10 +9,6 @@ window.YH_STORE_DATA = {
     storeName: "ENBOX 精緻生活選物",
     en: "ENBOX SELECT · ENZO TECH",
     taxId: "83440172",
-    contactPerson: "陳伯川",
-    phone: "0930-333-089",
-    phoneHref: "+886930333089",
-    address: "新北市蘆洲區長樂路 85 號",
     hours: "週一至週五 09:00 ~ 18:00",
     freeShippingThreshold: 2000,
     shippingFee: 120

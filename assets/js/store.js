@@ -168,17 +168,6 @@
     const act = (f) => (cur === f.replace(/\.html$/i, "") ? "active" : "");
 
     host.innerHTML = `
-      <div class="promo-bar">
-        <div class="container promo-bar-inner">
-          <div>✦ 精緻選物滿 NT$2,000 免運費 ｜ 結帳輸入優惠碼 <strong>ENBOX95</strong> 享 95 折 ｜ 支援三聯式發票</div>
-          <div style="display:flex; gap:16px; align-items:center;">
-            <a href="tel:${CO.phoneHref}">客服專線 ${CO.phone}</a>
-            <a href="yanhong-corp/">研弘工程官網 ↗</a>
-            <a href="dataking/">藍科 ERP 獨立站 ↗</a>
-          </div>
-        </div>
-      </div>
-
       <header class="store-header">
         <div class="container header-top">
           <a href="index.html" class="brand-logo" aria-label="ENBOX 精緻生活選物首頁">
@@ -368,12 +357,12 @@
             </div>
 
             <div>
-              <h4 style="font-size:15px; font-weight:800; color:var(--text-strong); margin-bottom:12px;">客服與聯絡方式</h4>
+              <h4 style="font-size:15px; font-weight:800; color:var(--text-strong); margin-bottom:12px;">營運與客服資訊</h4>
               <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.9;">
-                聯絡窗口：${CO.contactPerson}<br>
-                客服專線：<a href="tel:${CO.phoneHref}" style="color:var(--brand); font-weight:700;">${CO.phone}</a><br>
-                營業地址：${CO.address}<br>
-                服務時間：${CO.hours}
+                營運公司：${CO.zh}<br>
+                統一編號：${CO.taxId}<br>
+                服務時間：${CO.hours}<br>
+                <a href="contact.html" style="color:var(--brand); font-weight:700;">前往線上客服留言 →</a>
               </p>
             </div>
           </div>
