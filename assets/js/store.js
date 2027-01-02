@@ -823,7 +823,42 @@
         <div class="container">
           <div class="footer-cols">
             <div>
-              <h3 class="serif" style="font-size:19px; font-weight:800; color:var(--text-strong); margin-bottom:10px;">ENBOX SELECT 精緻選物</h3>
+              <a href="index.html" class="brand-logo" aria-label="ENBOX SELECT 首頁" style="margin-bottom:14px;">
+                <span class="brand-mark-unbox" aria-hidden="true">
+                  <svg width="38" height="40" viewBox="0 0 68 68" fill="none">
+                    <defs>
+                      <radialGradient id="enboxFooterAuraGrad" cx="50%" cy="52%" r="50%">
+                        <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.72"/>
+                        <stop offset="45%" stop-color="var(--logo-gold)" stop-opacity="0.28"/>
+                        <stop offset="82%" stop-color="var(--logo-gold)" stop-opacity="0.06"/>
+                        <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <circle class="unbox-aura" cx="38" cy="24" r="26" fill="url(#enboxFooterAuraGrad)"/>
+                    <polygon class="unbox-glow" points="14,32 32,22 50,32 32,42"/>
+                    <g class="unbox-rays" stroke="var(--logo-gold)" stroke-linecap="round">
+                      <line x1="39" y1="24" x2="49" y2="14" stroke-width="1.8" stroke-opacity="0.8"/>
+                      <line x1="34" y1="21" x2="40" y2="10" stroke-width="1.5" stroke-opacity="0.62"/>
+                      <line x1="44" y1="27" x2="55" y2="21" stroke-width="1.5" stroke-opacity="0.62"/>
+                      <circle class="unbox-spark s1" cx="53" cy="11" r="1.7" fill="var(--logo-glow)" stroke="none"/>
+                      <circle class="unbox-spark s2" cx="46" cy="7" r="1.2" fill="var(--logo-gold)" stroke="none"/>
+                      <circle class="unbox-spark s3" cx="59" cy="19" r="1.2" fill="var(--logo-gold)" stroke="none"/>
+                    </g>
+                    <path d="M32 21L52 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45"/>
+                    <g class="unbox-body">
+                      <path d="M12 32L32 43L52 32V52L32 63L12 52V32Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+                      <line x1="32" y1="43" x2="32" y2="63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                    </g>
+                    <g class="unbox-lid">
+                      <path class="unbox-lid-face" d="M12 32 L32 21 L42 7 L22 18 Z" fill="var(--logo-gold)" fill-opacity="0.18" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+                      <path class="unbox-lid-bar" d="M21 23.5 L33 16.8" stroke="var(--logo-gold)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.78"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="brand-wordmark-min">
+                  <strong>ENBOX</strong><span>SELECT</span>
+                </span>
+              </a>
               <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
                 以溫潤簡約的生活美學，精選 3C 電子設備、質感小家電與居家書桌收納好物，讓日常工作與居家空間回歸俐落有序。由 ${CO.zh} 營運提供安心原廠保固。
               </p>
