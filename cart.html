@@ -67,8 +67,8 @@
                 <div style="display:grid; gap:12px;">
                   ${items.map((item, idx) => `
                     <div class="cart-line" style="grid-template-columns:72px 1fr;">
-                      <div style="width:72px; height:72px; border-radius:10px; background:var(--surface-media); display:grid; place-items:center;">
-                        ${window.renderProductArt(item.iconType, 56)}
+                      <div style="width:72px; height:72px; border-radius:10px; background:var(--surface-media); display:grid; place-items:center; overflow:hidden;">
+                        ${window.renderProductVisual(item, 56)}
                       </div>
                       <div style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
                         <div style="display:flex; justify-content:space-between; gap:10px;">
@@ -165,13 +165,18 @@
 
         document.getElementById("apply-coupon")?.addEventListener("click", () => {
           const code = (document.getElementById("coupon-input").value || "").trim().toUpperCase();
-          if (code === "ENBOX95") {
-            discountRate = 0.05;
-            appliedCode = code;
-            window.YHCart.showToast(`✓ 已套用優惠碼 ${code}（全館 95 折）`);
+          const cp = window.YHStore.findCoupon(code);
+          if (cp) {
+            if (t.subtotal < (cp.minSubtotal || 0)) {
+              window.YHCart.showToast(`優惠碼 ${cp.code} 需滿 ${window.YHCart.formatNT(cp.minSubtotal)} 才可使用`);
+              return;
+            }
+            discountRate = Number(cp.rate) || 0;
+            appliedCode = cp.code;
+            window.YHCart.showToast(`✓ 已套用優惠碼 ${cp.code}（${cp.label || Math.round((1 - discountRate) * 100) + " 折"}）`);
             render();
           } else {
-            window.YHCart.showToast("無效優惠碼，請輸入 ENBOX95 試用 95 折");
+            window.YHCart.showToast("無效優惠碼，請確認後再試（可試用 ENBOX95）");
           }
         });
 
@@ -179,6 +184,23 @@
           e.preventDefault();
           const fd = new FormData(e.target);
           const orderNo = "EB" + Date.now().toString().slice(-8);
+          window.YHStore.saveOrder({
+            orderNo,
+            createdAt: new Date().toISOString(),
+            status: "待確認",
+            customerName: String(fd.get("name") || ""),
+            phone: String(fd.get("phone") || ""),
+            address: String(fd.get("address") || ""),
+            invoice: String(fd.get("invoice") || ""),
+            taxId: String(fd.get("taxid") || ""),
+            payment: String(fd.get("payment") || ""),
+            coupon: appliedCode || "",
+            subtotal: t.subtotal,
+            discount: t.discount,
+            shipping: t.shipping,
+            total: t.total,
+            items: items.map((i) => ({ id: i.id, sku: i.sku, name: i.name, variant: i.variant, qty: i.qty, price: i.price }))
+          });
           const lines = [
             `訂單編號：${orderNo}`,
             `收件人：${fd.get("name")}（${fd.get("phone")}）`,

@@ -16,6 +16,10 @@ window.YH_STORE_DATA = {
     shippingFee: 120
   },
 
+  coupons: [
+    { code: "ENBOX95", rate: 0.05, minSubtotal: 0, label: "全館 95 折", active: true }
+  ],
+
   categories: [
     { id: "tech3c", name: "精緻 3C 設備", desc: "快充・降噪・無線桌面" },
     { id: "appliances", name: "質感小家電", desc: "手沖壺・清淨機・咖啡機" },
@@ -391,3 +395,19 @@ window.YH_STORE_DATA = {
     }
   ]
 };
+
+/* Preserve default published catalog & hydrate live admin edits if present */
+(function () {
+  window.YH_STORE_DEFAULT = JSON.parse(JSON.stringify(window.YH_STORE_DATA));
+  try {
+    const raw = localStorage.getItem("enbox_admin_catalog_v1");
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved && Array.isArray(saved.products) && Array.isArray(saved.categories)) {
+      window.YH_STORE_DATA.company = Object.assign({}, window.YH_STORE_DATA.company, saved.company || {});
+      window.YH_STORE_DATA.categories = saved.categories;
+      window.YH_STORE_DATA.products = saved.products;
+      if (Array.isArray(saved.coupons)) window.YH_STORE_DATA.coupons = saved.coupons;
+    }
+  } catch (_) {}
+})();

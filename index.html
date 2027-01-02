@@ -71,7 +71,7 @@
             <h2 class="section-title serif">本週人氣精選好物</h2>
             <p class="section-sub">橫跨 3C 桌面設備、日系小家電與美學收納，回購率最高之選品推薦</p>
           </div>
-          <a href="products.html" class="btn btn-outline btn-sm">查看全部 16 件商品 →</a>
+          <a href="products.html" class="btn btn-outline btn-sm" id="home-view-all-btn">查看全部商品 →</a>
         </div>
         <div class="grid-4" id="home-best-grid"></div>
       </div>
@@ -175,19 +175,23 @@
         </a>
       `).join("");
 
+      const activeProds = window.YHStore.activeProducts();
+      const viewAllBtn = document.getElementById("home-view-all-btn");
+      if (viewAllBtn) viewAllBtn.textContent = `查看全部 ${activeProds.length} 件商品 →`;
+
       const bestIds = ["en-gan-140w", "en-kettle-gooseneck", "en-desk-shelf", "en-air-pure"];
-      document.getElementById("home-best-grid").innerHTML = bestIds
-        .map((id) => D.products.find((p) => p.id === id))
-        .filter(Boolean)
-        .map(window.renderProductCard)
-        .join("");
+      let bestList = bestIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
+      if (bestList.length < 4) {
+        bestList = bestList.concat(activeProds.filter((p) => !bestList.includes(p)).slice(0, 4 - bestList.length));
+      }
+      document.getElementById("home-best-grid").innerHTML = bestList.map(window.renderProductCard).join("");
 
       const lifeIds = ["en-coffee-bar", "en-cable-box", "en-mod-box", "en-vac-hand"];
-      document.getElementById("home-lifestyle-grid").innerHTML = lifeIds
-        .map((id) => D.products.find((p) => p.id === id))
-        .filter(Boolean)
-        .map(window.renderProductCard)
-        .join("");
+      let lifeList = lifeIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
+      if (lifeList.length < 4) {
+        lifeList = lifeList.concat(activeProds.filter((p) => !bestList.includes(p) && !lifeList.includes(p)).slice(0, 4 - lifeList.length));
+      }
+      document.getElementById("home-lifestyle-grid").innerHTML = lifeList.map(window.renderProductCard).join("");
     })();
   </script>
 </body>

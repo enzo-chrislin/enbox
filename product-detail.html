@@ -38,8 +38,9 @@
   <script>
     (function () {
       const D = window.YH_STORE_DATA;
+      const activeList = window.YHStore.activeProducts();
       const id = new URLSearchParams(window.location.search).get("id");
-      const prod = D.products.find((p) => p.id === id) || D.products[0];
+      const prod = activeList.find((p) => p.id === id) || D.products.find((p) => p.id === id) || activeList[0] || D.products[0];
       document.title = `${prod.name}｜ENBOX SELECT 精緻生活選物`;
 
       document.getElementById("pdp-breadcrumb").innerHTML = `
@@ -55,10 +56,10 @@
           <div class="pdp-stage">
             <div style="text-align:center;">
               <div style="margin-bottom:18px; display:flex; justify-content:center; gap:8px;">
-                <span class="pill promo">${prod.badge}</span>
+                ${prod.badge ? `<span class="pill promo">${prod.badge}</span>` : ""}
                 <span class="pill ok">台灣現貨供應</span>
               </div>
-              ${window.renderProductArt(prod.iconType, 210)}
+              <div style="display:grid; place-items:center;">${window.renderProductVisual(prod, 210)}</div>
               <div style="margin-top:18px; font-size:12.5px; color:var(--text-muted);">商品編號：${prod.sku}</div>
             </div>
           </div>
@@ -134,7 +135,7 @@
         window.location.href = "cart.html";
       });
 
-      const related = D.products.filter((p) => p.id !== prod.id).sort((a, b) => (a.category === prod.category ? -1 : 1)).slice(0, 4);
+      const related = activeList.filter((p) => p.id !== prod.id).sort((a, b) => (a.category === prod.category ? -1 : 1)).slice(0, 4);
       document.getElementById("pdp-related").innerHTML = related.map(window.renderProductCard).join("");
     })();
   </script>

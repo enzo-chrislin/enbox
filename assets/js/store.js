@@ -69,7 +69,7 @@
       const items = loadCart();
       const idx = items.findIndex((i) => i.id === productId && i.variant === v);
       if (idx >= 0) items[idx].qty += (qty || 1);
-      else items.push({ id: prod.id, name: prod.name, sku: prod.sku, price: prod.price, variant: v, qty: qty || 1, iconType: prod.iconType });
+      else items.push({ id: prod.id, name: prod.name, sku: prod.sku, price: prod.price, variant: v, qty: qty || 1, iconType: prod.iconType, image: prod.image || "" });
       saveCart(items);
       showToast(`已加入購物袋：${prod.name}`);
     },
@@ -100,6 +100,36 @@
     showToast
   };
   window.YHCart = YHCart;
+
+  window.YHStore = {
+    activeProducts() {
+      return (DATA.products || []).filter((p) => p.active !== false);
+    },
+    findCoupon(code) {
+      const c = (code || "").trim().toUpperCase();
+      const list = Array.isArray(DATA.coupons) ? DATA.coupons : [{ code: "ENBOX95", rate: 0.05, minSubtotal: 0, label: "全館 95 折", active: true }];
+      return list.find((x) => x.active !== false && String(x.code || "").toUpperCase() === c) || null;
+    },
+    saveOrder(order) {
+      try {
+        const key = "enbox_admin_orders_v1";
+        const list = JSON.parse(localStorage.getItem(key) || "[]");
+        list.unshift(order);
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 200)));
+      } catch (_) {}
+    }
+  };
+
+  window.renderProductVisual = function (prod, size) {
+    const s = size || 118;
+    const imgUrl = prod && prod.image ? String(prod.image).trim() : "";
+    if (imgUrl) {
+      const safe = imgUrl.replace(/"/g, "&quot;");
+      const alt = String((prod && prod.name) || "商品圖片").replace(/"/g, "&quot;");
+      return `<img src="${safe}" alt="${alt}" loading="lazy" style="width:100%; height:100%; max-width:${Math.round(s * 1.45)}px; max-height:${Math.round(s * 1.45)}px; object-fit:cover; border-radius:12px;">`;
+    }
+    return window.renderProductArt((prod && prod.iconType) || "gift", s);
+  };
 
   /* ------------------------------------------------------------------------
      Minimalist Boutique Vector Artworks (3C, Appliances, Storage)
@@ -133,10 +163,10 @@
       <article class="product-card">
         <a href="product-detail.html?id=${encodeURIComponent(p.id)}" class="product-thumb" aria-label="檢視 ${p.name}">
           <div class="product-badges">
-            <span class="pill promo">${p.badge}</span>
+            ${p.badge ? `<span class="pill promo">${p.badge}</span>` : ""}
             ${discountPct > 0 ? `<span class="pill ok">省 ${discountPct}%</span>` : ""}
           </div>
-          ${window.renderProductArt(p.iconType, 118)}
+          ${window.renderProductVisual(p, 118)}
         </a>
         <div class="product-body">
           <div class="product-cat">${p.categoryName} · ${p.sku}</div>
@@ -201,10 +231,10 @@
                   <path d="M12 32L32 43L52 32V52L32 63L12 52V32Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
                   <line x1="32" y1="43" x2="32" y2="63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
                 </g>
-                <!-- Hinged Flipped-Open Gold Lid -->
+                <!-- Hinged Lid Morphing Smoothly from Completely Closed to Open -->
                 <g class="unbox-lid">
-                  <polygon points="12,32 32,21 42,7 22,18" fill="var(--logo-gold)" fill-opacity="0.16" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
-                  <line x1="21" y1="23.5" x2="33" y2="16.8" stroke="var(--logo-gold)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.78"/>
+                  <path class="unbox-lid-face" d="M12 32 L32 21 L42 7 L22 18 Z" fill="var(--logo-gold)" fill-opacity="0.18" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+                  <path class="unbox-lid-bar" d="M21 23.5 L33 16.8" stroke="var(--logo-gold)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.78"/>
                 </g>
               </svg>
             </span>
@@ -320,8 +350,8 @@
       } else {
         dBody.innerHTML = items.map((item, idx) => `
           <div class="cart-line">
-            <div style="width:62px; height:62px; border-radius:10px; background:var(--surface-media); display:grid; place-items:center;">
-              ${window.renderProductArt(item.iconType, 48)}
+            <div style="width:62px; height:62px; border-radius:10px; background:var(--surface-media); display:grid; place-items:center; overflow:hidden;">
+              ${window.renderProductVisual(item, 48)}
             </div>
             <div>
               <div style="font-size:13.5px; font-weight:700; color:var(--text-strong); line-height:1.35;">${item.name}</div>

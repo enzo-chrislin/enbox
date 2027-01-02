@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ENBOX SELECT 商城管理後台｜恩左科技有限公司</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <!-- 1. LOGIN GATE -->
+  <div id="admin-login-view" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div style="display:flex; justify-content:center; margin-bottom:22px;">
+        <a href="index.html" class="brand-logo" aria-label="返回 ENBOX SELECT 首頁">
+          <span class="brand-mark-unbox" aria-hidden="true">
+            <svg width="42" height="44" viewBox="0 0 68 68" fill="none">
+              <defs>
+                <radialGradient id="loginAura" cx="50%" cy="52%" r="50%">
+                  <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.72"/>
+                  <stop offset="45%" stop-color="var(--logo-gold)" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle class="unbox-aura" cx="38" cy="24" r="26" fill="url(#loginAura)"/>
+              <polygon class="unbox-glow" points="14,32 32,22 50,32 32,42"/>
+              <g class="unbox-rays" stroke="var(--logo-gold)" stroke-linecap="round">
+                <line x1="39" y1="24" x2="49" y2="14" stroke-width="1.8" stroke-opacity="0.8"/>
+                <line x1="34" y1="21" x2="40" y2="10" stroke-width="1.5" stroke-opacity="0.62"/>
+                <line x1="44" y1="27" x2="55" y2="21" stroke-width="1.5" stroke-opacity="0.62"/>
+                <circle cx="53" cy="11" r="1.7" fill="var(--logo-glow)" stroke="none"/>
+                <circle cx="46" cy="7" r="1.2" fill="var(--logo-gold)" stroke="none"/>
+              </g>
+              <path d="M32 21L52 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45"/>
+              <path d="M12 32L32 43L52 32V52L32 63L12 52V32Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+              <line x1="32" y1="43" x2="32" y2="63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <g class="unbox-lid">
+                <path class="unbox-lid-face" d="M12 32 L32 21 L42 7 L22 18 Z" fill="var(--logo-gold)" fill-opacity="0.18" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+                <path class="unbox-lid-bar" d="M21 23.5 L33 16.8" stroke="var(--logo-gold)" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.78"/>
+              </g>
+            </svg>
+          </span>
+          <span class="brand-wordmark-min"><strong>ENBOX</strong><span>SELECT</span></span>
+        </a>
+      </div>
+
+      <h1 class="serif" style="font-size:22px; text-align:center; color:var(--text-strong); margin-bottom:6px;">商城管理後台登入</h1>
+      <p style="font-size:13.5px; text-align:center; color:var(--text-muted); margin-bottom:22px;">獨立管理全站商品品項、分類、訂單與線上發布</p>
+
+      <form id="admin-login-form">
+        <div class="field-group">
+          <label class="field-label" for="admin-pass-input">管理員密碼</label>
+          <input id="admin-pass-input" type="password" class="input-ctrl" required placeholder="請輸入管理員密碼" autocomplete="current-password">
+        </div>
+        <div id="admin-login-error" style="display:none; color:var(--promo); font-size:13px; font-weight:700; margin-bottom:14px;"></div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">進入管理後台 →</button>
+      </form>
+
+      <div class="inset-panel" style="margin-top:20px; font-size:12.5px; color:var(--text-muted); line-height:1.7;">
+        預設管理密碼：<strong>enbox83440172</strong><br>
+        登入後可於「設定與雲端發布」隨時變更密碼。
+      </div>
+      <div style="text-align:center; margin-top:16px; font-size:13px;">
+        <a href="index.html" style="color:var(--brand); font-weight:700;">← 返回前台選物官網</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN ADMIN SHELL -->
+  <div id="admin-app-view" class="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div>
+        <a href="index.html" class="brand-logo" aria-label="前往前台官網">
+          <span class="brand-mark-unbox" aria-hidden="true">
+            <svg width="36" height="38" viewBox="0 0 68 68" fill="none">
+              <path d="M32 21L52 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45"/>
+              <path d="M12 32L32 43L52 32V52L32 63L12 52V32Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
+              <line x1="32" y1="43" x2="32" y2="63" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M12 32 L32 21 L42 7 L22 18 Z" fill="var(--logo-gold)" fill-opacity="0.18" stroke="var(--logo-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark-min"><strong>ENBOX</strong><span>ADMIN</span></span>
+        </a>
+
+        <nav class="admin-nav" aria-label="後台管理選單">
+          <button type="button" class="admin-nav-btn active" data-tab="products">
+            <span>📦 商品品項管理</span>
+            <span class="admin-nav-count" id="nav-prod-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="categories">
+            <span>🗂️ 商品分類管理</span>
+            <span class="admin-nav-count" id="nav-cat-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="orders">
+            <span>🧾 訂單明細管理</span>
+            <span class="admin-nav-count" id="nav-order-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="coupons">
+            <span>🎟️ 優惠碼與運費</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="publish">
+            <span>☁️ 雲端發布與備份</span>
+          </button>
+        </nav>
+      </div>
+
+      <div style="display:grid; gap:10px;">
+        <div class="theme-switch" role="group" aria-label="顯示模式切換" style="justify-content:center;">
+          <button type="button" class="theme-opt" data-set-theme="standard">☀️ 標準</button>
+          <button type="button" class="theme-opt" data-set-theme="night">🌙 護眼</button>
+        </div>
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm" style="width:100%;">👁️ 預覽前台網站</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm" style="width:100%;">🔒 登出後台</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 id="topbar-title" class="serif" style="font-size:21px; color:var(--text-strong);">商品品項管理</h1>
+          <div style="font-size:12.5px; color:var(--text-muted);">恩左科技有限公司（統編 83440172）｜所有增刪修皆即時同步至前台預覽</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="topbar-add-prod" class="btn btn-primary btn-sm">+ 新增商品品項</button>
+          <button type="button" id="topbar-quick-publish" class="btn btn-ok btn-sm">🚀 雲端發布 / 匯出</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- Unsaved-to-Cloud Banner -->
+        <div id="sync-banner" class="status-banner" style="display:none;">
+          <div>
+            <strong style="color:var(--brand);">● 本機後台已有更新（已即時套用到你的前台預覽）</strong>
+            <span style="color:var(--text-secondary); margin-left:6px;">若要讓所有顧客的手機與電腦同步生效，請至「雲端發布與備份」一鍵發布至 GitHub / Cloudflare。</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="banner-go-publish">前往發布 →</button>
+        </div>
+
+        <!-- KPIs -->
+        <section class="kpi-grid" id="admin-kpis"></section>
+
+        <!-- TAB 1: PRODUCTS CRUD -->
+        <section id="tab-products" class="admin-tab-panel">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="prod-search" class="input-ctrl" style="max-width:260px;" placeholder="搜尋商品名稱、SKU、規格...">
+              <select id="prod-cat-filter" class="select-ctrl" style="width:auto; min-width:155px;"></select>
+              <select id="prod-status-filter" class="select-ctrl" style="width:auto; min-width:130px;">
+                <option value="all">全部狀態</option>
+                <option value="active">上架中</option>
+                <option value="hidden">已下架</option>
+              </select>
+            </div>
+            <button type="button" id="btn-new-product" class="btn btn-primary btn-sm">+ 新增獨立品項</button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:68px;">圖片</th>
+                  <th>品項名稱 / 貨號 SKU</th>
+                  <th>分類</th>
+                  <th>售價 / 原價</th>
+                  <th>庫存 / 已售</th>
+                  <th>上架狀態</th>
+                  <th style="width:240px;">獨立操作</th>
+                </tr>
+              </thead>
+              <tbody id="prod-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: CATEGORIES CRUD -->
+        <section id="tab-categories" class="admin-tab-panel" style="display:none;">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:14px;">現有商品分類</h2>
+              <div id="cat-list-root" style="display:grid; gap:12px;"></div>
+            </div>
+            <div class="card">
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:14px;">新增商品分類</h2>
+              <form id="cat-add-form">
+                <div class="field-group">
+                  <label class="field-label" for="new-cat-id">分類代碼（英文小寫與連字號，如 audio-gear）*</label>
+                  <input id="new-cat-id" class="input-ctrl" required placeholder="例如：kitchen-select">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="new-cat-name">分類顯示名稱 *</label>
+                  <input id="new-cat-name" class="input-ctrl" required placeholder="例如：質感餐廚器具">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="new-cat-desc">簡短副標介紹</label>
+                  <input id="new-cat-desc" class="input-ctrl" placeholder="例如：保溫杯・手沖濾杯・餐具">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">+ 新增分類</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ORDERS -->
+        <section id="tab-orders" class="admin-tab-panel" style="display:none;">
+          <div class="admin-toolbar">
+            <div>
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong);">顧客訂單紀錄</h2>
+              <p style="font-size:13px; color:var(--text-muted);">前台購物袋結帳建立的訂單會自動收錄於此，可更新處理狀態或匯出 CSV。</p>
+            </div>
+            <button type="button" id="btn-export-orders-csv" class="btn btn-outline btn-sm">⬇ 匯出訂單 CSV</button>
+          </div>
+          <div id="orders-list-root" style="display:grid; gap:14px;"></div>
+        </section>
+
+        <!-- TAB 4: COUPONS & STORE SETTINGS -->
+        <section id="tab-coupons" class="admin-tab-panel" style="display:none;">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:14px;">優惠碼管理</h2>
+              <div id="coupon-list-root" style="display:grid; gap:10px; margin-bottom:18px;"></div>
+              <form id="coupon-add-form" class="inset-panel">
+                <div style="font-weight:800; font-size:14px; margin-bottom:12px;">+ 新增優惠碼</div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cp-code">代碼（如 VIP90）*</label>
+                    <input id="cp-code" class="input-ctrl" required placeholder="VIP90">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cp-pct">折抵百分比（% Off）*</label>
+                    <input id="cp-pct" type="number" min="1" max="80" value="10" class="input-ctrl" required>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="cp-min">最低消費門檻（NT$）</label>
+                    <input id="cp-min" type="number" min="0" value="0" class="input-ctrl">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="cp-label">優惠說明</label>
+                    <input id="cp-label" class="input-ctrl" placeholder="VIP 專屬 9 折">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">新增優惠碼</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:14px;">免運與營運基本設定</h2>
+              <form id="store-settings-form">
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="set-free-ship">免運門檻（NT$）</label>
+                    <input id="set-free-ship" type="number" min="0" class="input-ctrl">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="set-ship-fee">未滿免運運費（NT$）</label>
+                    <input id="set-ship-fee" type="number" min="0" class="input-ctrl">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="set-company">營運公司名稱</label>
+                    <input id="set-company" class="input-ctrl">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="set-taxid">統一編號</label>
+                    <input id="set-taxid" class="input-ctrl">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="set-phone">客服專線</label>
+                    <input id="set-phone" class="input-ctrl">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="set-hours">客服服務時段</label>
+                    <input id="set-hours" class="input-ctrl">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">儲存商店設定</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: CLOUD PUBLISH, BACKUP & SECURITY -->
+        <section id="tab-publish" class="admin-tab-panel" style="display:none;">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <span class="pill ok" style="margin-bottom:10px;">全網正式生效</span>
+              <h2 class="serif" style="font-size:20px; color:var(--text-strong); margin-bottom:8px;">🚀 一鍵發布至正式官網（GitHub → Cloudflare）</h2>
+              <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px; line-height:1.75;">
+                將目前後台所有商品新增、修改與刪除直接寫入 <code>enzo-chrislin/enbox</code> 的 <code>assets/js/catalog.js</code>，Cloudflare 約 30 秒內自動重新部署上線，全球所有訪客同步看到最新內容。
+              </p>
+              <form id="gh-publish-form">
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="gh-owner">GitHub 帳號</label>
+                    <input id="gh-owner" class="input-ctrl" value="enzo-chrislin">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="gh-repo">Repository 名稱</label>
+                    <input id="gh-repo" class="input-ctrl" value="enbox">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="gh-token">GitHub Personal Access Token（僅存本機瀏覽器）</label>
+                  <input id="gh-token" type="password" class="input-ctrl" placeholder="github_pat_... 或 ghp_...（需 Contents 寫入權限）">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="gh-msg">本次更新備註</label>
+                  <input id="gh-msg" class="input-ctrl" value="Update product catalog from ENBOX Admin">
+                </div>
+                <button type="submit" id="btn-gh-publish" class="btn btn-ok btn-lg" style="width:100%;">🚀 立即發布至正式網站</button>
+              </form>
+              <div id="gh-publish-log" style="margin-top:14px; font-size:13px; color:var(--text-secondary);"></div>
+            </div>
+
+            <div style="display:grid; gap:18px;">
+              <div class="card">
+                <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:10px;">檔案匯出、匯入與還原</h2>
+                <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">可下載最新版 <code>catalog.js</code> 直接取代專案檔案，或備份／還原完整 JSON 商品資料。</p>
+                <div style="display:grid; gap:10px;">
+                  <button type="button" id="btn-download-catalogjs" class="btn btn-primary" style="width:100%;">⬇ 下載最新 catalog.js 原檔</button>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <button type="button" id="btn-export-json" class="btn btn-outline btn-sm">⬇ 匯出 JSON 備份</button>
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                      ⬆ 匯入 JSON 還原
+                      <input type="file" id="input-import-json" accept=".json" style="display:none;">
+                    </label>
+                  </div>
+                  <button type="button" id="btn-reset-default" class="btn btn-danger btn-sm" style="width:100%;">↺ 放棄本機修改，還原為線上正式版本</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="serif" style="font-size:19px; color:var(--text-strong); margin-bottom:12px;">🔒 變更管理員登入密碼</h2>
+                <form id="change-pass-form">
+                  <div class="field-group">
+                    <label class="field-label" for="new-admin-pass">設定新密碼（至少 6 碼）</label>
+                    <input id="new-admin-pass" type="password" minlength="6" class="input-ctrl" required placeholder="請輸入新密碼">
+                  </div>
+                  <button type="submit" class="btn btn-outline btn-sm" style="width:100%;">更新管理員密碼</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 3. INDEPENDENT PRODUCT EDITOR DRAWER (ADD / EDIT / DELETE) -->
+  <div class="drawer-overlay" id="editor-overlay"></div>
+  <aside class="editor-drawer" id="product-editor-drawer" aria-label="獨立品項編輯器">
+    <div class="editor-head">
+      <div>
+        <h2 id="editor-title" class="serif" style="font-size:20px; color:var(--text-strong);">編輯商品品項</h2>
+        <div id="editor-subtitle" style="font-size:12px; color:var(--text-muted);">獨立修改此品項的所有規格、售價、圖片與款式</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="close-editor-btn">✕ 關閉</button>
+    </div>
+
+    <form id="product-editor-form" class="editor-body">
+      <input type="hidden" id="ed-orig-id">
+
+      <!-- Image Upload / URL / Built-in Icon -->
+      <div>
+        <div class="field-label">商品主圖（可上傳實拍圖、貼上圖片網址，或選用內建精品圖示）</div>
+        <div class="img-upload-box">
+          <div class="img-preview-sq" id="ed-img-preview"></div>
+          <div style="display:grid; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                📷 上傳電腦商品圖
+                <input type="file" id="ed-img-file" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" id="ed-img-clear" class="btn btn-outline btn-sm">改回預設向量圖</button>
+            </div>
+            <input type="url" id="ed-image-url" class="input-ctrl" placeholder="或直接貼上圖片網址（https://...）">
+            <select id="ed-icon-type" class="select-ctrl" aria-label="預設向量圖示"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-name">商品名稱 *</label>
+          <input id="ed-name" class="input-ctrl" required placeholder="例如：VoltAura 140W GaN 霧面快充">
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-sku">貨號 SKU *</label>
+          <input id="ed-sku" class="input-ctrl" required placeholder="例如：EB-3C-140">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-category">所屬分類 *</label>
+          <select id="ed-category" class="select-ctrl" required></select>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-badge">促銷／精選徽章（選填）</label>
+          <input id="ed-badge" class="input-ctrl" placeholder="例如：熱銷 No.1、新品上架、限時特惠">
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:0;">
+        <label class="field-label" for="ed-short-spec">一句話亮點介紹 *</label>
+        <input id="ed-short-spec" class="input-ctrl" required placeholder="例如：1°C 精準控溫 ・ 304 不鏽鋼 ・ 黃金斷水細口">
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-price">售價（NT$）*</label>
+          <input id="ed-price" type="number" min="0" class="input-ctrl" required>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-old-price">原價（NT$，留 0 表示無劃線原價）</label>
+          <input id="ed-old-price" type="number" min="0" class="input-ctrl" value="0">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-stock">庫存數量 *</label>
+          <input id="ed-stock" type="number" min="0" class="input-ctrl" required value="20">
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-warranty">保固說明</label>
+          <input id="ed-warranty" class="input-ctrl" placeholder="例如：原廠 1 年保固（台灣 BSMI 認證）">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-sold">已售數量</label>
+          <input id="ed-sold" type="number" min="0" class="input-ctrl" value="0">
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-rating">商品評分（1.0–5.0）</label>
+          <input id="ed-rating" type="number" step="0.1" min="1" max="5" class="input-ctrl" value="4.9">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-id">商品網址 ID（英文小寫與連字號）</label>
+          <input id="ed-id" class="input-ctrl" placeholder="留空將自動產生">
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="ed-active">上架狀態</label>
+          <select id="ed-active" class="select-ctrl">
+            <option value="true">● 上架販售中（前台顯示）</option>
+            <option value="false">○ 暫時下架（前台隱藏）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Variants -->
+      <div class="inset-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="field-label" style="margin:0;">款式／顏色規格選項</span>
+          <button type="button" id="btn-add-variant" class="btn btn-outline btn-sm" style="padding:4px 12px;">+ 新增款式</button>
+        </div>
+        <div id="ed-variants-list" style="display:grid; gap:8px;"></div>
+      </div>
+
+      <!-- Dynamic Specs -->
+      <div class="inset-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="field-label" style="margin:0;">詳細規格表（項目 × 說明）</span>
+          <button type="button" id="btn-add-spec" class="btn btn-outline btn-sm" style="padding:4px 12px;">+ 新增規格列</button>
+        </div>
+        <div id="ed-specs-list" style="display:grid; gap:8px;"></div>
+      </div>
+    </form>
+
+    <div class="editor-foot">
+      <button type="button" id="ed-delete-btn" class="btn btn-danger btn-sm" style="display:none;">🗑️ 刪除此品項</button>
+      <div style="display:flex; gap:10px; margin-left:auto;">
+        <button type="button" class="btn btn-outline btn-sm" id="cancel-editor-btn">取消</button>
+        <button type="submit" form="product-editor-form" class="btn btn-primary">✓ 儲存此品項</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

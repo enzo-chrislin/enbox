@@ -75,6 +75,7 @@
   <script>
     (function () {
       const D = window.YH_STORE_DATA;
+      const activeProducts = () => window.YHStore.activeProducts();
       const params = new URLSearchParams(window.location.search);
       let activeCat = params.get("cat") || "all";
       const searchEl = document.getElementById("side-search");
@@ -88,9 +89,10 @@
       if (params.get("q")) searchEl.value = params.get("q");
 
       function renderCats() {
-        const allBtn = `<button type="button" class="cat-filter-btn ${activeCat === "all" ? "active" : ""}" data-cat="all"><span>全部商品</span><span>${D.products.length}</span></button>`;
+        const prods = activeProducts();
+        const allBtn = `<button type="button" class="cat-filter-btn ${activeCat === "all" ? "active" : ""}" data-cat="all"><span>全部商品</span><span>${prods.length}</span></button>`;
         const items = D.categories.map((c) => {
-          const cnt = D.products.filter((p) => p.category === c.id).length;
+          const cnt = prods.filter((p) => p.category === c.id).length;
           return `<button type="button" class="cat-filter-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}"><span>${c.name}</span><span>${cnt}</span></button>`;
         }).join("");
         catBox.innerHTML = allBtn + items;
@@ -106,7 +108,7 @@
       function renderGrid() {
         const kw = (searchEl.value || "").trim().toLowerCase();
         const pr = priceEl.value;
-        let list = D.products.filter((p) => {
+        let list = activeProducts().filter((p) => {
           if (activeCat !== "all" && p.category !== activeCat) return false;
           if (kw && !(p.name + p.shortSpec + p.categoryName + p.sku).toLowerCase().includes(kw)) return false;
           if (pr === "under2000" && p.price >= 2000) return false;
