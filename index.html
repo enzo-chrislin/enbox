@@ -162,36 +162,40 @@
   <script src="assets/js/store.js"></script>
   <script>
     (function () {
-      const D = window.YH_STORE_DATA;
-      document.getElementById("hero-art-1").innerHTML = window.renderProductArt("kettle", 84);
-      document.getElementById("hero-art-2").innerHTML = window.renderProductArt("shelf", 84);
+      function renderHome() {
+        const D = window.YH_STORE_DATA;
+        document.getElementById("hero-art-1").innerHTML = window.renderProductArt("kettle", 84);
+        document.getElementById("hero-art-2").innerHTML = window.renderProductArt("shelf", 84);
 
-      const icons = { tech3c: "⚡", appliances: "☕", storage: "📦", "av-office": "🖥️", "smart-home": "📡", "gift-sets": "🎁" };
-      document.getElementById("home-cat-grid").innerHTML = D.categories.map((c) => `
-        <a href="products.html?cat=${c.id}" class="cat-tile">
-          <span class="cat-icon" aria-hidden="true">${icons[c.id] || "✦"}</span>
-          <strong>${c.name}</strong>
-          <span>${c.desc}</span>
-        </a>
-      `).join("");
+        const icons = { tech3c: "⚡", appliances: "☕", storage: "📦", "av-office": "🖥️", "smart-home": "📡", "gift-sets": "🎁" };
+        document.getElementById("home-cat-grid").innerHTML = D.categories.map((c) => `
+          <a href="products.html?cat=${c.id}" class="cat-tile">
+            <span class="cat-icon" aria-hidden="true">${icons[c.id] || "✦"}</span>
+            <strong>${c.name}</strong>
+            <span>${c.desc}</span>
+          </a>
+        `).join("");
 
-      const activeProds = window.YHStore.activeProducts();
-      const viewAllBtn = document.getElementById("home-view-all-btn");
-      if (viewAllBtn) viewAllBtn.textContent = `查看全部 ${activeProds.length} 件商品 →`;
+        const activeProds = window.YHStore.activeProducts();
+        const viewAllBtn = document.getElementById("home-view-all-btn");
+        if (viewAllBtn) viewAllBtn.textContent = `查看全部 ${activeProds.length} 件商品 →`;
 
-      const bestIds = ["en-gan-140w", "en-kettle-gooseneck", "en-desk-shelf", "en-air-pure"];
-      let bestList = bestIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
-      if (bestList.length < 4) {
-        bestList = bestList.concat(activeProds.filter((p) => !bestList.includes(p)).slice(0, 4 - bestList.length));
+        const bestIds = ["en-gan-140w", "en-kettle-gooseneck", "en-desk-shelf", "en-air-pure"];
+        let bestList = bestIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
+        if (bestList.length < 4) {
+          bestList = bestList.concat(activeProds.filter((p) => !bestList.includes(p)).slice(0, 4 - bestList.length));
+        }
+        document.getElementById("home-best-grid").innerHTML = bestList.map(window.renderProductCard).join("");
+
+        const lifeIds = ["en-coffee-bar", "en-cable-box", "en-mod-box", "en-vac-hand"];
+        let lifeList = lifeIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
+        if (lifeList.length < 4) {
+          lifeList = lifeList.concat(activeProds.filter((p) => !bestList.includes(p) && !lifeList.includes(p)).slice(0, 4 - lifeList.length));
+        }
+        document.getElementById("home-lifestyle-grid").innerHTML = lifeList.map(window.renderProductCard).join("");
       }
-      document.getElementById("home-best-grid").innerHTML = bestList.map(window.renderProductCard).join("");
-
-      const lifeIds = ["en-coffee-bar", "en-cable-box", "en-mod-box", "en-vac-hand"];
-      let lifeList = lifeIds.map((id) => activeProds.find((p) => p.id === id)).filter(Boolean);
-      if (lifeList.length < 4) {
-        lifeList = lifeList.concat(activeProds.filter((p) => !bestList.includes(p) && !lifeList.includes(p)).slice(0, 4 - lifeList.length));
-      }
-      document.getElementById("home-lifestyle-grid").innerHTML = lifeList.map(window.renderProductCard).join("");
+      renderHome();
+      window.addEventListener("yh-catalog-ready", renderHome);
     })();
   </script>
 </body>

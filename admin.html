@@ -129,9 +129,10 @@
           <div style="font-size:12.5px; color:var(--text-muted);">恩左科技有限公司（統編 83440172）｜所有增刪修皆即時同步至前台預覽</div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="cloud-status-pill" class="pill" style="cursor:pointer; border:none;">偵測雲端連線中...</button>
           <button type="button" id="topbar-refresh-data" class="btn btn-outline btn-sm">🔄 重新整理資料</button>
           <button type="button" id="topbar-add-prod" class="btn btn-primary btn-sm">+ 新增商品品項</button>
-          <button type="button" id="topbar-quick-publish" class="btn btn-ok btn-sm">🚀 雲端發布 / 匯出</button>
+          <button type="button" id="topbar-quick-publish" class="btn btn-ok btn-sm">☁️ 雲端狀態 / 備份</button>
         </div>
       </header>
 
@@ -318,8 +319,9 @@
           </div>
         </section>
 
-        <!-- TAB 5: CLOUD PUBLISH, BACKUP & SECURITY -->
+        <!-- TAB 5: CLOUD PUBLISH, D1 STATUS & BACKUP -->
         <section id="tab-publish" class="admin-tab-panel" style="display:none;">
+          <div class="card" id="d1-status-card" style="margin-bottom:20px;"></div>
           <div class="grid-2" style="align-items:start;">
             <div class="card">
               <span class="pill ok" style="margin-bottom:10px;">全網正式生效</span>

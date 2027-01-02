@@ -38,11 +38,9 @@
         return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
-      function getMemberOrders(email) {
-        try {
-          const all = JSON.parse(localStorage.getItem("enbox_admin_orders_v1") || "[]");
-          return all.filter((o) => o.memberEmail && o.memberEmail.toLowerCase() === email.toLowerCase());
-        } catch (_) { return []; }
+      let memberOrdersCache = [];
+      async function refreshOrders() {
+        memberOrdersCache = await window.YHMember.fetchOrders();
       }
 
       function renderGuest() {
@@ -151,7 +149,7 @@
       }
 
       function renderMember(m) {
-        const orders = getMemberOrders(m.email);
+        const orders = memberOrdersCache;
         const totalSpent = orders.reduce((s, o) => s + Number(o.total || 0), 0);
         const wishIds = window.YHMember.getWishlist();
         const wishProds = wishIds.map((id) => window.YH_STORE_DATA.products.find((p) => p.id === id)).filter(Boolean);
@@ -259,9 +257,9 @@
               </form>
             </div>
           `;
-          document.getElementById("mb-profile-form").addEventListener("submit", (e) => {
+          document.getElementById("mb-profile-form").addEventListener("submit", async (e) => {
             e.preventDefault();
-            window.YHMember.updateProfile({
+            const res = await window.YHMember.updateProfile({
               name: document.getElementById("mp-name").value,
               phone: document.getElementById("mp-phone").value,
               tel: document.getElementById("mp-tel").value,
@@ -271,6 +269,7 @@
               companyTitle: document.getElementById("mp-company-title").value,
               taxId: document.getElementById("mp-taxid").value
             });
+            if (!res.ok) { window.YHCart.showToast(res.error || "更新失敗"); return; }
             window.YHCart.showToast("✓ 會員資料與常用收件設定已儲存");
             render();
           });
@@ -347,14 +346,19 @@
         }
       }
 
-      function render() {
+      async function render() {
         const cur = window.YHMember.current();
-        if (cur) renderMember(cur);
-        else renderGuest();
+        if (cur) {
+          await refreshOrders();
+          renderMember(cur);
+        } else {
+          renderGuest();
+        }
       }
 
       window.addEventListener("yh-member-updated", render);
       window.addEventListener("yh-wishlist-updated", () => { if (activeTab === "wishlist") render(); });
+      window.addEventListener("yh-catalog-ready", () => { if (activeTab === "wishlist") render(); });
       render();
     })();
   </script>

@@ -12,7 +12,67 @@
   const CART_KEY = "enbox_boutique_cart_v1";
   const MEMBERS_KEY = "enbox_members_v1";
   const MEMBER_SESSION_KEY = "enbox_member_session_v1";
+  const MEMBER_TOKEN_KEY = "enbox_member_token_v1";
+  const MEMBER_CACHE_KEY = "enbox_member_cache_v1";
   const WISHLIST_KEY = "enbox_wishlist_v1";
+
+  /* ------------------------------------------------------------------------
+     Cloudflare D1 Cloud Client (auto-detects /api/health; seamless fallback)
+     ------------------------------------------------------------------------ */
+  let cloudReadyPromise = null;
+  const YHCloud = {
+    enabled: false,
+    checked: false,
+    async check() {
+      if (this.checked) return this.enabled;
+      if (!cloudReadyPromise) {
+        cloudReadyPromise = fetch("/api/health", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : { ok: false, cloud: false }))
+          .then((j) => {
+            this.enabled = Boolean(j && j.ok && j.cloud);
+            this.checked = true;
+            return this.enabled;
+          })
+          .catch(() => {
+            this.enabled = false;
+            this.checked = true;
+            return false;
+          });
+      }
+      return cloudReadyPromise;
+    },
+    async request(path, opts) {
+      const o = opts || {};
+      const headers = Object.assign({ "Content-Type": "application/json" }, o.headers || {});
+      if (o.token) headers.Authorization = `Bearer ${o.token}`;
+      const res = await fetch(path, {
+        method: o.method || "GET",
+        headers,
+        body: o.body != null ? JSON.stringify(o.body) : undefined,
+        cache: "no-store"
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+      if (!res.ok && data.ok !== false) data.ok = false;
+      return data;
+    },
+    async syncCatalog() {
+      const isCloud = await this.check();
+      if (!isCloud) return false;
+      try {
+        const res = await this.request("/api/catalog");
+        if (res.ok && res.catalog && Array.isArray(res.catalog.products) && Array.isArray(res.catalog.categories)) {
+          DATA.company = Object.assign({}, DATA.company, res.catalog.company || {});
+          DATA.categories = res.catalog.categories;
+          DATA.products = res.catalog.products;
+          if (Array.isArray(res.catalog.coupons)) DATA.coupons = res.catalog.coupons;
+          window.dispatchEvent(new CustomEvent("yh-catalog-ready", { detail: DATA }));
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+  };
+  window.YHCloud = YHCloud;
 
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -28,17 +88,66 @@
   function saveMembers(list) {
     try { localStorage.setItem(MEMBERS_KEY, JSON.stringify(list)); } catch (_) {}
   }
+  function setCachedMember(member, token) {
+    if (token) localStorage.setItem(MEMBER_TOKEN_KEY, token);
+    if (member) {
+      localStorage.setItem(MEMBER_CACHE_KEY, JSON.stringify(member));
+      localStorage.setItem(MEMBER_SESSION_KEY, member.email);
+    }
+  }
+  function clearCachedMember() {
+    localStorage.removeItem(MEMBER_TOKEN_KEY);
+    localStorage.removeItem(MEMBER_CACHE_KEY);
+    localStorage.removeItem(MEMBER_SESSION_KEY);
+  }
 
   const YHMember = {
     list: loadMembers,
+    token() {
+      try { return localStorage.getItem(MEMBER_TOKEN_KEY) || ""; } catch (_) { return ""; }
+    },
     current() {
       try {
+        const cached = localStorage.getItem(MEMBER_CACHE_KEY);
+        if (cached) {
+          const m = JSON.parse(cached);
+          if (m && m.email && m.active !== false) return m;
+        }
         const email = localStorage.getItem(MEMBER_SESSION_KEY);
         if (!email) return null;
         return loadMembers().find((m) => m.email === email && m.active !== false) || null;
       } catch (_) { return null; }
     },
+    async refreshFromCloud() {
+      const isCloud = await YHCloud.check();
+      const tok = this.token();
+      if (!isCloud || !tok) return this.current();
+      const res = await YHCloud.request("/api/members/me", { token: tok });
+      if (res.ok && res.member) {
+        setCachedMember(res.member);
+        updateMemberUI();
+        window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: res.member }));
+        return res.member;
+      }
+      clearCachedMember();
+      updateMemberUI();
+      window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: null }));
+      return null;
+    },
     async register({ name, email, phone, tel, password, address, companyTitle, taxId, invoice, invoiceEmail }) {
+      const isCloud = await YHCloud.check();
+      if (isCloud) {
+        const res = await YHCloud.request("/api/members/register", {
+          method: "POST",
+          body: { name, email, phone, tel, password, address, companyTitle, taxId, invoice, invoiceEmail }
+        });
+        if (!res.ok) return { ok: false, error: res.error || "註冊失敗" };
+        setCachedMember(res.member, res.token);
+        updateMemberUI();
+        window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: res.member }));
+        return { ok: true, member: res.member };
+      }
+
       const normEmail = String(email || "").trim().toLowerCase();
       if (!name || !normEmail || !password || password.length < 6) {
         return { ok: false, error: "請完整填寫姓名、Email 與至少 6 碼密碼" };
@@ -65,12 +174,22 @@
       };
       list.unshift(member);
       saveMembers(list);
-      localStorage.setItem(MEMBER_SESSION_KEY, normEmail);
+      setCachedMember(member);
       updateMemberUI();
       window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: member }));
       return { ok: true, member };
     },
     async login(email, password) {
+      const isCloud = await YHCloud.check();
+      if (isCloud) {
+        const res = await YHCloud.request("/api/members/login", { method: "POST", body: { email, password } });
+        if (!res.ok) return { ok: false, error: res.error || "登入失敗" };
+        setCachedMember(res.member, res.token);
+        updateMemberUI();
+        window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: res.member }));
+        return { ok: true, member: res.member };
+      }
+
       const normEmail = String(email || "").trim().toLowerCase();
       const list = loadMembers();
       const m = list.find((x) => x.email === normEmail);
@@ -78,18 +197,28 @@
       if (m.active === false) return { ok: false, error: "此帳號目前已停用，請聯繫客服 02-27202377" };
       const hash = await sha256Hex(String(password || ""));
       if (hash !== m.passHash) return { ok: false, error: "密碼不正確，請重新輸入" };
-      localStorage.setItem(MEMBER_SESSION_KEY, normEmail);
+      setCachedMember(m);
       updateMemberUI();
       window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: m }));
       return { ok: true, member: m };
     },
     logout() {
-      localStorage.removeItem(MEMBER_SESSION_KEY);
+      clearCachedMember();
       updateMemberUI();
       window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: null }));
       showToast("已安全登出會員帳號");
     },
-    updateProfile(patch) {
+    async updateProfile(patch) {
+      const isCloud = await YHCloud.check();
+      if (isCloud && this.token()) {
+        const res = await YHCloud.request("/api/members/me", { method: "PUT", token: this.token(), body: patch });
+        if (!res.ok) return { ok: false, error: res.error || "更新失敗" };
+        setCachedMember(res.member);
+        updateMemberUI();
+        window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: res.member }));
+        return { ok: true, member: res.member };
+      }
+
       const cur = this.current();
       if (!cur) return { ok: false, error: "尚未登入" };
       const list = loadMembers();
@@ -106,11 +235,21 @@
         invoiceEmail: String(patch.invoiceEmail ?? list[idx].invoiceEmail ?? list[idx].email).trim()
       });
       saveMembers(list);
+      setCachedMember(list[idx]);
       updateMemberUI();
       window.dispatchEvent(new CustomEvent("yh-member-updated", { detail: list[idx] }));
       return { ok: true, member: list[idx] };
     },
     async changePassword(oldPass, newPass) {
+      const isCloud = await YHCloud.check();
+      if (isCloud && this.token()) {
+        return YHCloud.request("/api/members/password", {
+          method: "PUT",
+          token: this.token(),
+          body: { oldPassword: oldPass, newPassword: newPass }
+        });
+      }
+
       const cur = this.current();
       if (!cur) return { ok: false, error: "尚未登入" };
       if (!newPass || newPass.length < 6) return { ok: false, error: "新密碼至少需 6 碼" };
@@ -121,20 +260,42 @@
       if (idx < 0) return { ok: false, error: "找不到帳號" };
       list[idx].passHash = await sha256Hex(newPass);
       saveMembers(list);
+      setCachedMember(list[idx]);
       return { ok: true };
+    },
+    async fetchOrders() {
+      const cur = this.current();
+      if (!cur) return [];
+      const isCloud = await YHCloud.check();
+      if (isCloud && this.token()) {
+        const res = await YHCloud.request("/api/members/orders", { token: this.token() });
+        if (res.ok && Array.isArray(res.orders)) return res.orders;
+      }
+      try {
+        const all = JSON.parse(localStorage.getItem("enbox_admin_orders_v1") || "[]");
+        return all.filter((o) => o.memberEmail && o.memberEmail.toLowerCase() === cur.email.toLowerCase());
+      } catch (_) { return []; }
     },
     getWishlist() {
       const cur = this.current();
+      if (cur && Array.isArray(cur.wishlist)) return cur.wishlist;
       const key = cur ? `${WISHLIST_KEY}_${cur.email}` : WISHLIST_KEY;
       try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; }
     },
     toggleWishlist(productId) {
       const cur = this.current();
       const key = cur ? `${WISHLIST_KEY}_${cur.email}` : WISHLIST_KEY;
-      let ids = this.getWishlist();
+      let ids = this.getWishlist().slice();
       const exists = ids.includes(productId);
       if (exists) { ids = ids.filter((id) => id !== productId); showToast("已從收藏清單移除"); }
       else { ids.unshift(productId); showToast("♥ 已加入收藏清單"); }
+      if (cur) {
+        cur.wishlist = ids;
+        setCachedMember(cur);
+        if (YHCloud.enabled && this.token()) {
+          YHCloud.request("/api/members/wishlist", { method: "PUT", token: this.token(), body: { wishlist: ids } }).catch(() => {});
+        }
+      }
       try { localStorage.setItem(key, JSON.stringify(ids)); } catch (_) {}
       updateWishlistButtons();
       window.dispatchEvent(new CustomEvent("yh-wishlist-updated", { detail: ids }));
@@ -248,13 +409,25 @@
       const list = Array.isArray(DATA.coupons) ? DATA.coupons : [{ code: "ENBOX95", rate: 0.05, minSubtotal: 0, label: "全館 95 折", active: true }];
       return list.find((x) => x.active !== false && String(x.code || "").toUpperCase() === c) || null;
     },
-    saveOrder(order) {
+    async saveOrder(order) {
       try {
         const key = "enbox_admin_orders_v1";
         const list = JSON.parse(localStorage.getItem(key) || "[]");
         list.unshift(order);
         localStorage.setItem(key, JSON.stringify(list.slice(0, 200)));
       } catch (_) {}
+      const isCloud = await YHCloud.check();
+      if (isCloud) {
+        try {
+          const res = await YHCloud.request("/api/orders", {
+            method: "POST",
+            token: YHMember.token(),
+            body: order
+          });
+          if (res.ok && res.order) return res.order;
+        } catch (_) {}
+      }
+      return order;
     }
   };
 
@@ -733,5 +906,7 @@
     mountHeader();
     mountFooter();
     updateCartUI();
+    YHCloud.syncCatalog();
+    YHMember.refreshFromCloud();
   });
 })();

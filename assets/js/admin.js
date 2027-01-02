@@ -10,10 +10,15 @@
   const STORAGE_ORDERS_KEY = "enbox_admin_orders_v1";
   const STORAGE_MEMBERS_KEY = "enbox_members_v1";
   const STORAGE_AUTH_KEY = "enbox_admin_session_v1";
+  const STORAGE_ADMIN_TOKEN_KEY = "enbox_admin_token_v1";
   const STORAGE_PASS_HASH_KEY = "enbox_admin_pass_hash_v1";
   const STORAGE_GH_KEY = "enbox_admin_gh_cfg_v1";
   const THEME_KEY = "enbox_boutique_theme";
   const DEFAULT_PASS = "enbox83440172";
+
+  let cloudMode = false;
+  let cloudMembersCache = [];
+  let cloudOrdersCache = [];
 
   const ICON_CHOICES = [
     ["charger", "⚡ 快充 / 充電器"],
@@ -87,7 +92,32 @@
     });
   }
 
-  function persistState(msg) {
+  function adminToken() {
+    return sessionStorage.getItem(STORAGE_ADMIN_TOKEN_KEY) || "";
+  }
+
+  async function persistState(msg) {
+    if (cloudMode && adminToken()) {
+      const res = await window.YHCloud.request("/api/admin/catalog", {
+        method: "PUT",
+        token: adminToken(),
+        body: state
+      });
+      if (!res.ok) {
+        alert("雲端儲存失敗：" + (res.error || "請重新登入後再試"));
+        return false;
+      }
+      localStorage.removeItem(STORAGE_CATALOG_KEY);
+      hasLocalChanges = false;
+      window.YH_STORE_DATA.company = state.company;
+      window.YH_STORE_DATA.categories = state.categories;
+      window.YH_STORE_DATA.products = state.products;
+      window.YH_STORE_DATA.coupons = state.coupons;
+      renderAll();
+      toast((msg || "✓ 已儲存") + "（☁️ 已即時同步雲端全站生效）");
+      return true;
+    }
+
     try {
       localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(state));
       hasLocalChanges = true;
@@ -105,26 +135,99 @@
   }
 
   function loadOrders() {
+    if (cloudMode) return cloudOrdersCache;
     try { return JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "[]"); } catch (_) { return []; }
   }
   function saveOrders(list) {
+    if (cloudMode) { cloudOrdersCache = list; return; }
     try { localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list)); } catch (_) {}
   }
   function loadMembers() {
+    if (cloudMode) return cloudMembersCache;
     try { return JSON.parse(localStorage.getItem(STORAGE_MEMBERS_KEY) || "[]"); } catch (_) { return []; }
   }
   function saveMembers(list) {
+    if (cloudMode) { cloudMembersCache = list; return; }
     try { localStorage.setItem(STORAGE_MEMBERS_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  async function syncFromCloud() {
+    cloudMode = await window.YHCloud.check();
+    updateCloudStatusUI();
+    if (!cloudMode || !adminToken()) return;
+    const [catRes, memRes, ordRes] = await Promise.all([
+      window.YHCloud.request("/api/catalog"),
+      window.YHCloud.request("/api/admin/members", { token: adminToken() }),
+      window.YHCloud.request("/api/admin/orders", { token: adminToken() })
+    ]);
+    if (catRes.ok && catRes.catalog && Array.isArray(catRes.catalog.products)) {
+      state = cloneData(catRes.catalog);
+      window.YH_STORE_DATA.company = state.company;
+      window.YH_STORE_DATA.categories = state.categories;
+      window.YH_STORE_DATA.products = state.products;
+      window.YH_STORE_DATA.coupons = state.coupons;
+      hasLocalChanges = false;
+    }
+    if (memRes.ok && Array.isArray(memRes.members)) cloudMembersCache = memRes.members;
+    if (ordRes.ok && Array.isArray(ordRes.orders)) cloudOrdersCache = ordRes.orders;
+  }
+
+  function updateCloudStatusUI() {
+    const pill = document.getElementById("cloud-status-pill");
+    const card = document.getElementById("d1-status-card");
+    if (pill) {
+      if (cloudMode) {
+        pill.className = "pill ok";
+        pill.textContent = "☁️ Cloudflare D1 雲端即時同步中";
+      } else {
+        pill.className = "pill promo";
+        pill.textContent = "⚠️ 本機模式（點此啟用 D1 雲端同步）";
+      }
+    }
+    if (card) {
+      card.innerHTML = cloudMode
+        ? `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div>
+              <span class="pill ok" style="margin-bottom:8px;">● CLOUDFLARE D1 已連線</span>
+              <h2 class="serif" style="font-size:20px; color:var(--text-strong);">跨裝置雲端資料庫即時同步已啟用</h2>
+              <p style="font-size:13.5px; color:var(--text-secondary); margin-top:4px;">所有顧客的會員註冊、購買訂單、出貨狀態以及後台商品新增／修改／刪除，皆已即時寫入 Cloudflare D1 雲端資料庫並全站同步生效。</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="d1-card-refresh">🔄 立即同步最新資料</button>
+          </div>
+        `
+        : `
+          <span class="pill promo" style="margin-bottom:8px;">尚未綁定 Cloudflare D1 資料庫</span>
+          <h2 class="serif" style="font-size:20px; color:var(--text-strong); margin-bottom:8px;">3 步驟啟用「手機／電腦跨裝置即時同步」</h2>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">後端雲端 API（<code>/api/*</code>）已經就緒！只要在 Cloudflare 控制台建立一個免費 D1 資料庫並綁定給 <code>enbox</code> Worker，會員註冊、訂單與商品就會自動全網即時同步：</p>
+          <ol style="padding-left:20px; font-size:13.5px; color:var(--text-secondary); line-height:1.9;">
+            <li>登入 <strong>Cloudflare Dashboard</strong> → 左側 <strong>Storage &amp; databases → D1 SQL database</strong> → 點 <strong>Create</strong>，名稱填 <code>enbox-db</code>。</li>
+            <li>回到 <strong>Workers &amp; Pages → enbox → Settings → Bindings → Add</strong> → 選 <strong>D1 database</strong>，Variable name 填 <code>DB</code>，選擇 <code>enbox-db</code> 並按 Deploy。</li>
+            <li>（建議）把 <code>enbox-db</code> 的 <strong>Database ID</strong> 貼給助手寫進 <code>wrangler.jsonc</code>，之後每次自動部署都會永久保留綁定！</li>
+          </ol>
+        `;
+      document.getElementById("d1-card-refresh")?.addEventListener("click", async () => {
+        await syncFromCloud();
+        renderAll();
+        toast("✓ 已從 Cloudflare D1 同步最新資料");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
      Authentication Gate
      ------------------------------------------------------------------------ */
   async function checkLogin() {
-    const isAuthed = sessionStorage.getItem(STORAGE_AUTH_KEY) === "1";
+    cloudMode = await window.YHCloud.check();
+    const isAuthed = cloudMode
+      ? Boolean(sessionStorage.getItem(STORAGE_ADMIN_TOKEN_KEY))
+      : sessionStorage.getItem(STORAGE_AUTH_KEY) === "1";
     document.getElementById("admin-login-view").style.display = isAuthed ? "none" : "grid";
     document.getElementById("admin-app-view").style.display = isAuthed ? "grid" : "none";
-    if (isAuthed) renderAll();
+    if (isAuthed) {
+      await syncFromCloud();
+      renderAll();
+    }
   }
 
   document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
@@ -132,6 +235,24 @@
     const input = document.getElementById("admin-pass-input");
     const err = document.getElementById("admin-login-error");
     const entered = (input.value || "").trim();
+
+    cloudMode = await window.YHCloud.check();
+    if (cloudMode) {
+      const res = await window.YHCloud.request("/api/admin/login", { method: "POST", body: { password: entered } });
+      if (!res.ok) {
+        err.textContent = res.error || "密碼不正確，請重新確認";
+        err.style.display = "block";
+        return;
+      }
+      sessionStorage.setItem(STORAGE_ADMIN_TOKEN_KEY, res.token);
+      sessionStorage.setItem(STORAGE_AUTH_KEY, "1");
+      err.style.display = "none";
+      input.value = "";
+      await checkLogin();
+      toast("✓ 已登入 ENBOX SELECT 雲端管理後台");
+      return;
+    }
+
     const storedHash = localStorage.getItem(STORAGE_PASS_HASH_KEY);
     const enteredHash = await sha256Hex(entered);
     const defaultHash = await sha256Hex(DEFAULT_PASS);
@@ -150,6 +271,7 @@
 
   document.getElementById("admin-logout-btn")?.addEventListener("click", () => {
     sessionStorage.removeItem(STORAGE_AUTH_KEY);
+    sessionStorage.removeItem(STORAGE_ADMIN_TOKEN_KEY);
     checkLogin();
     toast("已安全登出後台");
   });
@@ -158,7 +280,12 @@
     e.preventDefault();
     const val = (document.getElementById("new-admin-pass").value || "").trim();
     if (val.length < 6) return;
-    localStorage.setItem(STORAGE_PASS_HASH_KEY, await sha256Hex(val));
+    if (cloudMode && adminToken()) {
+      const res = await window.YHCloud.request("/api/admin/password", { method: "PUT", token: adminToken(), body: { password: val } });
+      if (!res.ok) { alert(res.error || "密碼更新失敗"); return; }
+    } else {
+      localStorage.setItem(STORAGE_PASS_HASH_KEY, await sha256Hex(val));
+    }
     e.target.reset();
     toast("✓ 管理員密碼已更新，下次登入請使用新密碼");
   });
@@ -175,6 +302,7 @@
   document.querySelectorAll(".admin-nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   document.getElementById("banner-go-publish")?.addEventListener("click", () => switchTab("publish"));
   document.getElementById("topbar-quick-publish")?.addEventListener("click", () => switchTab("publish"));
+  document.getElementById("cloud-status-pill")?.addEventListener("click", () => switchTab("publish"));
 
   /* ------------------------------------------------------------------------
      Render KPIs + Products Table
@@ -192,7 +320,7 @@
     document.getElementById("nav-order-count").textContent = orders.length;
     const navMem = document.getElementById("nav-member-count");
     if (navMem) navMem.textContent = loadMembers().length;
-    document.getElementById("sync-banner").style.display = hasLocalChanges ? "flex" : "none";
+    document.getElementById("sync-banner").style.display = (!cloudMode && hasLocalChanges) ? "flex" : "none";
 
     document.getElementById("admin-kpis").innerHTML = `
       <div class="kpi-card">
@@ -212,8 +340,8 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">資料同步狀態</div>
-        <div class="kpi-value" style="font-size:18px; color:${hasLocalChanges ? "var(--brand)" : "var(--ok)"};">${hasLocalChanges ? "本機已變更" : "與正式站同步"}</div>
-        <div class="kpi-sub">${hasLocalChanges ? "可即時預覽，或點右上角發布上線" : "目前與最新 catalog.js 一致"}</div>
+        <div class="kpi-value" style="font-size:18px; color:${cloudMode ? "var(--ok)" : (hasLocalChanges ? "var(--brand)" : "var(--ok)")};">${cloudMode ? "☁️ D1 雲端同步" : (hasLocalChanges ? "本機已變更" : "與正式站同步")}</div>
+        <div class="kpi-sub">${cloudMode ? "全裝置會員、訂單與商品即時同步" : (hasLocalChanges ? "可即時預覽，或點右上角發布上線" : "目前與最新 catalog.js 一致")}</div>
       </div>
     `;
   }
@@ -464,7 +592,7 @@
   document.getElementById("cancel-editor-btn")?.addEventListener("click", closeProductEditor);
   editorOverlay?.addEventListener("click", closeProductEditor);
 
-  document.getElementById("product-editor-form")?.addEventListener("submit", (e) => {
+  document.getElementById("product-editor-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const origId = document.getElementById("ed-orig-id").value.trim();
     const rawId = document.getElementById("ed-id").value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
@@ -519,7 +647,7 @@
       state.products.unshift(record);
     }
 
-    if (persistState(origId ? `✓ 已更新商品：${record.name}` : `✓ 已新增商品：${record.name}`)) {
+    if (await persistState(origId ? `✓ 已更新商品：${record.name}` : `✓ 已新增商品：${record.name}`)) {
       closeProductEditor();
     }
   });
@@ -642,13 +770,22 @@
       </div>
     `).join("");
 
-    root.querySelectorAll("[data-order-status]").forEach((s) => s.addEventListener("change", () => {
-      orders[+s.dataset.orderStatus].status = s.value;
-      saveOrders(orders);
-      toast(`✓ 訂單狀態已更新為「${s.value}」`);
+    root.querySelectorAll("[data-order-status]").forEach((s) => s.addEventListener("change", async () => {
+      const ord = orders[+s.dataset.orderStatus];
+      ord.status = s.value;
+      if (cloudMode && adminToken()) {
+        await window.YHCloud.request(`/api/admin/orders/${encodeURIComponent(ord.orderNo)}`, { method: "PATCH", token: adminToken(), body: { status: s.value } });
+      } else {
+        saveOrders(orders);
+      }
+      toast(`✓ 訂單 ${ord.orderNo} 狀態已更新為「${s.value}」`);
     }));
-    root.querySelectorAll("[data-order-del]").forEach((b) => b.addEventListener("click", () => {
-      if (!confirm("確定要刪除此筆訂單紀錄嗎？")) return;
+    root.querySelectorAll("[data-order-del]").forEach((b) => b.addEventListener("click", async () => {
+      const ord = orders[+b.dataset.orderDel];
+      if (!confirm(`確定要刪除訂單 ${ord.orderNo} 嗎？`)) return;
+      if (cloudMode && adminToken()) {
+        await window.YHCloud.request(`/api/admin/orders/${encodeURIComponent(ord.orderNo)}`, { method: "DELETE", token: adminToken() });
+      }
       orders.splice(+b.dataset.orderDel, 1);
       saveOrders(orders);
       renderAll();
@@ -715,16 +852,23 @@
       `;
     }).join("");
 
-    tbody.querySelectorAll("[data-mem-toggle]").forEach((b) => b.addEventListener("click", () => {
+    tbody.querySelectorAll("[data-mem-toggle]").forEach((b) => b.addEventListener("click", async () => {
       const m = members[+b.dataset.memToggle];
       m.active = m.active === false ? true : false;
-      saveMembers(members);
+      if (cloudMode && adminToken()) {
+        await window.YHCloud.request(`/api/admin/members/${encodeURIComponent(m.id)}`, { method: "PATCH", token: adminToken(), body: { active: m.active } });
+      } else {
+        saveMembers(members);
+      }
       renderAll();
       toast(`✓ 會員 ${m.name} 帳號已${m.active ? "啟用" : "停用"}`);
     }));
-    tbody.querySelectorAll("[data-mem-del]").forEach((b) => b.addEventListener("click", () => {
+    tbody.querySelectorAll("[data-mem-del]").forEach((b) => b.addEventListener("click", async () => {
       const m = members[+b.dataset.memDel];
       if (!confirm(`確定要刪除會員「${m.name}（${m.email}）」嗎？`)) return;
+      if (cloudMode && adminToken()) {
+        await window.YHCloud.request(`/api/admin/members/${encodeURIComponent(m.id)}`, { method: "DELETE", token: adminToken() });
+      }
       members.splice(+b.dataset.memDel, 1);
       saveMembers(members);
       renderAll();
@@ -968,9 +1112,10 @@ window.YH_STORE_DATA = ${JSON.stringify(clean, null, 2)};
     renderCouponsAndSettings();
   }
 
-  document.getElementById("topbar-refresh-data")?.addEventListener("click", () => {
+  document.getElementById("topbar-refresh-data")?.addEventListener("click", async () => {
+    await syncFromCloud();
     renderAll();
-    toast("✓ 已重新整理最新會員與訂單資料");
+    toast(cloudMode ? "✓ 已從 Cloudflare D1 同步最新會員與訂單" : "✓ 已重新整理最新會員與訂單資料");
   });
 
   /* Real-time Cross-Tab Sync when members register or place orders in another tab */
@@ -982,11 +1127,11 @@ window.YH_STORE_DATA = ${JSON.stringify(clean, null, 2)};
       renderAll();
     }
   });
-  window.addEventListener("focus", () => {
-    if (sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") renderAll();
+  window.addEventListener("focus", async () => {
+    if (sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") { await syncFromCloud(); renderAll(); }
   });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") renderAll();
+  document.addEventListener("visibilitychange", async () => {
+    if (!document.hidden && sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") { await syncFromCloud(); renderAll(); }
   });
 
   document.querySelectorAll("[data-set-theme]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));

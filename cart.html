@@ -203,11 +203,13 @@
           }
         });
 
-        document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
+        document.getElementById("checkout-form")?.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "正在建立訂單..."; }
           const fd = new FormData(e.target);
           const orderNo = "EB" + Date.now().toString().slice(-8);
-          window.YHStore.saveOrder({
+          await window.YHStore.saveOrder({
             orderNo,
             createdAt: new Date().toISOString(),
             status: "待確認",

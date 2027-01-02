@@ -149,6 +149,7 @@
 
       renderCats();
       renderGrid();
+      window.addEventListener("yh-catalog-ready", () => { renderCats(); renderGrid(); });
     })();
   </script>
 </body>
