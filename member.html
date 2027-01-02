@@ -75,17 +75,23 @@
                 <form id="pg-reg-form">
                   <div class="field-row">
                     <div class="field-group">
+                      <label class="field-label" for="pr-phone">聯絡手機 *</label>
+                      <input id="pr-phone" type="tel" class="input-ctrl" required placeholder="09XX-XXX-XXX">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="pr-tel">聯絡電話（市話／分機，選填）</label>
+                      <input id="pr-tel" type="tel" class="input-ctrl" placeholder="02-XXXX-XXXX #分機">
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field-group">
                       <label class="field-label" for="pr-name">姓名／稱呼 *</label>
                       <input id="pr-name" type="text" class="input-ctrl" required placeholder="請輸入姓名">
                     </div>
                     <div class="field-group">
-                      <label class="field-label" for="pr-phone">聯絡手機 *</label>
-                      <input id="pr-phone" type="tel" class="input-ctrl" required placeholder="09XX-XXX-XXX">
+                      <label class="field-label" for="pr-email">電子信箱 Email *</label>
+                      <input id="pr-email" type="email" class="input-ctrl" required placeholder="name@example.com">
                     </div>
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="pr-email">電子信箱 Email *</label>
-                    <input id="pr-email" type="email" class="input-ctrl" required placeholder="name@example.com">
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="pr-pass">設定密碼（至少 6 碼）*</label>
@@ -127,6 +133,7 @@
           const res = await window.YHMember.register({
             name: document.getElementById("pr-name").value,
             phone: document.getElementById("pr-phone").value,
+            tel: document.getElementById("pr-tel").value,
             email: document.getElementById("pr-email").value,
             password: document.getElementById("pr-pass").value,
             address: document.getElementById("pr-addr").value,
@@ -202,14 +209,18 @@
               <h2 class="serif" style="font-size:20px; color:var(--text-strong); margin-bottom:14px;">常用收件與發票資訊</h2>
               <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">儲存後，您在購物袋結帳時會自動帶入以下資訊，省去重複填寫。</p>
               <form id="mb-profile-form">
+                <div class="field-group">
+                  <label class="field-label" for="mp-name">收件人姓名 *</label>
+                  <input id="mp-name" class="input-ctrl" required value="${esc(m.name)}">
+                </div>
                 <div class="field-row">
                   <div class="field-group">
-                    <label class="field-label" for="mp-name">收件人姓名 *</label>
-                    <input id="mp-name" class="input-ctrl" required value="${esc(m.name)}">
+                    <label class="field-label" for="mp-phone">聯絡手機 *</label>
+                    <input id="mp-phone" type="tel" class="input-ctrl" required value="${esc(m.phone || "")}" placeholder="09XX-XXX-XXX">
                   </div>
                   <div class="field-group">
-                    <label class="field-label" for="mp-phone">聯絡手機 *</label>
-                    <input id="mp-phone" class="input-ctrl" required value="${esc(m.phone || "")}">
+                    <label class="field-label" for="mp-tel">聯絡電話（市話／公司分機，選填）</label>
+                    <input id="mp-tel" type="tel" class="input-ctrl" value="${esc(m.tel || "")}" placeholder="02-XXXX-XXXX #分機">
                   </div>
                 </div>
                 <div class="field-group">
@@ -238,6 +249,7 @@
             window.YHMember.updateProfile({
               name: document.getElementById("mp-name").value,
               phone: document.getElementById("mp-phone").value,
+              tel: document.getElementById("mp-tel").value,
               address: document.getElementById("mp-addr").value,
               invoice: document.getElementById("mp-invoice").value,
               taxId: document.getElementById("mp-taxid").value
@@ -262,7 +274,7 @@
                   </div>
                 </div>
                 <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">
-                  收件人：${esc(o.customerName)}（${esc(o.phone)}）｜配送地址：${esc(o.address)}<br>
+                  收件人：${esc(o.customerName)}（${esc(o.phone)}${o.tel ? ` / ${esc(o.tel)}` : ""}）｜配送地址：${esc(o.address)}<br>
                   發票：${esc(o.invoice)}${o.taxId ? `（統編 ${esc(o.taxId)}）` : ""} ｜ 付款：${esc(o.payment)}
                 </div>
                 <div class="inset-panel" style="display:grid; gap:6px; font-size:13.5px;">

@@ -102,14 +102,18 @@
                     : `<button type="button" id="checkout-login-btn" class="btn btn-outline btn-sm">👤 登入會員自動帶入資料</button>`}
                 </div>
                 <form id="checkout-form">
+                  <div class="field-group">
+                    <label class="field-label" for="o-name">收件人姓名 *</label>
+                    <input class="input-ctrl" id="o-name" name="name" type="text" required placeholder="請輸入真實姓名" value="${esc(curMember?.name || "")}">
+                  </div>
                   <div class="field-row">
-                    <div class="field-group">
-                      <label class="field-label" for="o-name">收件人姓名 *</label>
-                      <input class="input-ctrl" id="o-name" name="name" type="text" required placeholder="請輸入真實姓名" value="${esc(curMember?.name || "")}">
-                    </div>
                     <div class="field-group">
                       <label class="field-label" for="o-phone">聯絡手機 *</label>
                       <input class="input-ctrl" id="o-phone" name="phone" type="tel" required placeholder="09XX-XXX-XXX" value="${esc(curMember?.phone || "")}">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="o-tel">聯絡電話（市話／分機，選填）</label>
+                      <input class="input-ctrl" id="o-tel" name="tel" type="tel" placeholder="02-XXXX-XXXX #分機" value="${esc(curMember?.tel || "")}">
                     </div>
                   </div>
                   <div class="field-group">
@@ -201,6 +205,7 @@
             memberId: curMember ? curMember.id : "",
             customerName: String(fd.get("name") || ""),
             phone: String(fd.get("phone") || ""),
+            tel: String(fd.get("tel") || ""),
             address: String(fd.get("address") || ""),
             invoice: String(fd.get("invoice") || ""),
             taxId: String(fd.get("taxid") || ""),
@@ -214,7 +219,7 @@
           });
           const lines = [
             `訂單編號：${orderNo}`,
-            `收件人：${fd.get("name")}（${fd.get("phone")}）`,
+            `收件人：${fd.get("name")}（手機 ${fd.get("phone")}${fd.get("tel") ? ` ／ 市話 ${fd.get("tel")}` : ""}）`,
             `配送地址：${fd.get("address")}`,
             `發票：${fd.get("invoice")}${fd.get("taxid") ? `（統編 ${fd.get("taxid")}）` : ""}`,
             `付款方式：${fd.get("payment")}`,
