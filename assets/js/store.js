@@ -174,20 +174,15 @@
             <span class="brand-mark-unbox" aria-hidden="true">
               <svg width="42" height="44" viewBox="0 0 68 68" fill="none">
                 <defs>
-                  <radialGradient id="enboxAuraGrad" cx="50%" cy="55%" r="55%">
+                  <radialGradient id="enboxAuraGrad" cx="50%" cy="52%" r="50%">
                     <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.72"/>
-                    <stop offset="52%" stop-color="var(--logo-gold)" stop-opacity="0.28"/>
+                    <stop offset="45%" stop-color="var(--logo-gold)" stop-opacity="0.28"/>
+                    <stop offset="82%" stop-color="var(--logo-gold)" stop-opacity="0.06"/>
                     <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
                   </radialGradient>
-                  <linearGradient id="enboxBeamGrad" x1="30" y1="36" x2="48" y2="8" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="var(--logo-glow)" stop-opacity="0.52"/>
-                    <stop offset="65%" stop-color="var(--logo-gold)" stop-opacity="0.16"/>
-                    <stop offset="100%" stop-color="var(--logo-gold)" stop-opacity="0"/>
-                  </linearGradient>
                 </defs>
-                <!-- Soft Radiating Aura & Light Cone Emerging from Opened Box -->
-                <circle class="unbox-aura" cx="35" cy="27" r="24" fill="url(#enboxAuraGrad)"/>
-                <polygon class="unbox-beam" points="16,32 32,22 50,32 58,9 39,4" fill="url(#enboxBeamGrad)"/>
+                <!-- Soft Seamless Radiating Aura Emerging from Opened Box -->
+                <circle class="unbox-aura" cx="38" cy="24" r="26" fill="url(#enboxAuraGrad)"/>
                 <!-- Interior Warm Glow -->
                 <polygon class="unbox-glow" points="14,32 32,22 50,32 32,42"/>
                 <!-- Delicate Radiating Micro Rays & Floating Sparkles -->
