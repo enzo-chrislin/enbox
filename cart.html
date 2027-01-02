@@ -124,9 +124,19 @@
                     <div class="field-group">
                       <label class="field-label" for="o-invoice">發票類型</label>
                       <select class="select-ctrl" id="o-invoice" name="invoice">
-                        <option value="三聯式雲端發票" ${(curMember?.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填統編／Email）</option>
+                        <option value="三聯式雲端發票" ${(curMember?.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填抬頭與統編）</option>
                         <option value="二聯式雲端發票" ${curMember?.invoice === "二聯式雲端發票" ? "selected" : ""}>二聯式雲端發票（手機載具／Email）</option>
                       </select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="o-inv-email">發票收件 Email（選填）</label>
+                      <input class="input-ctrl" id="o-inv-email" name="invoiceEmail" type="email" placeholder="接收雲端發票通知信" value="${esc(curMember?.invoiceEmail || curMember?.email || "")}">
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="o-company-title">公司抬頭（三聯式雲端發票填寫）</label>
+                      <input class="input-ctrl" id="o-company-title" name="companyTitle" type="text" placeholder="例如：恩左科技有限公司" value="${esc(curMember?.companyTitle || "")}">
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="o-taxid">統一編號（三聯式雲端發票填寫）</label>
@@ -208,6 +218,8 @@
             tel: String(fd.get("tel") || ""),
             address: String(fd.get("address") || ""),
             invoice: String(fd.get("invoice") || ""),
+            invoiceEmail: String(fd.get("invoiceEmail") || ""),
+            companyTitle: String(fd.get("companyTitle") || ""),
             taxId: String(fd.get("taxid") || ""),
             payment: String(fd.get("payment") || ""),
             coupon: appliedCode || "",
@@ -221,7 +233,7 @@
             `訂單編號：${orderNo}`,
             `收件人：${fd.get("name")}（手機 ${fd.get("phone")}${fd.get("tel") ? ` ／ 市話 ${fd.get("tel")}` : ""}）`,
             `配送地址：${fd.get("address")}`,
-            `發票：${fd.get("invoice")}${fd.get("taxid") ? `（統編 ${fd.get("taxid")}）` : ""}`,
+            `發票：${fd.get("invoice")}${fd.get("companyTitle") ? `（抬頭：${fd.get("companyTitle")}${fd.get("taxid") ? ` ／ 統編：${fd.get("taxid")}` : ""}）` : (fd.get("taxid") ? `（統編 ${fd.get("taxid")}）` : "")}${fd.get("invoiceEmail") ? ` ｜寄送信箱：${fd.get("invoiceEmail")}` : ""}`,
             `付款方式：${fd.get("payment")}`,
             `--- 商品明細 ---`,
             ...items.map((i) => `・${i.name} [${i.variant}] ×${i.qty} = ${window.YHCart.formatNT(i.price * i.qty)}`),

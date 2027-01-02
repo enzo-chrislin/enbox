@@ -38,7 +38,7 @@
         return loadMembers().find((m) => m.email === email && m.active !== false) || null;
       } catch (_) { return null; }
     },
-    async register({ name, email, phone, tel, password, address, taxId, invoice }) {
+    async register({ name, email, phone, tel, password, address, companyTitle, taxId, invoice, invoiceEmail }) {
       const normEmail = String(email || "").trim().toLowerCase();
       if (!name || !normEmail || !password || password.length < 6) {
         return { ok: false, error: "請完整填寫姓名、Email 與至少 6 碼密碼" };
@@ -55,8 +55,10 @@
         phone: String(phone || "").trim(),
         tel: String(tel || "").trim(),
         address: String(address || "").trim(),
+        companyTitle: String(companyTitle || "").trim(),
         taxId: String(taxId || "").trim(),
         invoice: invoice || "三聯式雲端發票",
+        invoiceEmail: String(invoiceEmail || normEmail).trim(),
         passHash,
         active: true,
         createdAt: new Date().toISOString()
@@ -98,8 +100,10 @@
         phone: String(patch.phone ?? list[idx].phone).trim(),
         tel: String(patch.tel ?? list[idx].tel ?? "").trim(),
         address: String(patch.address ?? list[idx].address).trim(),
+        companyTitle: String(patch.companyTitle ?? list[idx].companyTitle ?? "").trim(),
         taxId: String(patch.taxId ?? list[idx].taxId).trim(),
-        invoice: patch.invoice || list[idx].invoice || "三聯式雲端發票"
+        invoice: patch.invoice || list[idx].invoice || "三聯式雲端發票",
+        invoiceEmail: String(patch.invoiceEmail ?? list[idx].invoiceEmail ?? list[idx].email).trim()
       });
       saveMembers(list);
       updateMemberUI();

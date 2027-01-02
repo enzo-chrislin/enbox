@@ -97,10 +97,14 @@
                     <label class="field-label" for="pr-pass">設定密碼（至少 6 碼）*</label>
                     <input id="pr-pass" type="password" minlength="6" class="input-ctrl" required placeholder="至少 6 位英數字">
                   </div>
+                  <div class="field-group">
+                    <label class="field-label" for="pr-addr">常用配送地址（選填）</label>
+                    <input id="pr-addr" type="text" class="input-ctrl" placeholder="縣市、區域、路街號樓層">
+                  </div>
                   <div class="field-row">
                     <div class="field-group">
-                      <label class="field-label" for="pr-addr">常用配送地址（選填）</label>
-                      <input id="pr-addr" type="text" class="input-ctrl" placeholder="縣市、區域、路街號樓層">
+                      <label class="field-label" for="pr-company-title">公司抬頭（三聯式雲端發票選填）</label>
+                      <input id="pr-company-title" type="text" class="input-ctrl" placeholder="例如：恩左科技有限公司">
                     </div>
                     <div class="field-group">
                       <label class="field-label" for="pr-taxid">公司統一編號（選填）</label>
@@ -137,6 +141,7 @@
             email: document.getElementById("pr-email").value,
             password: document.getElementById("pr-pass").value,
             address: document.getElementById("pr-addr").value,
+            companyTitle: document.getElementById("pr-company-title").value,
             taxId: document.getElementById("pr-taxid").value
           });
           if (!res.ok) { err.textContent = res.error; err.style.display = "block"; return; }
@@ -231,12 +236,22 @@
                   <div class="field-group">
                     <label class="field-label" for="mp-invoice">預設發票類型</label>
                     <select id="mp-invoice" class="select-ctrl">
-                      <option value="三聯式雲端發票" ${(m.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填統編／Email）</option>
+                      <option value="三聯式雲端發票" ${(m.invoice || "三聯式雲端發票") === "三聯式雲端發票" ? "selected" : ""}>三聯式雲端發票（公司報帳填抬頭與統編）</option>
                       <option value="二聯式雲端發票" ${m.invoice === "二聯式雲端發票" ? "selected" : ""}>二聯式雲端發票（手機載具／Email）</option>
                     </select>
                   </div>
                   <div class="field-group">
-                    <label class="field-label" for="mp-taxid">常用統一編號</label>
+                    <label class="field-label" for="mp-inv-email">發票收件 Email（雲端發票寄送）</label>
+                    <input id="mp-inv-email" type="email" class="input-ctrl" value="${esc(m.invoiceEmail || m.email || "")}" placeholder="accounting@company.com">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="mp-company-title">公司抬頭（三聯式雲端發票填寫）</label>
+                    <input id="mp-company-title" class="input-ctrl" value="${esc(m.companyTitle || "")}" placeholder="例如：恩左科技有限公司">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mp-taxid">統一編號（三聯式雲端發票填寫）</label>
                     <input id="mp-taxid" class="input-ctrl" value="${esc(m.taxId || "")}" placeholder="8 碼統一編號">
                   </div>
                 </div>
@@ -252,6 +267,8 @@
               tel: document.getElementById("mp-tel").value,
               address: document.getElementById("mp-addr").value,
               invoice: document.getElementById("mp-invoice").value,
+              invoiceEmail: document.getElementById("mp-inv-email").value,
+              companyTitle: document.getElementById("mp-company-title").value,
               taxId: document.getElementById("mp-taxid").value
             });
             window.YHCart.showToast("✓ 會員資料與常用收件設定已儲存");
@@ -275,7 +292,7 @@
                 </div>
                 <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">
                   收件人：${esc(o.customerName)}（${esc(o.phone)}${o.tel ? ` / ${esc(o.tel)}` : ""}）｜配送地址：${esc(o.address)}<br>
-                  發票：${esc(o.invoice)}${o.taxId ? `（統編 ${esc(o.taxId)}）` : ""} ｜ 付款：${esc(o.payment)}
+                  發票：${esc(o.invoice)}${o.companyTitle ? `（${esc(o.companyTitle)}${o.taxId ? ` / 統編 ${esc(o.taxId)}` : ""}）` : (o.taxId ? `（統編 ${esc(o.taxId)}）` : "")} ｜ 付款：${esc(o.payment)}
                 </div>
                 <div class="inset-panel" style="display:grid; gap:6px; font-size:13.5px;">
                   ${(o.items || []).map((i) => `<div style="display:flex; justify-content:space-between;"><span>${esc(i.name)} [${esc(i.variant)}] ×${i.qty}</span><strong>${window.YHCart.formatNT(i.price * i.qty)}</strong></div>`).join("")}

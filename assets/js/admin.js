@@ -630,7 +630,7 @@
         </div>
         <div style="font-size:13.5px; color:var(--text-secondary); line-height:1.8; margin-bottom:10px;">
           收件人：<strong>${esc(o.customerName)}</strong>（${esc(o.phone)}${o.tel ? ` / ${esc(o.tel)}` : ""}）｜地址：${esc(o.address)}<br>
-          付款：${esc(o.payment)} ｜發票：${esc(o.invoice)}${o.taxId ? `（統編 ${esc(o.taxId)}）` : ""}${o.coupon ? ` ｜優惠碼：${esc(o.coupon)}` : ""}
+          付款：${esc(o.payment)} ｜發票：${esc(o.invoice)}${o.companyTitle ? `（${esc(o.companyTitle)}${o.taxId ? ` / 統編 ${esc(o.taxId)}` : ""}）` : (o.taxId ? `（統編 ${esc(o.taxId)}）` : "")}${o.invoiceEmail ? ` ｜發票信箱：${esc(o.invoiceEmail)}` : ""}${o.coupon ? ` ｜優惠碼：${esc(o.coupon)}` : ""}
         </div>
         <div class="inset-panel" style="font-size:13px; display:grid; gap:6px;">
           ${(o.items || []).map((i) => `<div style="display:flex; justify-content:space-between;"><span>${esc(i.name)} [${esc(i.variant)}] ×${i.qty}</span><strong>${formatNT(i.price * i.qty)}</strong></div>`).join("")}
@@ -659,10 +659,10 @@
   document.getElementById("btn-export-orders-csv")?.addEventListener("click", () => {
     const orders = loadOrders();
     if (!orders.length) { toast("目前沒有訂單可匯出"); return; }
-    const header = ["訂單編號", "建立時間", "狀態", "收件人", "手機", "聯絡電話", "地址", "付款方式", "發票", "統編", "優惠碼", "應付總額", "商品明細"];
+    const header = ["訂單編號", "建立時間", "狀態", "收件人", "手機", "聯絡電話", "地址", "付款方式", "發票類型", "公司抬頭", "統編", "發票信箱", "優惠碼", "應付總額", "商品明細"];
     const csvRows = [header.join(",")].concat(orders.map((o) => {
       const itemsStr = (o.items || []).map((i) => `${i.name}(${i.variant})x${i.qty}`).join(" / ");
-      return [o.orderNo, o.createdAt, o.status, o.customerName, o.phone, o.tel || "", o.address, o.payment, o.invoice, o.taxId || "", o.coupon || "", o.total, itemsStr]
+      return [o.orderNo, o.createdAt, o.status, o.customerName, o.phone, o.tel || "", o.address, o.payment, o.invoice, o.companyTitle || "", o.taxId || "", o.invoiceEmail || "", o.coupon || "", o.total, itemsStr]
         .map((v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",");
     }));
     downloadText("\uFEFF" + csvRows.join("\n"), `enbox-orders-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8");
@@ -696,8 +696,8 @@
             <div style="font-size:12px; color:var(--text-muted);">${esc(m.phone || "未填手機")}${m.tel ? ` ｜ ${esc(m.tel)}` : ""}</div>
           </td>
           <td>
-            <div>${esc(m.invoice || "三聯式雲端發票")}</div>
-            <div style="font-size:12px; color:var(--text-muted);">${m.taxId ? `統編 ${esc(m.taxId)}` : "未填統編"}</div>
+            <div>${esc(m.companyTitle || "未填公司抬頭")}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${esc(m.invoice || "三聯式雲端發票")}${m.taxId ? ` · 統編 ${esc(m.taxId)}` : ""}</div>
           </td>
           <td>
             <strong>${mOrders.length} 筆</strong>
@@ -735,9 +735,9 @@
   document.getElementById("btn-export-members-csv")?.addEventListener("click", () => {
     const members = loadMembers();
     if (!members.length) { toast("目前沒有會員資料可匯出"); return; }
-    const header = ["會員編號", "姓名", "Email", "手機", "聯絡電話", "常用地址", "預設發票", "統編", "狀態", "註冊時間"];
+    const header = ["會員編號", "姓名", "Email", "手機", "聯絡電話", "常用地址", "預設發票", "公司抬頭", "統編", "發票信箱", "狀態", "註冊時間"];
     const rows = [header.join(",")].concat(members.map((m) =>
-      [m.id, m.name, m.email, m.phone || "", m.tel || "", m.address || "", m.invoice || "", m.taxId || "", m.active !== false ? "啟用" : "停用", m.createdAt]
+      [m.id, m.name, m.email, m.phone || "", m.tel || "", m.address || "", m.invoice || "", m.companyTitle || "", m.taxId || "", m.invoiceEmail || "", m.active !== false ? "啟用" : "停用", m.createdAt]
         .map((v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")
     ));
     downloadText("\uFEFF" + rows.join("\n"), `enbox-members-${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8");
@@ -967,6 +967,27 @@ window.YH_STORE_DATA = ${JSON.stringify(clean, null, 2)};
     renderMembers();
     renderCouponsAndSettings();
   }
+
+  document.getElementById("topbar-refresh-data")?.addEventListener("click", () => {
+    renderAll();
+    toast("✓ 已重新整理最新會員與訂單資料");
+  });
+
+  /* Real-time Cross-Tab Sync when members register or place orders in another tab */
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_MEMBERS_KEY || e.key === STORAGE_ORDERS_KEY || e.key === STORAGE_CATALOG_KEY) {
+      if (e.key === STORAGE_CATALOG_KEY && e.newValue) {
+        try { state = JSON.parse(e.newValue); hasLocalChanges = true; } catch (_) {}
+      }
+      renderAll();
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") renderAll();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && sessionStorage.getItem(STORAGE_AUTH_KEY) === "1") renderAll();
+  });
 
   document.querySelectorAll("[data-set-theme]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
   setTheme(localStorage.getItem(THEME_KEY) || "standard");
