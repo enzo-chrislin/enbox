@@ -360,8 +360,8 @@
               <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.9;">
                 營運公司：${CO.zh}<br>
                 統一編號：${CO.taxId}<br>
-                服務時間：${CO.hours}<br>
-                <a href="contact.html" style="color:var(--brand); font-weight:700;">前往線上客服留言 →</a>
+                客服專線：<a href="tel:${CO.phoneHref}" style="color:var(--brand); font-weight:700;">${CO.phone}</a><br>
+                服務時間：${CO.hours}
               </p>
             </div>
           </div>

@@ -9,6 +9,8 @@ window.YH_STORE_DATA = {
     storeName: "ENBOX 精緻生活選物",
     en: "ENBOX SELECT · ENZO TECH",
     taxId: "83440172",
+    phone: "02-27202377",
+    phoneHref: "+886227202377",
     hours: "週一至週五 09:00 ~ 18:00",
     freeShippingThreshold: 2000,
     shippingFee: 120
